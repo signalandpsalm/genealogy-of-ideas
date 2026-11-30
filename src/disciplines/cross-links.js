@@ -227,7 +227,7 @@
       from: "phil-nietzsche",
       to: "world-nishitani",
       note: "Nishitani answers Nietzsche's diagnosis of European nihilism by passing through it into Buddhist śūnyatā.",
-      cross: true,
+      cross: false,
     },
     {
       from: "phil-nietzsche",
@@ -347,7 +347,7 @@
       from: "marx-capital",
       to: "war-mao",
       note: "Mao embeds historical materialism and peasant class mobilization into protracted guerrilla strategy.",
-      cross: true,
+      cross: false,
     },
     {
       from: "theo-hebrew-bible",
@@ -1547,7 +1547,7 @@
       from: "bib-deuteronomy",
       to: "war-augustine",
       note: "Augustine wrestles with Deuteronomic warfare commands when formulating Just War limits.",
-      cross: true,
+      cross: false,
     },
     {
       from: "bib-matthew",
@@ -1601,7 +1601,7 @@
       from: "bib-genesis",
       to: "occ-sefer-yetzirah",
       note: "Sefer Yetzirah models creation on the Hebrew letters and ten sefirot rooted in Genesis.",
-      cross: true,
+      cross: false,
     },
     {
       from: "bib-genesis",
