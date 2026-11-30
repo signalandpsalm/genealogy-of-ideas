@@ -4,7 +4,11 @@ A zero-build static web app to explore and track how foundational texts, council
 
 ## Quick Start
 
-Double-click `index.html` to open it directly in any modern browser (no server, build step, or `npm install` required).
+**Live site:** https://signalandpsalm.github.io/genealogy-of-ideas/
+
+Or double-click `index.html` to open it directly in any modern browser (no server, build step, or `npm install` required).
+
+Reading progress and notes are saved per browser and per address, so the live site and a local copy keep separate records; use `Export JSON` / `Import JSON` to move them.
 
 ## Views & Tabs
 
