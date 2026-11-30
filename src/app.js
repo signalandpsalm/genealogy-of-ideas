@@ -880,9 +880,20 @@
       if (!hasBooks) return;
       var opt = document.createElement("option");
       opt.value = era.id;
-      opt.textContent = era.label + " (" + era.period + ")";
+      opt.textContent = eraOptionLabel(era);
       els.eraJump.appendChild(opt);
     });
+  }
+
+  // Some subject files name an era's date range `span` instead of `period`;
+  // accept both so a misnamed field never blanks the era headers.
+  function eraPeriod(era) {
+    return era.period || era.span || "";
+  }
+
+  function eraOptionLabel(era) {
+    var period = eraPeriod(era);
+    return period ? era.label + " (" + period + ")" : era.label;
   }
 
   function setTraditionFilter(traditionId) {
@@ -925,7 +936,7 @@
 
       var period = document.createElement("span");
       period.className = "era-period";
-      period.textContent = era.period;
+      period.textContent = eraPeriod(era);
 
       header.appendChild(h2);
       header.appendChild(period);
@@ -1695,7 +1706,7 @@
     eras.forEach(function (era, idx) {
       var opt = document.createElement("option");
       opt.value = era.id;
-      opt.textContent = era.label + " (" + era.period + ")";
+      opt.textContent = eraOptionLabel(era);
       if (idx === eras.length - 1) opt.selected = true;
       els.addEraSelect.appendChild(opt);
     });
