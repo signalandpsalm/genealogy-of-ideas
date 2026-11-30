@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genealogy of Ideas — Interactive Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row-primary">
+      <nav id="discipline-tabs" class="discipline-tabs" aria-label="Sciences &amp; disciplines"></nav>
+
+      <div class="topbar-right">
+        <div class="progress-widget" aria-label="Reading progress">
+          <div class="progress-meta">
+            <span id="progress-summary">0 / 0 read</span>
+            <span id="progress-reading-count"></span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="view-menu-wrap">
+          <button
+            type="button"
+            id="view-menu-btn"
+            class="btn-secondary view-menu-btn"
+            aria-expanded="false"
+            aria-controls="view-menu-popover"
+          >
+            View <span id="view-menu-badge" class="view-menu-badge" hidden>0</span> ▾
+          </button>
+
+          <div id="view-menu-popover" class="view-menu-popover" hidden>
+            <div class="popover-section">
+              <div class="popover-label">Lineage depth</div>
+              <div class="segmented" role="group" aria-label="Lineage highlight depth">
+                <button type="button" id="mode-direct" class="seg-btn is-active" data-mode="direct">
+                  Direct Replies
+                </button>
+                <button type="button" id="mode-full" class="seg-btn" data-mode="full">
+                  Full Lineage
+                </button>
+              </div>
+            </div>
+
+            <div class="popover-section">
+              <label class="popover-label" for="status-filter">Reading status</label>
+              <select id="status-filter" class="select-control popover-select">
+                <option value="all">All statuses</option>
+                <option value="unread">Unread</option>
+                <option value="reading">Reading</option>
+                <option value="read">Read</option>
+              </select>
+            </div>
+
+            <div class="popover-section popover-toggles">
+              <button
+                type="button"
+                id="toggle-bridges"
+                class="toggle-btn"
+                aria-pressed="true"
+                title="Links between sciences or traditions. When off they are hidden and left out of lineage highlighting."
+                hidden
+              >
+                Cross-Tradition Bridges
+              </button>
+              <button
+                type="button"
+                id="toggle-cross"
+                class="toggle-btn"
+                aria-pressed="false"
+                title="Replies that skip one or more eras. When off they are hidden at rest but still shown for the selected entry."
+              >
+                Long-Range Links
+              </button>
+              <button type="button" id="toggle-core" class="toggle-btn" aria-pressed="false">
+                Core Reading Path
+              </button>
+            </div>
+
+            <div class="popover-section popover-footer">
+              <button
+                type="button"
+                id="export-json"
+                class="btn-secondary popover-export"
+                title="Download this view's entries with your reading status and notes. Export from ALL for a full backup."
+              >
+                Export JSON
+              </button>
+              <button
+                type="button"
+                id="import-json"
+                class="btn-secondary popover-export"
+                title="Merge an exported file back in: reading status, notes and custom entries"
+              >
+                Import JSON
+              </button>
+              <input
+                type="file"
+                id="import-json-input"
+                accept="application/json,.json"
+                hidden
+              />
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="open-add-modal" class="btn-primary">
+          + Add
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar-row-filters">
+      <div class="toolbar-search">
+        <label class="sr-only" for="search-input">Search books, thinkers, or ideas</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search thinker, work, idea..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div
+        id="tradition-filters"
+        class="tradition-filters"
+        role="group"
+        aria-label="Filter by tradition"
+      ></div>
+
+      <div class="filter-tail">
+        <label class="sr-only" for="era-jump">Jump to era</label>
+        <select id="era-jump" class="select-control">
+          <option value="">Jump to era...</option>
+        </select>
+        <button type="button" id="clear-selection" class="btn-link" hidden>
+          Clear
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="tree-pane" aria-label="Genealogy tree">
+      <div class="view-banner">
+        <h1 id="page-title">Genealogy of Ideas</h1>
+        <p id="page-subtitle" class="subtitle"></p>
+      </div>
+
+      <div id="tree-canvas" class="tree-canvas">
+        <svg id="tree-edges" class="tree-edges" aria-hidden="true"></svg>
+        <div id="tree-eras" class="tree-eras"></div>
+      </div>
+    </section>
+
+    <div id="lineage-hint" class="lineage-hint" hidden aria-hidden="true">
+      <span class="lineage-hint-item">
+        <span class="line-sample line-sample--ancestor"></span> Replies to
+      </span>
+      <span class="lineage-hint-item">
+        <span class="line-sample line-sample--descendant"></span> Replied to by
+      </span>
+      <span id="lineage-hint-bridge" class="lineage-hint-item" hidden>
+        <span class="line-sample line-sample--bridge"></span> Cross-tradition bridge
+      </span>
+    </div>
+
+    <aside
+      id="inspector"
+      class="inspector"
+      aria-label="Book details and reading tracker"
+      aria-hidden="true"
+    >
+      <!-- Populated dynamically by src/app.js -->
+    </aside>
+  </main>
+
+  <dialog id="add-book-dialog" class="modal">
+    <form id="add-book-form" class="modal-form" method="dialog">
+      <div class="modal-header">
+        <h2 id="add-modal-title">Add Entry to the Genealogy</h2>
+        <button type="button" id="close-add-modal" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-grid">
+          <label class="field" id="add-book-discipline-field" hidden>
+            <span>Science / Discipline *</span>
+            <select name="discipline" id="add-book-discipline"></select>
+          </label>
+          <label class="field">
+            <span>Book / Work Title *</span>
+            <input type="text" name="title" required placeholder="e.g., Critique of Pure Reason" />
+          </label>
+          <label class="field">
+            <span>Author / Thinker *</span>
+            <input type="text" name="author" required placeholder="e.g., Immanuel Kant" />
+          </label>
+          <label class="field">
+            <span>Year / Period *</span>
+            <input type="text" name="year" required placeholder="e.g., 1781" />
+          </label>
+          <label class="field">
+            <span>Era *</span>
+            <select name="era" id="add-book-era" required></select>
+          </label>
+          <label class="field">
+            <span>Tradition / Alignment</span>
+            <select name="tradition" id="add-book-tradition"></select>
+          </label>
+          <label class="field">
+            <span>One-line Tagline *</span>
+            <input
+              type="text"
+              name="tagline"
+              required
+              placeholder="Core thesis in one sentence"
+            />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Summary / What it argues</span>
+          <textarea
+            name="summary"
+            rows="3"
+            placeholder="Briefly explain the book's central argument and context..."
+          ></textarea>
+        </label>
+
+        <div class="field">
+          <span>Replies To (select one or more earlier entries)</span>
+          <div id="parent-checklist" class="parent-checklist"></div>
+        </div>
+
+        <label class="field">
+          <span>How does it reply to those entries? (optional)</span>
+          <input
+            type="text"
+            name="replyNote"
+            placeholder="e.g., Critiques their assumptions about human knowledge..."
+          />
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancel-add-modal" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary">Add to Tree</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="src/disciplines/political-science.js"></script>
+  <script src="src/disciplines/philosophy.js"></script>
+  <script src="src/disciplines/world-philosophy.js"></script>
+  <script src="src/disciplines/economics.js"></script>
+  <script src="src/disciplines/libertarianism.js"></script>
+  <script src="src/disciplines/warrior-philosophy.js"></script>
+  <script src="src/disciplines/christian-theology.js"></script>
+  <script src="src/disciplines/occultism.js"></script>
+  <script src="src/disciplines/accelerationism.js"></script>
+  <script src="src/disciplines/cross-links.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1590 @@
+(function () {
+  "use strict";
+
+  window.GenealogyDisciplines = window.GenealogyDisciplines || [];
+
+  window.GenealogyDisciplines.push({
+    id: "christian-theology",
+    name: "Christian Theology",
+    shortName: "Theology",
+    color: "#9f1239",
+    soft: "#ffe4e6",
+    subtitle:
+      "Councils, controversies, and confessions — from the Hebrew Bible and Paul through Nicaea, Chalcedon, Aquinas, Luther, Barth, Vatican II, and Japanese theology",
+    emptyIntro:
+      "Christian theology grew explicitly through argument and council decisions: Paul on grace vs. law, Nicaea and Chalcedon on Christ's person and natures, Augustine on grace vs. Pelagius, the East–West Schism (1054), Aquinas, the Reformation and Trent, modern liberal and dialectical theology, and Japanese Christian responses.",
+    storageKeys: {
+      books: "ptree_custom_books_v1:christian-theology",
+      progress: "ptree_progress_v1:christian-theology",
+    },
+    traditions: [
+      { id: "foundations", label: "Scripture & Councils", color: "#b45309", soft: "#fef3c7" },
+      { id: "orthodox", label: "Eastern Orthodox", color: "#0f766e", soft: "#ccfbf1" },
+      { id: "catholic", label: "Catholic & Scholastic", color: "#991b1b", soft: "#fee2e2" },
+      { id: "protestant", label: "Protestant & Modern", color: "#1d4ed8", soft: "#dbeafe" },
+      { id: "japan-christian", label: "Japanese Theology", color: "#6d28d9", soft: "#ede9fe" },
+    ],
+    eras: [
+      {
+        id: "foundations",
+        label: "Foundations",
+        period: "Antiquity – 1st c. AD",
+        universalEra: "antiquity-roots",
+      },
+      {
+        id: "early-church",
+        label: "The Early Church: Defining the Faith",
+        period: "c. 110 – 254",
+        universalEra: "classical-late",
+      },
+      {
+        id: "councils",
+        label: "The Great Councils",
+        period: "318 – 451",
+        universalEra: "classical-late",
+      },
+      {
+        id: "augustine-west",
+        label: "Augustine & The West",
+        period: "400 – 430",
+        universalEra: "classical-late",
+      },
+      {
+        id: "east",
+        label: "The East",
+        period: "c. 500 – 14th c.",
+        universalEra: "medieval",
+      },
+      {
+        id: "medieval-scholastic",
+        label: "Medieval Scholasticism",
+        period: "1098 – 1415",
+        universalEra: "medieval",
+      },
+      {
+        id: "reformation",
+        label: "Reformation & Counter-Reformation",
+        period: "1516 – 1657",
+        universalEra: "renaissance-reformation",
+      },
+      {
+        id: "revival-enlightenment",
+        label: "Revival & Enlightenment",
+        period: "1675 – 1793",
+        universalEra: "early-modern",
+      },
+      {
+        id: "modern-19c",
+        label: "The Modern Era",
+        period: "1799 – 1907",
+        universalEra: "radical-19c",
+      },
+      {
+        id: "twentieth-century",
+        label: "The 20th Century & Japan",
+        period: "1901 – 1984",
+        universalEra: "twentieth-century",
+      },
+      {
+        id: "later",
+        label: "Later Additions",
+        period: "1985 – Present",
+        universalEra: "later",
+      },
+    ],
+    corePath: [
+      "theo-hebrew-bible",
+      "theo-paul",
+      "theo-nicaea",
+      "theo-chalcedon",
+      "theo-augustine-pelagius",
+      "theo-great-schism",
+      "theo-aquinas",
+      "theo-luther",
+      "theo-calvin",
+      "theo-trent",
+      "theo-schleiermacher",
+      "theo-barth",
+      "theo-rahner-delubac",
+      "theo-gutierrez",
+      "theo-kitamori",
+    ],
+    books: [
+      // 1. Foundations (4)
+      {
+        id: "theo-hebrew-bible",
+        title: "The Hebrew Bible (Torah, Prophets & Writings)",
+        author: "Israelite Prophetic Tradition",
+        year: "Antiquity",
+        era: "foundations",
+        tradition: "foundations",
+        tagline: "One God, creation, covenant, and the promised Messiah.",
+        summary:
+          "Sets the foundational grammar of Christian theology: ethical monotheism, a good creation by the one Creator God, covenant promise with Israel, and hope for a coming Messiah who will establish justice and peace.",
+        repliesTo: [],
+      },
+      {
+        id: "theo-gospels",
+        title: "The Synoptic Gospels (Matthew, Mark, Luke)",
+        author: "The Evangelists",
+        year: "c. 65 – 90 AD",
+        era: "foundations",
+        universalEra: "classical-late",
+        tradition: "foundations",
+        tagline: "Jesus as the Messiah, the Kingdom of God, the cross, and the resurrection.",
+        summary:
+          "Proclaims Jesus of Nazareth as the fulfillment of Israel's covenant hopes: inaugurating the Kingdom of God in healing and parables, crucified under Rome, and vindicated by resurrection.",
+        repliesTo: [
+          {
+            id: "theo-hebrew-bible",
+            note: "Presents Jesus's ministry, death, and resurrection as the fulfillment of Israel's covenant and prophetic hope.",
+          },
+        ],
+      },
+      {
+        id: "theo-paul",
+        title: "Romans & Galatians",
+        author: "Paul the Apostle",
+        year: "c. 48 – 57 AD",
+        era: "foundations",
+        universalEra: "classical-late",
+        tradition: "foundations",
+        tagline: "Justified by faith, not works of the Mosaic Law — the root of every debate on grace.",
+        summary:
+          "Replies to Jewish Christians insisting Gentile converts must observe circumcision and the Mosaic Law. Paul argues all stand equal before grace: justification is by faith in Christ, not works of the Law.",
+        repliesToExternal: ["Judaizing Christians (Mosaic Law requirement)"],
+        repliesTo: [
+          {
+            id: "theo-gospels",
+            note: "Interprets the cross and resurrection as universal salvation opening Abraham's promise to Gentiles.",
+          },
+          {
+            id: "theo-hebrew-bible",
+            note: "Rereads Abraham's faith (Genesis 15) as prior to and deeper than the Sinai Law.",
+          },
+        ],
+      },
+      {
+        id: "theo-john",
+        title: "The Gospel of John",
+        author: "Johannine Tradition",
+        year: "c. 90 – 100 AD",
+        era: "foundations",
+        universalEra: "classical-late",
+        tradition: "foundations",
+        tagline: "'In the beginning was the Word (Logos)... and the Word became flesh.'",
+        summary:
+          "Borrows the Greek philosophical concept of Logos (mediated through Philo of Alexandria and Stoicism) to proclaim that the eternal divine Word became concrete human flesh in Jesus—where Greek philosophy and Christianity first meet.",
+        repliesToExternal: ["Philo of Alexandria", "Stoic Logos"],
+        repliesTo: [
+          {
+            id: "theo-gospels",
+            note: "Deepens the Synoptic story into cosmic theology of the pre-existent Word made flesh.",
+          },
+          {
+            id: "theo-hebrew-bible",
+            note: "Echoes Genesis 1 ('In the beginning') and Wisdom literature to reveal Christ as Creator Logos.",
+          },
+        ],
+      },
+
+      // 2. The Early Church: Defining the Faith (6)
+      {
+        id: "theo-ignatius",
+        title: "Epistles (To the Smyrnaeans & Ephesians)",
+        author: "Ignatius of Antioch",
+        year: "c. 110",
+        era: "early-church",
+        tradition: "foundations",
+        tagline: "Against Docetism: Christ truly suffered in the flesh, and the bishop anchors unity.",
+        summary:
+          "Written while marched in chains to martyrdom in Rome. Replies to Docetists (who claimed Christ only 'appeared' to have a physical body) by insisting Jesus truly ate, bled, and died, with the local bishop guarding Eucharistic unity.",
+        repliesToExternal: ["Docetism"],
+        repliesTo: [
+          {
+            id: "theo-john",
+            note: "Defends the concrete 'Word became flesh' against spiritualizing Docetist denials of Christ's body.",
+          },
+          {
+            id: "theo-paul",
+            note: "Continues Pauline martyrdom witness and unity of the local church body.",
+          },
+        ],
+      },
+      {
+        id: "theo-justin",
+        title: "First Apology & Dialogue with Trypho",
+        author: "Justin Martyr",
+        year: "c. 155",
+        era: "early-church",
+        tradition: "foundations",
+        tagline: "'Seeds of the Logos' were sown in Greek philosophy — Christianity is the true philosophy.",
+        summary:
+          "Replies both to pagan Roman critics and to Jewish interlocutors (Dialogue with Trypho). Argues that Socrates and Plato glimpsed fragments of the Logos (Logos spermatikos), while Christians know the whole Logos incarnate.",
+        repliesToExternal: ["Pagan philosophers", "Trypho (Jewish dialogue)"],
+        repliesTo: [
+          {
+            id: "theo-john",
+            note: "Expands John's Logos prologue to claim all philosophical truth as Christ's scattered seeds.",
+          },
+        ],
+      },
+      {
+        id: "theo-marcion",
+        title: "Antitheses (Marcionite Canon)",
+        author: "Marcion of Sinope",
+        year: "c. 144",
+        era: "early-church",
+        tradition: "foundations",
+        tagline: "Rejects the Old Testament God as wrathful and keeps only Luke and Paul — forcing the biblical canon.",
+        summary:
+          "Contrasts the strict, judging Creator God of the Hebrew Bible against the merciful Father revealed by Jesus. By purging the Old Testament and shrinking Scripture to an edited Luke and ten Pauline letters, Marcion forced the Church to define its official canon.",
+        repliesTo: [
+          {
+            id: "theo-paul",
+            note: "Radicalizes Paul's Law-versus-Grace contrast into an irreconcilable split between two gods.",
+          },
+        ],
+      },
+      {
+        id: "theo-irenaeus",
+        title: "Against Heresies (Adversus Haereses)",
+        author: "Irenaeus of Lyons",
+        year: "c. 180",
+        era: "early-church",
+        tradition: "foundations",
+        tagline: "One God created and redeemed the world; Christ recapitulates humanity via apostolic succession.",
+        summary:
+          "Replies to Gnostic dualism and Marcion's rejection of creation. Proves the Creator of Genesis and the Father of Jesus are the same good God, explains salvation as Christ 'recapitulating' every stage of human life, and anchors truth in public apostolic succession.",
+        repliesToExternal: ["Gnosticism"],
+        repliesTo: [
+          {
+            id: "theo-marcion",
+            note: "Refutes Marcion's two-god split by uniting Old and New Testaments into one economy of salvation.",
+          },
+          {
+            id: "theo-ignatius",
+            note: "Develops episcopal succession from the apostles as the public safeguard of true teaching.",
+          },
+          {
+            id: "theo-paul",
+            note: "Adapts Paul's Second Adam theology into 'recapitulation' (anakephalaiōsis).",
+          },
+        ],
+      },
+      {
+        id: "theo-tertullian",
+        title: "Prescription Against Heretics & Against Praxeas",
+        author: "Tertullian",
+        year: "c. 200 – 215",
+        era: "early-church",
+        tradition: "catholic",
+        tagline: "'What has Athens to do with Jerusalem?' — coins the Latin terms Trinitas and persona.",
+        summary:
+          "Replies sharply to Marcion and philosophical speculation in theology. Rejects blending Scripture with Stoic or Platonic dialectics ('What has Athens to do with Jerusalem?'), while crafting foundational Latin Trinitarian vocabulary: one substantia in three personae (Trinitas).",
+        repliesTo: [
+          {
+            id: "theo-marcion",
+            note: "Five-book demolition of Marcion defending the goodness of creation and the Old Testament.",
+          },
+          {
+            id: "theo-justin",
+            note: "Rejects Justin's warm bridge between Greek philosophy (Athens) and biblical faith (Jerusalem).",
+          },
+        ],
+      },
+      {
+        id: "theo-clement-origen",
+        title: "Stromata & On First Principles (De Principiis)",
+        author: "Clement of Alexandria & Origen",
+        year: "c. 195 – 250",
+        era: "early-church",
+        tradition: "orthodox",
+        tagline: "Philosophy prepares for faith; allegorical Scripture and hope for universal restoration (apokatastasis).",
+        summary:
+          "Gives the opposite answer to Tertullian: Greek philosophy was a God-given tutor leading Greeks to Christ just as the Law led Israel. Origen pioneers systematic theology and three-level allegorical exegesis, speculating that all souls (even the devil) might finally be restored (apokatastasis).",
+        repliesTo: [
+          {
+            id: "theo-tertullian",
+            note: "Defends philosophical inquiry as handmaid to faith against Tertullian's anti-Athens polemic.",
+          },
+          {
+            id: "theo-justin",
+            note: "Builds the Alexandrian school on Justin's Logos theology and allegorical reading of Scripture.",
+          },
+        ],
+      },
+
+      // 3. The Great Councils (7)
+      {
+        id: "theo-arius",
+        title: "Thalia ('There Was When He Was Not')",
+        author: "Arius",
+        year: "c. 318",
+        era: "councils",
+        tradition: "foundations",
+        tagline: "The Son is the supreme creature made by the Father — 'there was when He was not.'",
+        summary:
+          "Protecting strict monotheism and divine transcendence, Arius argues that if the Father begot the Son, the Son had a beginning and was created out of nothing as the first, highest instrument of creation—not co-eternal or fully equal to God.",
+        repliesTo: [
+          {
+            id: "theo-clement-origen",
+            note: "Pushes Origen's subordination of the Son to the Father to the conclusion that the Son is a creature.",
+          },
+        ],
+      },
+      {
+        id: "theo-nicaea",
+        title: "Council of Nicaea & On the Incarnation",
+        author: "Athanasius & First Council of Nicaea",
+        year: "325",
+        era: "councils",
+        tradition: "foundations",
+        tagline: "The Son is homoousios ('of one substance') with the Father — only God can save.",
+        summary:
+          "Replies decisively to Arius at the first ecumenical council. Declares the Son is 'begotten, not made, of the same substance (homoousios) as the Father.' Athanasius argues throughout exile that no creature can unite fallen humanity to God.",
+        repliesTo: [
+          {
+            id: "theo-arius",
+            note: "Condemns Arianism and defines the Son as homoousios ('same substance') with the Father.",
+          },
+        ],
+      },
+      {
+        id: "theo-cappadocians",
+        title: "Cappadocian Synthesis & Council of Constantinople",
+        author: "Basil, Gregory of Nyssa, Gregory of Nazianzus & Constantinople I",
+        year: "360 – 381",
+        era: "councils",
+        tradition: "orthodox",
+        tagline: "One essence (ousia) in three persons (hypostases), and the Holy Spirit is fully God.",
+        summary:
+          "Completes Nicaea by clarifying the exact grammar of the Trinity—distinguishing one divine ousia (essence) from three distinct hypostases (persons)—and defending the full divinity of the Holy Spirit against the Pneumatomachi at Constantinople (381).",
+        repliesTo: [
+          {
+            id: "theo-nicaea",
+            note: "Refines Nicaea's homoousios to guard against modalism and affirms the Spirit's full deity.",
+          },
+          {
+            id: "theo-arius",
+            note: "Defeats late neo-Arian arguments (Eunomius) on divine incomprehensibility.",
+          },
+        ],
+      },
+      {
+        id: "theo-nestorius",
+        title: "Christotokos Controversy",
+        author: "Nestorius",
+        year: "428",
+        era: "councils",
+        tradition: "foundations",
+        tagline: "Mary is 'Mother of Christ' (Christotokos), not 'Mother of God' (Theotokos).",
+        summary:
+          "Trying to protect God's transcendence from suffering and birth, Patriarch Nestorius objects to calling Mary Theotokos ('God-bearer'). Critics charged that separating what happened to Jesus's humanity from the divine Logos split Christ into two distinct persons.",
+        repliesTo: [
+          {
+            id: "theo-cappadocians",
+            note: "Attempts to keep Christ's divine and human predicates strictly apart after Trinitarian orthodoxy.",
+          },
+        ],
+      },
+      {
+        id: "theo-ephesus",
+        title: "Council of Ephesus (Mary as Theotokos)",
+        author: "Cyril of Alexandria & Council of Ephesus",
+        year: "431",
+        era: "councils",
+        tradition: "foundations",
+        tagline: "Christ is one united subject (person), so Mary is truly Theotokos — God-bearer.",
+        summary:
+          "Replies to Nestorius: if the baby born of Mary was not personally identical with the eternal Son of God, then the Incarnation never truly happened. Confirms Mary as Theotokos to safeguard the single personal unity of Christ.",
+        repliesTo: [
+          {
+            id: "theo-nestorius",
+            note: "Condemns Nestorius's division of Christ and affirms the hypostatic unity of the Word made flesh.",
+          },
+        ],
+      },
+      {
+        id: "theo-eutyches",
+        title: "Monophysitism (One Absorbed Nature)",
+        author: "Eutyches",
+        year: "448",
+        era: "councils",
+        tradition: "foundations",
+        tagline: "Overcorrects against Nestorius: after the union, Christ has only one divine-dominated nature.",
+        summary:
+          "In zeal against Nestorius's two-person split, the monk Eutyches swings to the opposite extreme: Christ's humanity was absorbed into his divinity like a drop of honey in the sea, leaving only one nature.",
+        repliesTo: [
+          {
+            id: "theo-nestorius",
+            note: "Overreacts against Nestorian separation by collapsing humanity into divinity.",
+          },
+          {
+            id: "theo-ephesus",
+            note: "Pushes Cyril's 'one incarnate nature' formula beyond its orthodox intent.",
+          },
+        ],
+      },
+      {
+        id: "theo-chalcedon",
+        title: "Leo's Tome & Council of Chalcedon",
+        author: "Pope Leo I & Council of Chalcedon",
+        year: "451",
+        era: "councils",
+        tradition: "foundations",
+        tagline: "One person in two natures — 'without confusion, without change, without division, without separation.'",
+        summary:
+          "Replies simultaneously to Eutyches (with 'without confusion or change') and to Nestorius (with 'without division or separation'). Defines classical Christology—yet triggered the first lasting schism as Oriental Orthodox churches (Coptic, Armenian, Ethiopian, Syriac) rejected Chalcedon.",
+        repliesTo: [
+          {
+            id: "theo-eutyches",
+            note: "Rejects Eutychian absorption: Christ's human and divine natures remain unconfused and unchanged.",
+          },
+          {
+            id: "theo-nestorius",
+            note: "Rejects Nestorian division: the two natures concur in one person without separation.",
+          },
+          {
+            id: "theo-ephesus",
+            note: "Reaffirms Ephesus's Theotokos and single-person unity alongside Leo's Tome.",
+          },
+        ],
+      },
+
+      // 4. Augustine & The West (2)
+      {
+        id: "theo-augustine-pelagius",
+        title: "Grace, Original Sin & Predestination (vs. Pelagius)",
+        author: "Augustine of Hippo",
+        year: "412 – 430",
+        era: "augustine-west",
+        tradition: "catholic",
+        tagline: "Original sin wounds the will; only sovereign grace saves — shaping Catholicism, Luther, and Calvin.",
+        summary:
+          "Replies to Pelagius, a British monk who argued humans retain natural ability to choose good and avoid sin without special inward grace. Augustine counters with inherited original sin and sovereign predestining grace—setting the agenda for all later Western soteriology.",
+        repliesToExternal: ["Pelagius"],
+        repliesTo: [
+          {
+            id: "theo-paul",
+            note: "Expounds Romans 5 and 9 to ground total dependence on divine grace and predestination.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-augustine-donatists",
+        title: "On Baptism & Sacramental Efficacy (vs. Donatists)",
+        author: "Augustine of Hippo",
+        year: "400 – 411",
+        era: "augustine-west",
+        tradition: "catholic",
+        tagline: "Sacraments work because Christ administers them, not because the priest is morally pure.",
+        summary:
+          "Replies to North African Donatists who insisted baptisms and ordinations performed by morally compromised clergy were void. Augustine establishes that Christ is the true minister of the sacraments—protecting the Church from endless purist schisms.",
+        repliesToExternal: ["Donatism"],
+        repliesTo: [
+          {
+            id: "theo-ignatius",
+            note: "Preserves visible Catholic church unity and sacramental order against rigorist schism.",
+            cross: false,
+          },
+        ],
+      },
+
+      // 5. The East (5)
+      {
+        id: "theo-pseudo-dionysius",
+        title: "Mystical Theology & Celestial Hierarchy",
+        author: "Pseudo-Dionysius the Areopagite",
+        year: "c. 500",
+        era: "east",
+        universalEra: "classical-late",
+        tradition: "orthodox",
+        tagline: "Apophatic (negative) theology: God surpasses every name, concept, and being.",
+        summary:
+          "Synthesizes late Neoplatonism (Proclus) with Christian liturgy. Teaches both affirmative naming and higher apophatic 'unknowing'—stripping away every creaturely concept to enter the dazzling darkness of God beyond being—plus cosmic angelic hierarchies.",
+        repliesTo: [
+          {
+            id: "theo-cappadocians",
+            note: "Extends Gregory of Nyssa's divine darkness mysticism into systematic apophatic theology.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-maximus",
+        title: "Ambigua & Two Wills of Christ (Theosis)",
+        author: "Maximus the Confessor",
+        year: "c. 640 – 662",
+        era: "east",
+        universalEra: "early-medieval",
+        tradition: "orthodox",
+        tagline: "Against Monothelitism: Christ has both human and divine wills; God became human for our deification (theosis).",
+        summary:
+          "Replies to imperial Monothelitism (the compromise claim that Christ had only one will), suffering mutilation and exile. Argues a real human nature requires a real human will freely aligned with the divine will in Gethsemane—and frames salvation as cosmic theosis.",
+        repliesToExternal: ["Monothelitism"],
+        repliesTo: [
+          {
+            id: "theo-chalcedon",
+            note: "Defends Chalcedon's 'two natures' by insisting each nature possesses its own real will and energy.",
+            cross: false,
+          },
+          {
+            id: "theo-pseudo-dionysius",
+            note: "Integrates Dionysian mysticism and cosmic return into Chalcedonian Christology.",
+          },
+        ],
+      },
+      {
+        id: "theo-john-damascus",
+        title: "Three Treatises on the Divine Images (Nicaea II)",
+        author: "John of Damascus",
+        year: "c. 730 / 787",
+        era: "east",
+        universalEra: "early-medieval",
+        tradition: "orthodox",
+        tagline: "Because God became visible matter in Christ, icons may be painted and venerated.",
+        summary:
+          "Replies to Byzantine Iconoclast emperors who banned religious images as idolatry. John distinguishes worship owed to God alone (latreia) from honor (proskynēsis) shown to icons, arguing that banning icons denies the physical reality of the Incarnation—vindicated at Nicaea II (787).",
+        repliesToExternal: ["Byzantine Iconoclasm"],
+        repliesTo: [
+          {
+            id: "theo-maximus",
+            note: "Applies Maximus's cosmic affirmation of matter and Christ's humanity to defend sacred icons.",
+          },
+          {
+            id: "theo-chalcedon",
+            note: "Grounds the depictability of Christ in his true visible human nature.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-great-schism",
+        title: "The Great Schism (Filioque & Papal Primacy)",
+        author: "Eastern & Western Churches",
+        year: "1054",
+        era: "east",
+        tradition: "orthodox",
+        tagline: "East and West divide over universal papal jurisdiction and the Western 'filioque' addition.",
+        summary:
+          "Mutual excommunications in 1054 crystallize centuries of estrangement between Rome and Constantinople. Key theological flashpoints: Rome's unilateral insertion of 'and from the Son' (filioque) into the Nicene Creed and competing visions of papal supremacy vs. conciliar pentarchy.",
+        repliesTo: [
+          {
+            id: "theo-cappadocians",
+            note: "Eastern theologians defend the Creed of Constantinople (381) and the Father as sole source of the Spirit.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-palamas",
+        title: "Triads in Defense of the Holy Hesychasts",
+        author: "Gregory Palamas",
+        year: "c. 1338 – 1351",
+        era: "east",
+        tradition: "orthodox",
+        tagline: "God's essence is unknowable, yet his uncreated energies are truly experienced in prayer.",
+        summary:
+          "Replies to Barlaam of Calabria's scholastic rationalism, which mocked Mount Athos monks' claim to experience the uncreated Light of Tabor. Palamas distinguishes God's transcendent essence (ousia) from his uncreated energies (energeiai)—becoming the doctrinal pillar of Orthodox mysticism.",
+        repliesToExternal: ["Barlaam of Calabria"],
+        repliesTo: [
+          {
+            id: "theo-pseudo-dionysius",
+            note: "Reconciles apophatic unknowability of God's essence with real experiential communion in energies.",
+            cross: false,
+          },
+          {
+            id: "theo-maximus",
+            note: "Builds theosis directly on Maximus's theology of uncreated divine grace.",
+          },
+        ],
+      },
+
+      // 6. Medieval Scholasticism (7)
+      {
+        id: "theo-anselm",
+        title: "Cur Deus Homo (Why God Became Human)",
+        author: "Anselm of Canterbury",
+        year: "1098",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "Satisfaction theory of atonement: Christ's death restores God's offended honor, not a ransom to the devil.",
+        summary:
+          "Replies to the patristic 'ransom to the devil' motif. Argues that sin robs God of due honor; only a human owes satisfaction, yet only God can render infinite restitution—so only the God-man Christ can make satisfaction.",
+        repliesToExternal: ["Patristic 'ransom to the devil' theory"],
+        repliesTo: [
+          {
+            id: "theo-augustine-pelagius",
+            note: "Applies Augustine's gravity of sin and grace inside rational scholastic argument.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-abelard",
+        title: "Commentary on Romans (Moral Influence Atonement)",
+        author: "Peter Abelard",
+        year: "c. 1135",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "The cross saves not by legal satisfaction, but by kindling answering love in us.",
+        summary:
+          "Replies to Anselm's honor-satisfaction account (asking why a loving God needed innocent blood to forgive). Argues the cross displays divine love so vividly that it awakens responsive love and transforms sinners—provoking Bernard of Clairvaux to seek his condemnation.",
+        repliesTo: [
+          {
+            id: "theo-anselm",
+            note: "Rejects Anselm's legalistic satisfaction in favor of Christ's cross transforming human hearts to love.",
+          },
+        ],
+      },
+      {
+        id: "theo-lombard",
+        title: "Four Books of Sentences",
+        author: "Peter Lombard",
+        year: "c. 1150",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "Systematizes patristic authorities into the textbook every medieval theologian commented on.",
+        summary:
+          "Gathers competing opinions from Augustine and the Church Fathers on God, creation, Christ, and the seven sacraments, resolving contradictions through dialectical questions. Became the universal theology textbook of medieval universities.",
+        repliesTo: [
+          {
+            id: "theo-augustine-pelagius",
+            note: "Organizes Augustinian and patristic doctrine into a systematic university curriculum.",
+            cross: false,
+          },
+          {
+            id: "theo-abelard",
+            note: "Adapts Abelard's Sic et Non method of juxtaposing patristic authorities to reconcile them.",
+          },
+        ],
+      },
+      {
+        id: "theo-aquinas",
+        title: "Summa Theologiae",
+        author: "Thomas Aquinas",
+        year: "1265 – 1274",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "Combines Aristotle and Augustine: grace does not destroy nature, it perfects it.",
+        summary:
+          "Surpasses Lombard's Sentences with an architectonic synthesis of Aristotelian reason and Augustinian revelation. Establishes the Catholic standard: faith and reason never truly conflict, and supernatural grace elevates rather than abolishes created nature.",
+        repliesTo: [
+          {
+            id: "theo-lombard",
+            note: "Replaces the loose topical order of Lombard's Sentences with an exit-and-return theological architecture.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Preserves Augustine's primacy of grace while affirming real secondary creaturely freedom.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-bonaventure",
+        title: "The Soul's Journey into God (Itinerarium Mentis in Deum)",
+        author: "Bonaventure",
+        year: "1259",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "Franciscan reply to Aristotelianism: return to Augustine and contemplative ascent into God.",
+        summary:
+          "Contemporary with Aquinas, the Franciscan master resists letting Aristotelian naturalism overshadow Augustine and Francis of Assisi. Maps a six-stage mystical pilgrimage through creation and the soul up to ecstatic union with the crucified Christ.",
+        repliesTo: [
+          {
+            id: "theo-aquinas",
+            note: "Warns against over-reliance on pagan Aristotle, prioritizing Augustinian illumination and love.",
+          },
+          {
+            id: "theo-pseudo-dionysius",
+            note: "Culminates the soul's ascent in Dionysian mystical darkness and ecstatic love.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-eckhart",
+        title: "German Sermons & Parisian Questions",
+        author: "Meister Eckhart",
+        year: "c. 1300 – 1327",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "Pushes negative theology to the limit: the 'ground' (Grund) of the soul is one with God's ground.",
+        summary:
+          "Takes apophatic mysticism beyond Scholastic caution: by radical detachment (Gelassenheit), the 'spark' or 'ground' of the soul gives birth to the Son and is indistinguishable from the Godhead's own ground—prompting papal condemnation of 28 propositions after his death.",
+        repliesTo: [
+          {
+            id: "theo-pseudo-dionysius",
+            note: "Radicalizes Dionysian apophaticism into identity between the detached soul-ground and the Godhead.",
+            cross: false,
+          },
+          {
+            id: "theo-aquinas",
+            note: "Inverts Thomistic analogy of being in his Parisian Questions ('God is intellect before being').",
+          },
+        ],
+      },
+      {
+        id: "theo-wycliffe-hus",
+        title: "On the Truth of Sacred Scripture & De Ecclesia",
+        author: "John Wycliffe & Jan Hus",
+        year: "1378 – 1415",
+        era: "medieval-scholastic",
+        tradition: "protestant",
+        tagline: "Forerunners of the Reformation: Scripture alone holds supreme authority against papal corruption.",
+        summary:
+          "Replies to the Avignon papacy, Papal Schism, and clerical wealth. Wycliffe translates the Bible into English and insists the true Church is the invisible body of the elect; Jan Hus preaches reform in Bohemia until burned at the Council of Constance (1415).",
+        repliesToExternal: ["Late medieval papal corruption"],
+        repliesTo: [
+          {
+            id: "theo-augustine-pelagius",
+            note: "Appeals to Augustine's theology of the invisible predestined Church against corrupt hierarchy.",
+            cross: false,
+          },
+          {
+            id: "theo-aquinas",
+            note: "Challenges Scholastic papalism and transubstantiation with direct scriptural authority.",
+          },
+        ],
+      },
+
+      // 7. Reformation & Counter-Reformation (12)
+      {
+        id: "theo-erasmus",
+        title: "Novum Instrumentum (Greek New Testament) & Praise of Folly",
+        author: "Desiderius Erasmus",
+        year: "1516",
+        era: "reformation",
+        tradition: "catholic",
+        tagline: "Ad fontes ('back to the sources'): critical Greek New Testament and satire of clerical corruption.",
+        summary:
+          "Publishes the first printed Greek New Testament alongside a fresh Latin translation—exposing Vulgate errors like 'do penance' vs. 'repent'—and mocks Scholastic hair-splitting and corrupt friars, while remaining loyal to Catholic unity.",
+        repliesTo: [
+          {
+            id: "theo-lombard",
+            note: "Urges abandoning barren Scholastic commentaries to return directly to Scripture and the Church Fathers.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-luther",
+        title: "95 Theses & Freedom of a Christian",
+        author: "Martin Luther",
+        year: "1517 – 1520",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "Sola fide, sola gratia, sola scriptura — justification by faith alone, not indulgences or merit.",
+        summary:
+          "Replies to Tetzel's indulgence sales and late-medieval theology of earning grace. Returning to Paul and Augustine, Luther proclaims that sinners are declared righteous solely by trusting Christ's promise (sola fide, sola gratia), tested by Scripture alone (sola scriptura).",
+        repliesTo: [
+          {
+            id: "theo-erasmus",
+            note: "Uses Erasmus's Greek New Testament ('metanoeite' = repent) to ignite the 95 Theses.",
+          },
+          {
+            id: "theo-wycliffe-hus",
+            note: "Defends condemned teachings of Jan Hus at the Leipzig Debate (1519) on Scripture over councils.",
+          },
+          {
+            id: "theo-paul",
+            note: "Rediscovers Romans 1:17 ('the righteous shall live by faith') as the breakthrough of the Reformation.",
+            cross: true,
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Revives Augustinian monergistic grace against late-medieval semi-Pelagian merit.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-erasmus-luther",
+        title: "On Free Will (1524) vs. Bondage of the Will (1525)",
+        author: "Erasmus vs. Martin Luther",
+        year: "1524 – 1525",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "A direct duel: Erasmus defends human cooperation with grace; Luther insists the fallen will is bound.",
+        summary:
+          "The defining theological exchange of the Reformation. Erasmus argues that Scripture's moral commands imply humans can freely cooperate with grace; Luther replies in Bondage of the Will that apart from God's liberating Spirit, the human will is enslaved to self and sin.",
+        repliesTo: [
+          {
+            id: "theo-erasmus",
+            note: "Erasmus targets Luther's determinism on human responsibility; Luther replies line by line.",
+          },
+          {
+            id: "theo-luther",
+            note: "Luther calls Bondage of the Will the centerpiece of his theology against synergistic free will.",
+          },
+        ],
+      },
+      {
+        id: "theo-zwingli",
+        title: "Commentary on True and False Religion (Marburg Colloquy)",
+        author: "Huldrych Zwingli",
+        year: "1525 / 1529",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "Replies to Luther on the Eucharist: the bread and wine signify Christ's body symbolically.",
+        summary:
+          "Leads the Swiss Reformation in Zurich and clashes with Luther at the Marburg Colloquy (1529). Agreeing on 14 of 15 articles, they split permanently over the Lord's Supper: Luther insists on Christ's real bodily presence, while Zwingli reads 'This is my body' as 'This signifies my body.'",
+        repliesTo: [
+          {
+            id: "theo-luther",
+            note: "Rejects Luther's real bodily presence in the Eucharist in favor of spiritual memorialism.",
+          },
+        ],
+      },
+      {
+        id: "theo-anabaptists",
+        title: "Schleitheim Confession (Radical Reformation)",
+        author: "The Anabaptists (Grebel, Sattler & Menno Simons)",
+        year: "1527",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "Luther and Zwingli stopped halfway: adult believers' baptism, pacifism, and separation from the state.",
+        summary:
+          "Replies to Magisterial Reformers for preserving infant baptism and state-enforced churches. Insists on voluntary adult believers' baptism, refusal of the sword and oaths, and gathered discipleship outside state coercion—giving rise to Mennonites and Amish.",
+        repliesTo: [
+          {
+            id: "theo-zwingli",
+            note: "Breaks with Zwingli in Zurich over infant baptism and Zurich city-council control of reform.",
+          },
+          {
+            id: "theo-luther",
+            note: "Critiques Luther's retention of state-church Christendom and coercive magistracy.",
+          },
+        ],
+      },
+      {
+        id: "theo-calvin",
+        title: "Institutes of the Christian Religion",
+        author: "John Calvin",
+        year: "1536 – 1559",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "Systematizes Reformed theology around God's absolute sovereignty and double predestination.",
+        summary:
+          "Organizes second-generation Protestant theology with unmatched clarity. Centers every doctrine—creation, providence, election, the spiritual presence in the Eucharist, and church discipline—on the absolute majesty and sovereignty of God.",
+        repliesTo: [
+          {
+            id: "theo-luther",
+            note: "Systematizes Lutheran justification while reshaping ecclesiology and Eucharistic theology.",
+          },
+          {
+            id: "theo-zwingli",
+            note: "Mediates between Luther and Zwingli with a real spiritual feeding on Christ by the Spirit.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Pushes Augustinian election into explicit double predestination.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-trent",
+        title: "Council of Trent (Decrees on Justification & Sacraments)",
+        author: "Council of Trent",
+        year: "1545 – 1563",
+        era: "reformation",
+        tradition: "catholic",
+        tagline: "Catholic reply to the Reformation: justification by faith and works, Scripture and Tradition, seven sacraments.",
+        summary:
+          "Defines Counter-Reformation Catholicism against Protestantism. Affirms that justifying grace genuinely transforms the sinner inwardly (faith active in love and good works), places Apostolic Tradition alongside Scripture, and codifies the seven sacraments.",
+        repliesTo: [
+          {
+            id: "theo-luther",
+            note: "Condemns 'faith alone' without inner renewal and affirms cooperation with grace.",
+          },
+          {
+            id: "theo-calvin",
+            note: "Rejects unconditional predestination and Protestant reductions of the sacraments.",
+          },
+          {
+            id: "theo-aquinas",
+            note: "Reaffirms Thomistic theology of grace perfecting nature and sacramental causality.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-catholic-renewal",
+        title: "Spiritual Exercises, Interior Castle & Dark Night of the Soul",
+        author: "Ignatius of Loyola, Teresa of Ávila & John of the Cross",
+        year: "1548 – 1585",
+        era: "reformation",
+        tradition: "catholic",
+        tagline: "Catholic renewal in global mission and deep contemplative mysticism ('dark night of the soul').",
+        summary:
+          "Embodies the inner spiritual vitality of Catholic renewal: Ignatius's Jesuits pioneer disciplined discernment and worldwide missions, while Spanish Carmelites Teresa of Ávila and John of the Cross chart contemplative union through purification and the 'dark night of the soul.'",
+        repliesTo: [
+          {
+            id: "theo-trent",
+            note: "Translates Tridentine Catholic reform into missionary action and Carmelite mystical renewal.",
+          },
+        ],
+      },
+      {
+        id: "theo-hooker",
+        title: "Of the Laws of Ecclesiastical Polity",
+        author: "Richard Hooker",
+        year: "1593",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "Anglican via media: Scripture, Tradition, and Reason together.",
+        summary:
+          "Replies to English Puritans who demanded stripping away every church practice not explicitly commanded in the Bible. Hooker defends a balanced Anglican 'middle way' integrating Scripture, historical church wisdom, and natural reason.",
+        repliesTo: [
+          {
+            id: "theo-calvin",
+            note: "Resists strict Genevan biblicism from English Puritans by defending reason and church tradition.",
+          },
+          {
+            id: "theo-aquinas",
+            note: "Retrieves Thomistic natural law and reason inside the Church of England.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-arminius",
+        title: "Declaration of Sentiments (Remonstrance)",
+        author: "Jacobus Arminius",
+        year: "1608",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "Replies to Calvin: grace is resistible, election rests on foreseen faith, and Christ died for all.",
+        summary:
+          "Replies from within the Dutch Reformed Church against strict Calvinist supralapsarianism, worried it makes God the author of sin. Teaches prevenient grace given to all, resistible grace, and conditional election based on foreseen faith.",
+        repliesTo: [
+          {
+            id: "theo-calvin",
+            note: "Challenges unconditional double predestination and irresistible grace to preserve human responsibility.",
+          },
+        ],
+      },
+      {
+        id: "theo-dort",
+        title: "Canons of the Synod of Dort (TULIP)",
+        author: "Synod of Dort",
+        year: "1618 – 1619",
+        era: "reformation",
+        tradition: "protestant",
+        tagline: "Reformed reply to Arminius: the Five Points of Calvinism (Total Depravity to Perseverance).",
+        summary:
+          "International Reformed synod convened to answer Arminius's followers (the Remonstrants). Rejects conditional election and resistible grace, summarizing orthodox Calvinism in the five canons later nicknamed TULIP.",
+        repliesTo: [
+          {
+            id: "theo-arminius",
+            note: "Condemns the five Arminian Remonstrant articles and codifies the Five Points of Calvinism.",
+          },
+          {
+            id: "theo-calvin",
+            note: "Formalizes Calvinist soteriology into confessional Reformed orthodoxy.",
+          },
+        ],
+      },
+      {
+        id: "theo-jansenius-pascal",
+        title: "Augustinus & Provincial Letters",
+        author: "Cornelius Jansen & Blaise Pascal",
+        year: "1640 / 1657",
+        era: "reformation",
+        universalEra: "early-modern",
+        tradition: "catholic",
+        tagline: "Augustinian Catholics attack Jesuit casuistry and Molinist free will.",
+        summary:
+          "Jansenius revives strict Augustinian predestination inside Catholicism, sparking fierce conflict with Jesuit theologians (Luis de Molina) who emphasized human free cooperation. Pascal's dazzling satirical Provincial Letters expose lax Jesuit moral casuistry.",
+        repliesToExternal: ["Luis de Molina (Jesuit casuistry)"],
+        repliesTo: [
+          {
+            id: "theo-catholic-renewal",
+            note: "Critiques Jesuit moral accommodation and Molinist free will from Port-Royal Augustinianism.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Reasserts uncompromising Augustinian efficacious grace inside the Catholic Church.",
+            cross: true,
+          },
+        ],
+      },
+
+      // 8. Revival & Enlightenment (3)
+      {
+        id: "theo-pietism-wesley",
+        title: "Pia Desideria & Methodist Revival",
+        author: "Philipp Jakob Spener & John Wesley",
+        year: "1675 – 1780s",
+        era: "revival-enlightenment",
+        tradition: "protestant",
+        tagline: "Answers cold Protestant scholasticism with 'the strangely warmed heart' and holiness.",
+        summary:
+          "Replies to dry post-Reformation doctrinal orthodoxy that neglected personal conversion and love. Spener's German Pietism emphasizes small-group Bible study and living faith; John Wesley carries this into Methodism with Arminian grace and pursuit of Christian perfection.",
+        repliesTo: [
+          {
+            id: "theo-luther",
+            note: "Reforms stagnant Lutheran orthodoxy by recovering personal trust and transformed holy living.",
+            cross: false,
+          },
+          {
+            id: "theo-arminius",
+            note: "Wesley explicitly adopts Arminian universal grace and free response against Calvinist determinism.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-edwards",
+        title: "Freedom of the Will & Religious Affections",
+        author: "Jonathan Edwards",
+        year: "1746 – 1754",
+        era: "revival-enlightenment",
+        tradition: "protestant",
+        tagline: "Calvinist reply to Arminianism paired with a psychology of Great Awakening experience.",
+        summary:
+          "Defends strict Calvinist sovereignty against rising Enlightenment Arminianism while defending the First Great Awakening. Distinguishes true spiritual affections (a new sense of divine beauty) from mere emotional frenzy, and argues free choice always follows the mind's strongest inclination.",
+        repliesTo: [
+          {
+            id: "theo-arminius",
+            note: "Dismantles libertarian Arminian free will as philosophically incoherent.",
+            cross: false,
+          },
+          {
+            id: "theo-dort",
+            note: "Combines Reformed predestination with vibrant Great Awakening experiential piety.",
+          },
+        ],
+      },
+      {
+        id: "theo-enlightenment",
+        title: "Deism, Critique of Miracles & Religion Within Reason Alone",
+        author: "Deists, David Hume & Immanuel Kant",
+        year: "1696 – 1793",
+        era: "revival-enlightenment",
+        universalEra: "revolution-idealism",
+        tradition: "protestant",
+        tagline: "Enlightenment challenge: reason judges revelation, miracles are doubted, religion reduces to morality.",
+        summary:
+          "Challenges traditional Christianity from outside and within: English Deists reject mystery for natural religion; Hume attacks miracle testimonies and design arguments; Kant treats religion strictly as moral duty within the boundaries of bare reason.",
+        repliesTo: [
+          {
+            id: "theo-aquinas",
+            note: "Dismantles classical natural theology and the rational credibility of miracles and dogma.",
+            cross: false,
+          },
+          {
+            id: "theo-trent",
+            note: "Rejects ecclesiastical authority and supernatural revelation in favor of autonomous reason.",
+            cross: true,
+          },
+        ],
+      },
+
+      // 9. The Modern Era (8)
+      {
+        id: "theo-schleiermacher",
+        title: "On Religion: Speeches to Its Cultured Despisers",
+        author: "Friedrich Schleiermacher",
+        year: "1799",
+        era: "modern-19c",
+        universalEra: "revolution-idealism",
+        tradition: "protestant",
+        tagline: "Father of liberal theology: religion is neither dogma nor morality, but 'the feeling of absolute dependence.'",
+        summary:
+          "Replies to Kant's reduction of religion to morality and Romantic skeptics who despised church dogma. Relocates religion in immediate pre-reflective consciousness—the feeling of absolute dependence on the Infinite—launching modern liberal Protestantism.",
+        repliesTo: [
+          {
+            id: "theo-enlightenment",
+            note: "Rescues religion from Kantian moralism and Deist rationalism by grounding it in feeling.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-david-strauss",
+        title: "The Life of Jesus, Critically Examined",
+        author: "David Friedrich Strauss",
+        year: "1835",
+        era: "modern-19c",
+        universalEra: "revolution-idealism",
+        tradition: "protestant",
+        tagline: "Applies Hegelian dialectic to the Gospels: miracle stories are communal myth, not literal history.",
+        summary:
+          "Shocks 19th-century Europe by treating the Gospel narratives as unconscious poetic myths expressing the idea of humanity's unity with God, rather than eyewitness supernatural history or clumsy fraud.",
+        repliesTo: [
+          {
+            id: "theo-schleiermacher",
+            note: "Breaks with Schleiermacher's harmonious Gospel portrait by declaring historical-critical myth.",
+          },
+          {
+            id: "theo-enlightenment",
+            note: "Advances historical-critical skepticism past Deist fraud theories into Hegelian myth.",
+          },
+        ],
+      },
+      {
+        id: "theo-kierkegaard",
+        title: "Practice in Christianity & Attack on 'Christendom'",
+        author: "Søren Kierkegaard",
+        year: "1850 – 1855",
+        era: "modern-19c",
+        tradition: "protestant",
+        tagline: "Replies to Hegel and comfortable Danish 'Christendom': faith is a lonely, offended leap before God.",
+        summary:
+          "Exposes the illusion of cozy state-church 'Christendom' where everyone imagines themselves born a Christian. Demands rediscovering the scandal of the God-man—truth in inward appropriation and suffering discipleship.",
+        repliesToExternal: ["Hegelian speculative theology"],
+        repliesTo: [
+          {
+            id: "theo-luther",
+            note: "Calls comfortable Lutheran Denmark back to costly personal faith rather than cheap cultural inheritance.",
+            cross: false,
+          },
+          {
+            id: "theo-schleiermacher",
+            note: "Rejects smooth cultural religion in favor of the paradox and offense of Christ.",
+          },
+        ],
+      },
+      {
+        id: "theo-newman",
+        title: "An Essay on the Development of Christian Doctrine",
+        author: "John Henry Newman",
+        year: "1845",
+        era: "modern-19c",
+        tradition: "catholic",
+        tagline: "Doctrine develops organically like a living seed — answering liberalism and Protestant charges of corruption.",
+        summary:
+          "Written on the eve of his conversion from Anglicanism to Catholicism. Answers Protestant charges that medieval/modern Catholic dogma corrupted the early Church, arguing living truth must unfold organically through history to stay identical with itself.",
+        repliesTo: [
+          {
+            id: "theo-hooker",
+            note: "Moves beyond Anglican via media after concluding living doctrinal development points to Rome.",
+            cross: false,
+          },
+          {
+            id: "theo-enlightenment",
+            note: "Defends dogmatic authority and the 'illative sense' against secular liberal skepticism.",
+          },
+        ],
+      },
+      {
+        id: "theo-vatican-i",
+        title: "Vatican I (Pastor Aeternus) & Aeterni Patris",
+        author: "First Vatican Council & Pope Leo XIII",
+        year: "1870 / 1879",
+        era: "modern-19c",
+        tradition: "catholic",
+        tagline: "Replies to modern liberalism with papal infallibility and official revival of Thomas Aquinas.",
+        summary:
+          "Confronts 19th-century secular liberalism and rationalism. Vatican I defines papal primacy and ex cathedra infallibility (1870); nine years later, Leo XIII's encyclical Aeterni Patris establishes Thomism as the Church's official philosophical bulwark.",
+        repliesTo: [
+          {
+            id: "theo-enlightenment",
+            note: "Asserts harmony of faith and reason alongside binding teaching authority against rationalism.",
+          },
+          {
+            id: "theo-aquinas",
+            note: "Leo XIII's Aeterni Patris elevates Aquinas as the official antidote to modern errors.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-harnack",
+        title: "What Is Christianity?",
+        author: "Adolf von Harnack",
+        year: "1900",
+        era: "modern-19c",
+        universalEra: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Summit of liberal Protestantism: eternal kernel (Fatherhood of God, brotherhood of man) vs. dogmatic husk.",
+        summary:
+          "Delivers landmark Berlin lectures claiming Greek metaphysics (Nicaea, Chalcedon) wrapped Jesus's simple ethical message in an outdated 'husk.' Stripped of dogma, the timeless 'kernel' is God's Fatherhood, the infinite value of the soul, and love.",
+        repliesTo: [
+          {
+            id: "theo-schleiermacher",
+            note: "Brings liberal Protestantism to its peak by fusing ethical history with religious inwardness.",
+          },
+          {
+            id: "theo-nicaea",
+            note: "Treats Nicene–Chalcedonian ontology as a temporary Hellenistic 'husk' around Jesus's simple gospel.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-schweitzer",
+        title: "The Quest of the Historical Jesus",
+        author: "Albert Schweitzer",
+        year: "1906",
+        era: "modern-19c",
+        universalEra: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Liberal scholars looked down the well of history and saw their own reflection; Jesus was an apocalyptic prophet.",
+        summary:
+          "Replies devastatingly to Harnack and 19th-century liberal lives of Jesus. Shows each liberal scholar projected modern bourgeois ethics onto Nazareth, whereas the historical Jesus was a strange first-century apocalyptic herald expecting the imminent end of the age.",
+        repliesTo: [
+          {
+            id: "theo-harnack",
+            note: "Shatters Harnack's modernized ethical Jesus by recovering Jesus's stark apocalyptic strangeness.",
+          },
+          {
+            id: "theo-david-strauss",
+            note: "Completes the critical survey of historical-Jesus research initiated by Strauss.",
+          },
+        ],
+      },
+      {
+        id: "theo-pius-x",
+        title: "Pascendi Dominici Gregis (Anti-Modernist Crisis)",
+        author: "Pope Pius X vs. Alfred Loisy",
+        year: "1907",
+        era: "modern-19c",
+        universalEra: "twentieth-century",
+        tradition: "catholic",
+        tagline: "Condemns Catholic 'Modernism' for subjecting unchanging dogma to historical-critical relativity.",
+        summary:
+          "Replies to Alfred Loisy and George Tyrrell, who tried to absorb Schweitzer-style historical criticism and evolutionary dogma into Catholicism. Pius X condemns Modernism as 'the synthesis of all heresies,' instituting an anti-Modernist oath.",
+        repliesToExternal: ["Alfred Loisy (Catholic Modernism)"],
+        repliesTo: [
+          {
+            id: "theo-vatican-i",
+            note: "Enforces strict neo-Thomist orthodoxy against historical relativism.",
+          },
+          {
+            id: "theo-newman",
+            note: "Draws a hard line between Newman's organic development and Modernist doctrinal evolution.",
+          },
+          {
+            id: "theo-harnack",
+            note: "Rejects Loisy's critical concessions to liberal Protestant historicism.",
+          },
+        ],
+      },
+
+      // 10. The 20th Century & Japan (14)
+      {
+        id: "theo-pentecostalism",
+        title: "Azusa Street Revival & Global Pentecostalism",
+        author: "William J. Seymour & Pentecostal Movement",
+        year: "1906 – Present",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Answers cerebral, institutional religion with direct Spirit-baptism, healing, and tongues.",
+        summary:
+          "Ignited at Azusa Street in Los Angeles under Black holiness preacher William Seymour. Replies to dry rationalism and rigid church bureaucracy with immediate ecstatic experience of the Holy Spirit—growing into the fastest-expanding wing of global Christianity.",
+        repliesTo: [
+          {
+            id: "theo-pietism-wesley",
+            note: "Emerges out of Wesleyan Holiness expectation of a fresh 'latter rain' baptism of the Spirit.",
+            cross: false,
+          },
+        ],
+      },
+      {
+        id: "theo-barth",
+        title: "The Epistle to the Romans & Church Dogmatics",
+        author: "Karl Barth",
+        year: "1919 / 1922",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "'Wholly other' God — the 'bomb on the playground of the theologians' shattering liberal Protestantism.",
+        summary:
+          "Horrified that his liberal teachers (including Harnack) signed a 1914 manifesto backing WWI, Barth explodes liberal experience-theology. God is 'wholly other'; theology must begin from God's sovereign Word in Christ, not from human feeling or culture.",
+        repliesTo: [
+          {
+            id: "theo-harnack",
+            note: "Breaks decisively with his teacher Harnack and cultural Protestantism after WWI.",
+          },
+          {
+            id: "theo-schleiermacher",
+            note: "Overturns a century of Schleiermacherian theology grounded in human religious feeling.",
+            cross: true,
+          },
+          {
+            id: "theo-kierkegaard",
+            note: "Draws on Kierkegaard's 'infinite qualitative distinction' between time and eternity.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-barmen",
+        title: "The Barmen Declaration",
+        author: "Karl Barth & The Confessing Church",
+        year: "1934",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Jesus Christ is the one Word of God — rejecting Nazi-aligned 'German Christians.'",
+        summary:
+          "Drafted chiefly by Karl Barth for the German Confessing Church. Replies directly to the Nazi-backed 'German Christians' who claimed Hitler and Volk were new sources of divine revelation alongside Christ.",
+        repliesToExternal: ["Nazi-aligned 'German Christians'"],
+        repliesTo: [
+          {
+            id: "theo-barth",
+            note: "Applies Barth's sole Lordship of Christ as an immediate political-theological confession against fascism.",
+          },
+        ],
+      },
+      {
+        id: "theo-bultmann",
+        title: "New Testament and Mythology (Demythologizing)",
+        author: "Rudolf Bultmann",
+        year: "1941",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Demythologizes the three-story cosmos into an existential call to authentic decision.",
+        summary:
+          "Replies to the cultural gulf separating first-century apocalyptic cosmology from modern science. Drawing on Heidegger, Bultmann argues that stripping away ancient 'myth' frees the kerygma to confront modern hearers with existential decision.",
+        repliesTo: [
+          {
+            id: "theo-barth",
+            note: "Shares Barth's Word-of-God urgency while insisting modern hearers need existential interpretation.",
+          },
+          {
+            id: "theo-schweitzer",
+            note: "Accepts Schweitzer's finding of an apocalyptic first-century cosmos and translates it existentially.",
+          },
+        ],
+      },
+      {
+        id: "theo-bonhoeffer",
+        title: "The Cost of Discipleship & Letters from Prison",
+        author: "Dietrich Bonhoeffer",
+        year: "1937 / 1945",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Rejects 'cheap grace' for costly discipleship; hints at 'religionless Christianity' before execution.",
+        summary:
+          "Replies to complacent churches selling 'cheap grace' (forgiveness without repentance or obedience) under Nazi tyranny. Executed by the Nazis in 1945 after joining the resistance, leaving haunting prison reflections on a 'world come of age' and 'only the suffering God can help.'",
+        repliesTo: [
+          {
+            id: "theo-barmen",
+            note: "Lives out Barmen's anti-Nazi confession into costly resistance and martyrdom.",
+          },
+          {
+            id: "theo-barth",
+            note: "Learns from Barth while questioning whether Barth's 'positivism of revelation' reaches a secular world.",
+          },
+          {
+            id: "theo-luther",
+            note: "Attacks distorted Lutheran 'cheap grace' to restore costly discipleship.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-tillich",
+        title: "Systematic Theology (Method of Correlation)",
+        author: "Paul Tillich",
+        year: "1951 – 1963",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "God is the 'Ground of Being'; theology answers the existential questions raised by culture.",
+        summary:
+          "Replies to Barth's strict refusal of natural theology. Defines faith as 'ultimate concern' and God not as one supreme entity alongside others, but as Being-itself—correlating Christian symbols with the deepest anxieties of modern art, depth psychology, and philosophy.",
+        repliesTo: [
+          {
+            id: "theo-barth",
+            note: "Counters Barth's isolation from philosophy with the 'method of correlation' between culture and revelation.",
+          },
+          {
+            id: "theo-schleiermacher",
+            note: "Revisits Schleiermacher's apologetic bridge to modern culture through existential ontology.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-rahner-delubac",
+        title: "Ressourcement, Anonymous Christians & Vatican II",
+        author: "Henri de Lubac, Karl Rahner & Vatican II",
+        year: "1946 – 1965",
+        era: "twentieth-century",
+        tradition: "catholic",
+        tagline: "Return to the Church Fathers and open Catholicism to the modern world, vernacular liturgy, and dialogue.",
+        summary:
+          "Replies to rigid textbook neo-Thomism. De Lubac recovers the Church Fathers (ressourcement), while Rahner explores grace as universal ('anonymous Christians')—together shaping Vatican II (1962–65), which embraced vernacular liturgy, ecumenism, and dialogue with world religions.",
+        repliesTo: [
+          {
+            id: "theo-pius-x",
+            note: "Breaks out of defensive anti-Modernist neo-Thomism by recovering patristic and historical breadth.",
+          },
+          {
+            id: "theo-newman",
+            note: "Brings Newman's historical development of doctrine into fruition at Vatican II.",
+            cross: true,
+          },
+          {
+            id: "theo-trent",
+            note: "Completes and updates Tridentine reform for global dialogue and vernacular worship.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-balthasar",
+        title: "The Glory of the Lord (Theological Aesthetics)",
+        author: "Hans Urs von Balthasar",
+        year: "1961 – 1985",
+        era: "twentieth-century",
+        tradition: "catholic",
+        tagline: "Answers Rahner's anthropocentric turn: theology begins from divine Beauty and cosmic Love's drama.",
+        summary:
+          "Friend and sharp critic of Karl Rahner after Vatican II. Warns that Rahner's 'anonymous Christian' and transcendental turn dilute the concrete strangeness of the cross; rebuilds theology from Beauty, Drama, and Truth in dialogue with Karl Barth.",
+        repliesTo: [
+          {
+            id: "theo-rahner-delubac",
+            note: "Critiques Rahner's transcendental openness as smoothing over the unique drama of Christ's cross.",
+          },
+          {
+            id: "theo-barth",
+            note: "Engages Barth's Christocentric beauty deeply from within Catholic ressourcement.",
+          },
+        ],
+      },
+      {
+        id: "theo-gutierrez",
+        title: "A Theology of Liberation",
+        author: "Gustavo Gutiérrez",
+        year: "1971",
+        era: "twentieth-century",
+        tradition: "catholic",
+        tagline: "Answers Latin American poverty: theology as critical reflection on praxis and 'option for the poor.'",
+        summary:
+          "Born in Latin American base communities after Vatican II and Medellín (1968). Uses Marxist social analysis to diagnose structural poverty and proclaims God's 'preferential option for the poor'—making liberation in history integral to salvation.",
+        repliesTo: [
+          {
+            id: "theo-rahner-delubac",
+            note: "Extends Vatican II's 'signs of the times' into solidarity with the oppressed in Latin America.",
+          },
+        ],
+      },
+      {
+        id: "theo-ratzinger",
+        title: "Instruction on Certain Aspects of the 'Theology of Liberation'",
+        author: "Joseph Ratzinger (Benedict XVI)",
+        year: "1984",
+        era: "twentieth-century",
+        tradition: "catholic",
+        tagline: "Vatican reply warning against uncritical Marxist class-struggle assumptions inside liberation theology.",
+        summary:
+          "Affirming the Church's authentic concern for the poor, Cardinal Ratzinger's CDF Instruction critiques liberation theologians who borrow Marxist materialism and class conflict—insisting sin, not merely economic structure, is the deepest root of oppression.",
+        repliesTo: [
+          {
+            id: "theo-gutierrez",
+            note: "Challenges Marxist analytical categories inside liberation theology while affirming option for the poor.",
+          },
+          {
+            id: "theo-balthasar",
+            note: "Allied with Balthasar (co-founding Communio) in defending objective Christological orthodoxy.",
+          },
+        ],
+      },
+      {
+        id: "theo-moltmann",
+        title: "Theology of Hope & The Crucified God",
+        author: "Jürgen Moltmann",
+        year: "1964 / 1972",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Christianity is future-oriented eschatology, and the triune God suffers with a wounded world.",
+        summary:
+          "Replies to Bultmann's timeless existential individualism and classical divine impassibility. Anchors Christian theology in resurrection hope for historical transformation—and, after Auschwitz and Bonhoeffer, proclaims a crucified God who enters human suffering.",
+        repliesTo: [
+          {
+            id: "theo-bultmann",
+            note: "Replaces Bultmann's inward existentialism with cosmic future hope and historical promise.",
+          },
+          {
+            id: "theo-bonhoeffer",
+            note: "Expands Bonhoeffer's prison note ('only the suffering God can help') into trinitarian theology.",
+          },
+          {
+            id: "theo-barth",
+            note: "Recovers Barth's eschatological edge while challenging eternal impassibility.",
+          },
+          {
+            id: "theo-kitamori",
+            note: "Acknowledges Kitamori Kazō's earlier 1946 breakthrough on the 'pain of God'.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-uchimura",
+        title: "Nonchurch Movement (Mukyōkai / 無教会)",
+        author: "Uchimura Kanzō (内村鑑三)",
+        year: "1901 – 1930",
+        era: "twentieth-century",
+        tradition: "japan-christian",
+        tagline: "Christianity without Western denominations, clergy, or sacraments — grounded in Bible and 'two Js'.",
+        summary:
+          "Replies to Western missionary denominationalism imported into Meiji Japan. Founds the Nonchurch (Mukyōkai) movement: direct Bible study by ordinary believers without ordained clergy or institutional churches, uniting devotion to Jesus and Japan ('I love two Js').",
+        repliesToExternal: ["Western missionary denominationalism"],
+        repliesTo: [
+          {
+            id: "theo-luther",
+            note: "Radicalizes Luther's 'priesthood of all believers' and sola scriptura beyond institutional church structures.",
+            cross: false,
+          },
+          {
+            id: "theo-anabaptists",
+            note: "Parallels Radical Reformation critiques of state-bound and clericalized Christendom.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-kitamori",
+        title: "Theology of the Pain of God (『神の痛みの神学』)",
+        author: "Kitamori Kazō (北森嘉蔵)",
+        year: "1946",
+        era: "twentieth-century",
+        tradition: "japan-christian",
+        tagline: "After WWII devastation, answers Barth's distant 'wholly other' God: God's love is revealed in pain.",
+        summary:
+          "Written amid the rubble of post-war Japan, engaging Jeremiah 31, Luther's theology of the cross, and Japanese tragedy (tsurasa). Replies to Barth's distant transcendence by arguing that the essence of God's love is pain—embracing sinners by suffering in himself. One of the first Japanese theologies read globally.",
+        repliesTo: [
+          {
+            id: "theo-barth",
+            note: "Counters Barth's aloof 'wholly other' transcendence by placing suffering love at the heart of God.",
+          },
+          {
+            id: "theo-luther",
+            note: "Retrieves Luther's hidden God on the cross in dialogue with post-war Japanese experience.",
+            cross: true,
+          },
+        ],
+      },
+      {
+        id: "theo-endo",
+        title: "Silence (『沈黙』)",
+        author: "Endō Shūsaku (遠藤周作)",
+        year: "1966",
+        era: "twentieth-century",
+        tradition: "japan-christian",
+        tagline: "Replies to triumphant Western Christianity: God's silence in persecution, and Christ's maternal forgiveness.",
+        summary:
+          "Set during 17th-century persecution of Kakure Kirishitan in Japan. Challenges triumphalist Western missionary strength by asking whether Christianity can take root in Japan's 'mudswamp'—revealing a weak, suffering, mother-like Christ who shares the apostate's pain.",
+        repliesToExternal: ["Triumphalist Western missionary culture"],
+        repliesTo: [
+          {
+            id: "theo-catholic-renewal",
+            note: "Wrestles with the Counter-Reformation Jesuit mission in Japan from the perspective of fragile human weakness.",
+            cross: false,
+          },
+          {
+            id: "theo-kitamori",
+            note: "Shares post-war Japanese theological focus on a co-suffering God over impassive Western power.",
+          },
+        ],
+      },
+    ],
+  });
+})();
