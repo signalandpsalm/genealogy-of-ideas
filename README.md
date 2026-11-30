@@ -1,6 +1,6 @@
 # Genealogy of Ideas — Multi-Discipline Tracker
 
-A zero-build static web app to explore and track how foundational texts, councils, and thinkers reply to each other across **Western Philosophy**, **World Philosophy**, **Political Science**, **Economics**, **Libertarianism & Anarcho-Capitalism**, **Warrior Philosophy**, **Christian Theology**, **Occultism & Esotericism**, **Accelerationism, Technology & the Singularity**, **Psychology**, and **Information, Cryptography & Money**, plus two combined views: **Philosophy** (Western + World) and **`ALL`**.
+A zero-build static web app to explore and track how foundational texts, councils, and thinkers reply to each other across **The Bible**, **Western Philosophy**, **World Philosophy**, **Political Science**, **Economics**, **Libertarianism & Anarcho-Capitalism**, **Warrior Philosophy**, **Christian Theology**, **Occultism & Esotericism**, **Accelerationism, Technology & the Singularity**, **Psychology**, and **Information, Cryptography & Money**, plus two combined views: **Philosophy** (Western + World) and **`ALL`**.
 
 ## Quick Start
 
@@ -12,7 +12,8 @@ Reading progress and notes are saved per browser and per address, so the live si
 
 ## Views & Tabs
 
-1. **ALL (609 entries)**: All 11 sciences on one shared chronological timeline (`window.GenealogyUniversalEras`, 10 contiguous eras from antiquity to the present) joined by **231** cross-science bridges (`window.GenealogyCrossLinks`).
+1. **ALL (635 entries)**: All 12 sciences on one shared chronological timeline (`window.GenealogyUniversalEras`, 10 contiguous eras from antiquity to the present) joined by **274** cross-science bridges (`window.GenealogyCrossLinks`).
+2. **The Bible (26 books)**: Individual whole books (no chapter-and-verse slicing) from **Genesis** through **Revelation** — Torah, History & Kingship, Wisdom & Poetry, Prophets & Apocalyptic, Gospels & Acts, and Epistles — with internal canonical links and **43** cross-references radiating into all 11 other sciences.
 2. **Philosophy (106 entries)**: **Western Philosophy** (57) + **World Philosophy** (49) with East–West and Islamic–Western bridges, without the other sciences.
 3. **Western** (57 thinkers/works): From Thales & the Presocratics through Plato, Aristotle, Scholasticism, Rationalists vs. Empiricists, German Idealism & its critics, Heidegger, Wittgenstein, and the Kyoto School crossing.
 4. **World** (49 thinkers/schools): India, China, Japan, Islamic & Persian, and Africa.

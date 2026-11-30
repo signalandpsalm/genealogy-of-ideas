@@ -96,7 +96,7 @@
     books: [
       {
         id: "bible",
-        title: "The Bible (1 Samuel 8, Matthew 22, Romans 13)",
+        title: "The Bible (1 Samuel, Matthew, Romans)",
         author: "Biblical Tradition (Jerusalem)",
         year: "Antiquity",
         era: "roots",
