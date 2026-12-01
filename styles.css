@@ -521,7 +521,8 @@ body {
   position: relative;
   padding-top: 12px;
   border-top: 1px solid var(--border);
-  scroll-margin-top: 96px;
+  /* --topbar-h is the pinned header's measured height (0 when it scrolls away). */
+  scroll-margin-top: calc(var(--topbar-h, 96px) + 12px);
 }
 
 .era-section:first-child {
@@ -1266,6 +1267,58 @@ body {
   .form-grid,
   .parent-checklist {
     grid-template-columns: 1fr;
+  }
+
+  /* Keep the header short on phones: with 18 tabs and up to 10 filters, wrapping
+     rows filled most of the screen. Both rows now scroll sideways, and the header
+     scrolls away with the page instead of staying pinned over the tree. */
+  .topbar {
+    position: static;
+  }
+
+  .discipline-tabs,
+  .tradition-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .discipline-tabs {
+    flex: 1 1 100%;
+  }
+
+  .discipline-tabs::-webkit-scrollbar,
+  .tradition-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .discipline-tabs > *,
+  .tradition-filters > * {
+    flex-shrink: 0;
+  }
+
+  .tradition-filters {
+    flex: 1 1 100%;
+  }
+
+  .filter-tail {
+    width: 100%;
+  }
+
+  .filter-tail .select-control {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* On short screens (most laptops) the wrapped header can take a third of the
+   window, so let it scroll away with the page instead of staying pinned. */
+@media (max-height: 820px) {
+  .topbar {
+    position: static;
   }
 }
 

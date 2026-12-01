@@ -1041,9 +1041,9 @@
       },
       {
         id: "lib-red-pill",
-        title: "Bitcoin Red Pill",
+        title: "Bitcoin Red Pill: O Renascimento Moral, Material e Tecnológico",
         author: "Renato Amoedo & Alan Schramm",
-        year: "2020s",
+        year: "2020",
         era: "since-2009",
         tradition: "crypto",
         tagline: "A Brazilian moral and civilizational theory of Bitcoin.",

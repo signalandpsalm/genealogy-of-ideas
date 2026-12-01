@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/*
+ * Data checker for Genealogy of Ideas. No dependencies: run with
+ *   node tools/validate.js
+ * from the project folder. It loads every subject listed in index.html the way the
+ * browser does and reports errors (which break or mislead the app) and warnings.
+ * Exit code 1 if there are errors.
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = path.resolve(__dirname, "..");
+const errors = [];
+const warnings = [];
+const err = (m) => errors.push(m);
+const warn = (m) => warnings.push(m);
+
+// 1. Load the subject files in index.html order.
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const files = [...html.matchAll(/src="(src\/disciplines\/[^"]+)"/g)].map((m) => m[1]);
+if (!files.length || !files[files.length - 1].endsWith("cross-links.js")) {
+  err("index.html must load src/disciplines/cross-links.js after every subject file");
+}
+const onDisk = fs
+  .readdirSync(path.join(root, "src/disciplines"))
+  .filter((f) => f.endsWith(".js"))
+  .map((f) => "src/disciplines/" + f);
+onDisk.filter((f) => !files.includes(f)).forEach((f) => warn(f + " exists but is not loaded by index.html"));
+
+const window = {};
+const ctx = vm.createContext({ window });
+for (const f of files) {
+  try {
+    vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
+  } catch (e) {
+    err(f + ": " + e.message);
+  }
+}
+const D = window.GenealogyDisciplines || [];
+const U = window.GenealogyUniversalEras || [];
+const L = window.GenealogyCrossLinks || [];
+const uRank = new Map(U.map((e, i) => [e.id, i]));
+
+// 2. Subjects, eras, traditions and entries.
+const allBooks = new Map();
+const colors = new Map();
+const storage = new Set();
+for (const d of D) {
+  const where = "[" + d.id + "]";
+  for (const k of ["id", "name", "shortName", "color", "soft", "subtitle", "storageKeys", "traditions", "eras", "books"]) {
+    if (!d[k]) err(where + " missing '" + k + "'");
+  }
+  if (colors.has(d.color)) warn(where + " shares its colour " + d.color + " with [" + colors.get(d.color) + "] in the ALL view");
+  else colors.set(d.color, d.id);
+  const sk = JSON.stringify(d.storageKeys);
+  if (storage.has(sk)) err(where + " reuses another subject's storageKeys");
+  storage.add(sk);
+
+  const eras = new Map();
+  (d.eras || []).forEach((e) => {
+    if (!e.period) err(where + " era '" + e.id + "' has no 'period'" + (e.span ? " (it uses 'span')" : ""));
+    if (!uRank.has(e.universalEra)) err(where + " era '" + e.id + "' has unknown universalEra '" + e.universalEra + "'");
+    eras.set(e.id, e);
+  });
+  const trads = new Set((d.traditions || []).map((t) => t.id));
+  (d.traditions || []).forEach((t) => {
+    if (!t.label || !t.color) err(where + " tradition '" + t.id + "' needs a label and a color");
+  });
+  const byId = new Map((d.books || []).map((b) => [b.id, b]));
+  const ue = (b) => b.universalEra || (eras.get(b.era) || {}).universalEra;
+  const eraIdx = (b) => (d.eras || []).findIndex((e) => e.id === b.era);
+  const usedTrads = new Set();
+
+  for (const b of d.books || []) {
+    const w = where + " " + b.id;
+    if (allBooks.has(b.id)) err(w + ": id also used in [" + allBooks.get(b.id).d + "]");
+    allBooks.set(b.id, { d: d.id, ue: ue(b) });
+    for (const k of ["id", "title", "author", "year", "era", "tradition", "tagline", "summary"]) {
+      if (!b[k]) err(w + ": missing '" + k + "'");
+    }
+    if (!eras.has(b.era)) err(w + ": unknown era '" + b.era + "'");
+    if (!trads.has(b.tradition)) err(w + ": unknown tradition '" + b.tradition + "'");
+    usedTrads.add(b.tradition);
+    if (b.universalEra && !uRank.has(b.universalEra)) err(w + ": unknown universalEra '" + b.universalEra + "'");
+    if (b.repliesToExternal !== undefined && !Array.isArray(b.repliesToExternal)) err(w + ": repliesToExternal must be an array");
+    // Every entry after a subject's first era should say what it answers ("every entry needs an arrow").
+    if (eraIdx(b) > 0 && !(b.repliesTo || []).length && !(b.repliesToExternal || []).length) {
+      warn(w + ": replies to nothing (add repliesTo or repliesToExternal)");
+    }
+    for (const r of b.repliesTo || []) {
+      const p = byId.get(r.id);
+      if (!p) { err(w + ": replies to unknown id '" + r.id + "'"); continue; }
+      if (r.id === b.id) err(w + ": replies to itself");
+      if (!r.note) warn(w + ": reply to " + r.id + " has no note");
+      if (eraIdx(p) > eraIdx(b)) err(w + ": replies to " + r.id + ", which is in a later era of this subject");
+      if (uRank.get(ue(p)) > uRank.get(ue(b))) err(w + ": replies to " + r.id + ", which is later on the shared timeline");
+    }
+  }
+  (d.traditions || []).forEach((t) => {
+    if (!usedTrads.has(t.id) && !t.isSynthesis) warn(where + " tradition '" + t.id + "' has no entries (empty filter)");
+  });
+  (d.corePath || []).forEach((id) => { if (!byId.has(id)) err(where + " corePath has unknown id '" + id + "'"); });
+}
+
+// 3. Links between subjects.
+const seen = new Set();
+for (const l of L) {
+  const k = l.from + " > " + l.to;
+  if (seen.has(k)) err("link " + k + ": duplicate");
+  seen.add(k);
+  const a = allBooks.get(l.from);
+  const b = allBooks.get(l.to);
+  if (!a || !b) { err("link " + k + ": unknown id"); continue; }
+  if (a.d === b.d) err("link " + k + ": both ends are in [" + a.d + "]; use repliesTo instead");
+  if (!l.note) warn("link " + k + ": no note");
+  const diff = uRank.get(b.ue) - uRank.get(a.ue);
+  if (diff < 0) err("link " + k + ": points backwards in time (" + a.ue + " -> " + b.ue + ")");
+  if (typeof l.cross !== "boolean") warn("link " + k + ": no boolean 'cross' flag");
+  else if (l.cross !== diff > 1) warn("link " + k + ": cross should be " + (diff > 1) + " (eras apart: " + diff + ")");
+}
+
+// 4. Report.
+console.log(D.length + " subjects, " + allBooks.size + " entries, " + L.length + " links between subjects");
+warnings.forEach((m) => console.log("warning  " + m));
+errors.forEach((m) => console.log("ERROR    " + m));
+console.log(errors.length + " errors, " + warnings.length + " warnings");
+process.exit(errors.length ? 1 : 0);

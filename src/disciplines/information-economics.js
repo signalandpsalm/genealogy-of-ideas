@@ -12,8 +12,8 @@
     id: "information-economics",
     name: "Information, Cryptography & Money",
     shortName: "Info & Crypto",
-    color: "#a16207",
-    soft: "#fef9c3",
+    color: "#4d7c0f",
+    soft: "#ecfccb",
     subtitle:
       "An information strand running beside mainstream economics — ciphers, ledgers and computing meet the price system, and end in Bitcoin and crypto-economics",
     emptyIntro:

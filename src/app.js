@@ -805,6 +805,16 @@
       });
       els.disciplineTabs.appendChild(btn);
     });
+
+    // On narrow screens the tab row scrolls sideways: keep the active tab visible.
+    // (Set scrollLeft directly; scrollIntoView would also scroll the page.)
+    var row = els.disciplineTabs;
+    var activeTab = row.querySelector(".discipline-tab.is-active");
+    if (activeTab && row.scrollWidth > row.clientWidth) {
+      var offset =
+        activeTab.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+      row.scrollLeft = Math.max(0, offset - (row.clientWidth - activeTab.offsetWidth) / 2);
+    }
   }
 
   function updateViewMenuBadge() {
@@ -1043,6 +1053,10 @@
     var canvas = els.canvas;
     if (!svg || !canvas) return;
 
+    // Collapse the edge layer before measuring, so its old size (from the previous
+    // view, or from before a scrollbar appeared) cannot keep the canvas too wide.
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
     var width = Math.max(canvas.scrollWidth, canvas.clientWidth);
     var height = Math.max(canvas.scrollHeight, canvas.clientHeight);
     svg.setAttribute("width", String(width));
@@ -2292,10 +2306,33 @@
     }
   }
 
+  // "Jump to era" scrolls an era to the top of the window; when the header is pinned
+  // it must clear the header's real height (2–3 rows when the tabs wrap), not a guess.
+  function syncTopbarOffset() {
+    var bar = document.querySelector(".topbar");
+    if (!bar) return;
+    var pinned = window.getComputedStyle(bar).position === "sticky";
+    document.documentElement.style.setProperty(
+      "--topbar-h",
+      pinned ? bar.offsetHeight + "px" : "0px"
+    );
+  }
+
+  function watchTopbarHeight() {
+    var bar = document.querySelector(".topbar");
+    if (!bar) return;
+    syncTopbarOffset();
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(syncTopbarOffset).observe(bar);
+    }
+    window.addEventListener("resize", syncTopbarOffset);
+  }
+
   function init() {
     refreshStorageCaches();
     bindEvents();
     switchDiscipline(resolveInitialDisciplineId());
+    watchTopbarHeight();
   }
 
   init();

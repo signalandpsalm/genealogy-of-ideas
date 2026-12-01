@@ -12,7 +12,7 @@
     id: "antichrist",
     name: "The Antichrist & Totalitarianism",
     shortName: "Antichrist",
-    color: "#3f3f46",
+    color: "#27272a",
     soft: "#e4e4e7",
     subtitle:
       "From a persecuting king and a false teacher to a counterfeit saviour who rules the whole world — and, after 1917, a way of reading totalitarianism",

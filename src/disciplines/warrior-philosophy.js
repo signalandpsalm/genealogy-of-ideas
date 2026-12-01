@@ -333,6 +333,7 @@
         tagline: "Cattle die, kinsmen die, you yourself will die — only one thing never dies: the fame of your deeds.",
         summary:
           "An independent pagan Northern warrior ethic forged outside Greco-Roman and Christian frameworks. Counsels prudence, alertness, hospitality, and stoic acceptance of fate—because reputation earned through courage outlives mortality.",
+        repliesToExternal: ["The oral wisdom of the Viking Age, which the poem puts in Odin's mouth"],
         repliesTo: [],
       },
       {
