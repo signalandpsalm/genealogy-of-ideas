@@ -4,7 +4,8 @@
  *   node tools/validate.js
  * from the project folder. It loads every subject listed in index.html the way the
  * browser does and reports errors (which break or mislead the app) and warnings.
- * Exit code 1 if there are errors.
+ * Exit code 1 if there are errors, or with --strict if there are errors or warnings.
+ * GitHub runs it with --strict on every push (.github/workflows/check.yml).
  */
 "use strict";
 
@@ -128,7 +129,11 @@ for (const l of L) {
 
 // 4. Report.
 console.log(D.length + " subjects, " + allBooks.size + " entries, " + L.length + " links between subjects");
-warnings.forEach((m) => console.log("warning  " + m));
-errors.forEach((m) => console.log("ERROR    " + m));
+// On GitHub, print each problem as an annotation so it shows on the commit's check page.
+const onGitHub = process.env.GITHUB_ACTIONS === "true";
+const escapeAnnotation = (m) => m.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+warnings.forEach((m) => console.log(onGitHub ? "::warning title=Data check::" + escapeAnnotation(m) : "warning  " + m));
+errors.forEach((m) => console.log(onGitHub ? "::error title=Data check::" + escapeAnnotation(m) : "ERROR    " + m));
 console.log(errors.length + " errors, " + warnings.length + " warnings");
-process.exit(errors.length ? 1 : 0);
+const strict = process.argv.includes("--strict");
+process.exit(errors.length || (strict && warnings.length) ? 1 : 0);

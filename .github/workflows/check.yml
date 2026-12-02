@@ -1,0 +1,24 @@
+# Runs the data checker on every push and pull request. A failed run marks the
+# commit with a red X and notifies whoever pushed it.
+name: Check data
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate entries and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Run tools/validate.js
+        run: node tools/validate.js --strict
