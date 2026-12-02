@@ -8,3 +8,6 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Local coordination note between coding agents
+AGENT_HANDOFF.md

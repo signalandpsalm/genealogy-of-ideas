@@ -124,6 +124,15 @@
           </div>
         </div>
 
+        <button
+          type="button"
+          id="open-index-modal"
+          class="btn-secondary"
+          title="Browse &amp; search the full index across all sciences (Ctrl+K)"
+        >
+          Index
+        </button>
+
         <button type="button" id="open-add-modal" class="btn-primary">
           + Add
         </button>
@@ -273,6 +282,53 @@
     </form>
   </dialog>
 
+  <dialog id="index-dialog" class="modal modal--index" aria-labelledby="index-modal-title">
+    <div class="modal-form modal-form--index">
+      <div class="modal-header">
+        <div class="index-header-title">
+          <h2 id="index-modal-title">Master Index</h2>
+          <span id="index-summary-pill" class="index-summary-pill"></span>
+        </div>
+        <button type="button" id="close-index-modal" class="icon-btn" aria-label="Close index">✕</button>
+      </div>
+
+      <div class="index-controls">
+        <input
+          id="index-search"
+          type="search"
+          class="index-search-input"
+          placeholder="Filter by author, title, year, tagline, or science..."
+          autocomplete="off"
+        />
+        <select id="index-group-by" class="select-control" aria-label="Group index by">
+          <option value="author">A–Z by Author</option>
+          <option value="title">A–Z by Title</option>
+          <option value="discipline">By Science</option>
+          <option value="era">By Chronological Era</option>
+        </select>
+        <select id="index-discipline-filter" class="select-control" aria-label="Filter by science"></select>
+        <select id="index-status-filter" class="select-control" aria-label="Filter by reading status">
+          <option value="all">All statuses</option>
+          <option value="unread">Unread</option>
+          <option value="reading">Reading</option>
+          <option value="read">Read</option>
+        </select>
+      </div>
+
+      <div id="index-alpha-bar" class="index-alpha-bar" aria-label="Jump to letter"></div>
+
+      <div id="index-results" class="index-results" role="region" aria-live="polite"></div>
+
+      <div class="modal-footer index-footer">
+        <span id="index-count" class="index-count"></span>
+        <div class="index-footer-actions">
+          <button type="button" id="index-reset-btn" class="btn-secondary">Reset</button>
+          <button type="button" id="index-done-btn" class="btn-primary">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="src/disciplines/political-science.js"></script>
   <script src="src/disciplines/bible.js"></script>
   <script src="src/disciplines/philosophy.js"></script>
@@ -290,6 +346,7 @@
   <script src="src/disciplines/antichrist.js"></script>
   <script src="src/disciplines/sociology-anthropology.js"></script>
   <script src="src/disciplines/mythology.js"></script>
+  <script src="src/disciplines/science-mathematics.js"></script>
   <script src="src/disciplines/cross-links.js"></script>
   <script src="src/app.js"></script>
 </body>

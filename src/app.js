@@ -108,6 +108,19 @@
     addEraSelect: document.getElementById("add-book-era"),
     addTraditionSelect: document.getElementById("add-book-tradition"),
     parentChecklist: document.getElementById("parent-checklist"),
+    openIndexModal: document.getElementById("open-index-modal"),
+    indexDialog: document.getElementById("index-dialog"),
+    closeIndexModal: document.getElementById("close-index-modal"),
+    indexDoneBtn: document.getElementById("index-done-btn"),
+    indexSummaryPill: document.getElementById("index-summary-pill"),
+    indexSearch: document.getElementById("index-search"),
+    indexGroupBy: document.getElementById("index-group-by"),
+    indexDisciplineFilter: document.getElementById("index-discipline-filter"),
+    indexStatusFilter: document.getElementById("index-status-filter"),
+    indexResetBtn: document.getElementById("index-reset-btn"),
+    indexAlphaBar: document.getElementById("index-alpha-bar"),
+    indexResults: document.getElementById("index-results"),
+    indexCount: document.getElementById("index-count"),
     exportJsonBtn: document.getElementById("export-json"),
     importJsonBtn: document.getElementById("import-json"),
     importJsonInput: document.getElementById("import-json-input"),
@@ -2222,6 +2235,299 @@
     els.viewMenuBtn.setAttribute("aria-expanded", String(isOpen));
   }
 
+  function stripLeadingArticle(text) {
+    return String(text || "").replace(/^(?:the|an|a|on|of)\s+/i, "");
+  }
+
+  function normalizeForSort(text) {
+    var s = String(text || "");
+    if (typeof s.normalize === "function") {
+      s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    return s.trim().toLowerCase();
+  }
+
+  function getAlphaKey(text, stripArticle) {
+    var base = stripArticle ? stripLeadingArticle(text) : String(text || "");
+    var norm = normalizeForSort(base).replace(/^[^a-z0-9]+/i, "");
+    if (!norm) return "#";
+    var ch = norm.charAt(0).toUpperCase();
+    return ch >= "A" && ch <= "Z" ? ch : "#";
+  }
+
+  function collectAllIndexEntries() {
+    var universalRank = new Map();
+    UNIVERSAL_ERAS.forEach(function (era, idx) {
+      universalRank.set(era.id, idx);
+    });
+    var entries = [];
+    DISCIPLINES.forEach(function (disc, discIdx) {
+      var eraToUniversal = new Map();
+      (disc.eras || []).forEach(function (era) {
+        eraToUniversal.set(era.id, era.universalEra || "later");
+      });
+      var progressMap = state.progressByDiscipline[disc.id] || {};
+      var books = getAllBooksForDiscipline(disc);
+      books.forEach(function (book) {
+        var uEra = book.universalEra || eraToUniversal.get(book.era) || "later";
+        var status = (progressMap[book.id] && progressMap[book.id].status) || "unread";
+        entries.push({
+          id: book.id,
+          title: book.title || "",
+          author: book.author || "",
+          year: book.year || "",
+          tagline: book.tagline || "",
+          disciplineId: disc.id,
+          disciplineIdx: discIdx,
+          disciplineName: disc.name,
+          disciplineShortName: disc.shortName,
+          disciplineColor: disc.color,
+          disciplineSoft: disc.soft,
+          universalEra: uEra,
+          universalEraRank: universalRank.has(uEra) ? universalRank.get(uEra) : UNIVERSAL_ERAS.length,
+          status: status,
+          searchBlob: normalizeForSort(
+            [
+              book.author,
+              book.title,
+              book.year,
+              book.tagline,
+              disc.name,
+              disc.shortName,
+            ].join(" ")
+          ),
+        });
+      });
+    });
+    return entries;
+  }
+
+  function populateIndexDisciplineFilter() {
+    if (!els.indexDisciplineFilter) return;
+    var current = els.indexDisciplineFilter.value || "all";
+    els.indexDisciplineFilter.innerHTML = "";
+    var total = 0;
+    var counts = DISCIPLINES.map(function (d) {
+      var c = getAllBooksForDiscipline(d).length;
+      total += c;
+      return { d: d, count: c };
+    });
+    var allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = "All sciences (" + total + ")";
+    els.indexDisciplineFilter.appendChild(allOpt);
+    counts.forEach(function (item) {
+      var opt = document.createElement("option");
+      opt.value = item.d.id;
+      opt.textContent = item.d.shortName + " (" + item.count + ")";
+      els.indexDisciplineFilter.appendChild(opt);
+    });
+    if (
+      Array.prototype.some.call(els.indexDisciplineFilter.options, function (o) {
+        return o.value === current;
+      })
+    ) {
+      els.indexDisciplineFilter.value = current;
+    }
+  }
+
+  function renderIndexModal() {
+    if (!els.indexResults) return;
+    var allEntries = collectAllIndexEntries();
+    var queryTokens = normalizeForSort(els.indexSearch.value).split(/\s+/).filter(Boolean);
+    var discFilter = els.indexDisciplineFilter.value || "all";
+    var statusFilter = els.indexStatusFilter.value || "all";
+    var groupBy = els.indexGroupBy.value || "author";
+
+    var filtered = allEntries.filter(function (entry) {
+      if (discFilter !== "all" && entry.disciplineId !== discFilter) return false;
+      if (statusFilter !== "all" && entry.status !== statusFilter) return false;
+      for (var i = 0; i < queryTokens.length; i++) {
+        if (entry.searchBlob.indexOf(queryTokens[i]) === -1) return false;
+      }
+      return true;
+    });
+
+    if (els.indexSummaryPill) {
+      els.indexSummaryPill.textContent = allEntries.length + " entries · " + DISCIPLINES.length + " sciences";
+    }
+    if (els.indexCount) {
+      els.indexCount.textContent =
+        filtered.length === allEntries.length
+          ? "Showing all " + allEntries.length + " entries"
+          : "Showing " + filtered.length + " of " + allEntries.length + " entries";
+    }
+
+    var universalById = new Map();
+    UNIVERSAL_ERAS.forEach(function (era) {
+      universalById.set(era.id, era);
+    });
+
+    filtered.sort(function (a, b) {
+      if (groupBy === "title") {
+        var ta = normalizeForSort(stripLeadingArticle(a.title));
+        var tb = normalizeForSort(stripLeadingArticle(b.title));
+        if (ta !== tb) return ta < tb ? -1 : 1;
+      } else if (groupBy === "discipline") {
+        if (a.disciplineIdx !== b.disciplineIdx) return a.disciplineIdx - b.disciplineIdx;
+      } else if (groupBy === "era") {
+        if (a.universalEraRank !== b.universalEraRank) return a.universalEraRank - b.universalEraRank;
+      }
+      var aa = normalizeForSort(a.author);
+      var ab = normalizeForSort(b.author);
+      if (aa !== ab) return aa < ab ? -1 : 1;
+      var t2a = normalizeForSort(a.title);
+      var t2b = normalizeForSort(b.title);
+      return t2a < t2b ? -1 : t2a > t2b ? 1 : 0;
+    });
+
+    var groups = [];
+    var groupMap = new Map();
+    filtered.forEach(function (entry) {
+      var key;
+      var label;
+      if (groupBy === "author") {
+        key = getAlphaKey(entry.author, false);
+        label = key;
+      } else if (groupBy === "title") {
+        key = getAlphaKey(entry.title, true);
+        label = key;
+      } else if (groupBy === "discipline") {
+        key = entry.disciplineId;
+        label = entry.disciplineName;
+      } else {
+        key = entry.universalEra;
+        var eraMeta = universalById.get(key);
+        label = eraMeta ? eraMeta.label + " (" + eraMeta.period + ")" : key;
+      }
+      if (!groupMap.has(key)) {
+        var g = { key: key, label: label, items: [] };
+        groupMap.set(key, g);
+        groups.push(g);
+      }
+      groupMap.get(key).items.push(entry);
+    });
+
+    var isAlpha = groupBy === "author" || groupBy === "title";
+    els.indexAlphaBar.hidden = !isAlpha;
+    els.indexAlphaBar.innerHTML = "";
+    if (isAlpha) {
+      var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split("");
+      var alphaFrag = document.createDocumentFragment();
+      letters.forEach(function (letter) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "index-alpha-btn";
+        btn.textContent = letter;
+        btn.disabled = !groupMap.has(letter);
+        btn.addEventListener("click", function () {
+          var target = els.indexResults.querySelector('.index-group[data-group="' + letter + '"]');
+          if (target) {
+            target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+          }
+        });
+        alphaFrag.appendChild(btn);
+      });
+      els.indexAlphaBar.appendChild(alphaFrag);
+    }
+
+    els.indexResults.innerHTML = "";
+    if (!groups.length) {
+      var empty = document.createElement("div");
+      empty.className = "index-empty";
+      empty.textContent = "No entries match your filter.";
+      els.indexResults.appendChild(empty);
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    groups.forEach(function (group) {
+      var section = document.createElement("section");
+      section.className = "index-group";
+      section.dataset.group = group.key;
+
+      var header = document.createElement("div");
+      header.className = "index-group-header";
+      var titleSpan = document.createElement("span");
+      titleSpan.textContent = group.label;
+      var countSpan = document.createElement("span");
+      countSpan.className = "index-group-count";
+      countSpan.textContent = String(group.items.length);
+      header.appendChild(titleSpan);
+      header.appendChild(countSpan);
+      section.appendChild(header);
+
+      group.items.forEach(function (entry) {
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "index-row";
+
+        var statusEl = document.createElement("span");
+        statusEl.className = "index-row-status index-row-status--" + entry.status;
+        statusEl.textContent = entry.status === "read" ? "✓" : entry.status === "reading" ? "•" : "";
+
+        var main = document.createElement("div");
+        main.className = "index-row-main";
+
+        var line = document.createElement("div");
+        line.className = "index-row-line";
+        var authorEl = document.createElement("span");
+        authorEl.className = "index-row-author";
+        authorEl.textContent = entry.author;
+        var titleEl = document.createElement("span");
+        titleEl.className = "index-row-title";
+        titleEl.textContent = entry.title;
+        var yearEl = document.createElement("span");
+        yearEl.className = "index-row-year";
+        yearEl.textContent = "(" + entry.year + ")";
+        line.appendChild(authorEl);
+        line.appendChild(titleEl);
+        line.appendChild(yearEl);
+
+        var taglineEl = document.createElement("div");
+        taglineEl.className = "index-row-tagline";
+        taglineEl.textContent = entry.tagline;
+
+        main.appendChild(line);
+        main.appendChild(taglineEl);
+
+        var pill = document.createElement("span");
+        pill.className = "index-disc-pill";
+        pill.textContent = entry.disciplineShortName;
+        pill.style.backgroundColor = entry.disciplineSoft;
+        pill.style.color = entry.disciplineColor;
+
+        row.appendChild(statusEl);
+        row.appendChild(main);
+        row.appendChild(pill);
+
+        row.addEventListener("click", function () {
+          els.indexDialog.close();
+          switchDiscipline(entry.disciplineId, entry.id);
+        });
+
+        section.appendChild(row);
+      });
+
+      frag.appendChild(section);
+    });
+    els.indexResults.appendChild(frag);
+    els.indexResults.scrollTop = 0;
+  }
+
+  function openIndexModal() {
+    if (!els.indexDialog) return;
+    setViewMenuOpen(false);
+    populateIndexDisciplineFilter();
+    renderIndexModal();
+    if (!els.indexDialog.open) {
+      els.indexDialog.showModal();
+    }
+    if (els.indexSearch) {
+      els.indexSearch.focus();
+    }
+  }
+
   function bindEvents() {
     els.searchInput.addEventListener("input", function () {
       state.search = els.searchInput.value;
@@ -2296,9 +2602,20 @@
     });
 
     document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openIndexModal();
+        return;
+      }
       if (e.key === "Escape") {
         if (!els.viewMenuPopover.hidden) setViewMenuOpen(false);
-        if (state.selectedId && !els.addDialog.open) closeInspector();
+        if (
+          state.selectedId &&
+          !els.addDialog.open &&
+          (!els.indexDialog || !els.indexDialog.open)
+        ) {
+          closeInspector();
+        }
       }
     });
 
@@ -2328,6 +2645,34 @@
     });
 
     els.addForm.addEventListener("submit", handleAddBookSubmit);
+
+    if (els.openIndexModal && els.indexDialog) {
+      els.openIndexModal.addEventListener("click", openIndexModal);
+      els.closeIndexModal.addEventListener("click", function () {
+        els.indexDialog.close();
+      });
+      els.indexDoneBtn.addEventListener("click", function () {
+        els.indexDialog.close();
+      });
+      els.indexDialog.addEventListener("click", function (e) {
+        if (e.target === els.indexDialog) {
+          els.indexDialog.close();
+        }
+      });
+      els.indexSearch.addEventListener("input", renderIndexModal);
+      els.indexGroupBy.addEventListener("change", renderIndexModal);
+      els.indexDisciplineFilter.addEventListener("change", renderIndexModal);
+      els.indexStatusFilter.addEventListener("change", renderIndexModal);
+      els.indexResetBtn.addEventListener("click", function () {
+        els.indexSearch.value = "";
+        els.indexGroupBy.value = "author";
+        els.indexDisciplineFilter.value = "all";
+        els.indexStatusFilter.value = "all";
+        renderIndexModal();
+        els.indexSearch.focus();
+      });
+    }
+
     els.exportJsonBtn.addEventListener("click", function () {
       setViewMenuOpen(false);
       exportJson();
