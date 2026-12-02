@@ -66,4 +66,4 @@ node tools/validate.js
 
 It loads every subject the way the browser does and reports errors (unknown ids, replies that point forward in time, missing era dates, links in the wrong direction) and warnings (wrong `cross` flags, shared colours, entries that reply to nothing).
 
-GitHub also runs it on every push, as `node tools/validate.js --strict`, which fails on warnings too ([`.github/workflows/check.yml`](.github/workflows/check.yml)). A failed run puts a red X on the commit, lists each problem on its check page and notifies whoever pushed it. GitHub Pages still publishes the commit, so fix a failure straight away.
+GitHub also runs it on every push, as `node tools/validate.js --strict`, which fails on warnings too ([`.github/workflows/check.yml`](.github/workflows/check.yml)). The site is published from `main` by that workflow, only after the check passes. A failed run puts a red X on the commit, lists each problem on its check page and notifies whoever pushed it, and the live site stays on the last version that passed until a fix is pushed.

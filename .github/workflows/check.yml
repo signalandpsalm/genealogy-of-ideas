@@ -1,6 +1,8 @@
-# Runs the data checker on every push and pull request. A failed run marks the
-# commit with a red X and notifies whoever pushed it.
-name: Check data
+# Checks the data on every push and pull request, and publishes the site from
+# main only when the check passes. A failed check puts a red X on the commit,
+# notifies whoever pushed it and leaves the live site on its last good version.
+# Pages must be set to publish from "GitHub Actions" (Settings > Pages > Source).
+name: Check and publish
 
 on:
   push:
@@ -22,3 +24,30 @@ jobs:
           node-version: 24
       - name: Run tools/validate.js
         run: node tools/validate.js --strict
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # One publish at a time; a newer push waiting here replaces an older one.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      # The whole repository, as before; .git, .github and dotfiles are left out.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -5,7 +5,8 @@
  * from the project folder. It loads every subject listed in index.html the way the
  * browser does and reports errors (which break or mislead the app) and warnings.
  * Exit code 1 if there are errors, or with --strict if there are errors or warnings.
- * GitHub runs it with --strict on every push (.github/workflows/check.yml).
+ * GitHub runs it with --strict on every push and publishes the site only if it passes
+ * (.github/workflows/check.yml).
  */
 "use strict";
 
