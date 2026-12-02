@@ -23,6 +23,7 @@
       { id: "japan", label: "Japan", color: "#6d28d9", soft: "#ede9fe" },
       { id: "islamic-persian", label: "Islamic & Persian", color: "#0f766e", soft: "#ccfbf1" },
       { id: "africa", label: "Africa", color: "#15803d", soft: "#dcfce7" },
+      { id: "americas", label: "Latin America", color: "#c026d3", soft: "#fae8ff" },
     ],
     eras: [
       {
@@ -52,12 +53,12 @@
       {
         id: "modern-crossings",
         label: "Modernity & Global Crossings",
-        period: "1890 – Present",
+        period: "1890 – 1989",
         universalEra: "twentieth-century",
       },
       {
         id: "later",
-        label: "Later Additions",
+        label: "Since 1990: Decolonial and Global Philosophies",
         period: "1990 – Present",
         universalEra: "later",
       },
@@ -1086,6 +1087,235 @@
             note: "Rejects anonymous collective 'ethnophilosophy' in favor of rigorous individual critical inquiry.",
           },
         ],
+      },
+      {
+        id: "world-mariategui",
+        title: "Seven Interpretive Essays on Peruvian Reality",
+        author: "José Carlos Mariátegui",
+        year: "1928",
+        era: "modern-crossings",
+        tradition: "americas",
+        tagline: "Socialism in Peru must be 'heroic creation', built on the Indigenous commune.",
+        summary:
+          "The Peruvian journalist argued that Peru's problem was the land and the Indian: colonial landlordism had crushed the communal ayllu of Andean peoples, which could become the basis of a socialism that was 'neither copy nor imitation'. His essays adapted Marxism to Latin American conditions, against both European orthodoxy and liberal modernizers, and are read as the starting point of Latin American critical thought.",
+        repliesTo: [],
+        repliesToExternal: ["Marx and Sorel; the Andean ayllu and the indigenista movement"],
+      },
+      {
+        id: "world-negritude",
+        title: "Notebook of a Return to the Native Land and the Négritude Movement",
+        author: "Aimé Césaire & Léopold Sédar Senghor",
+        year: "1939 / 1948",
+        era: "modern-crossings",
+        tradition: "africa",
+        tagline: "Reclaiming Blackness as a culture and a value against colonial contempt.",
+        summary:
+          "Students in Paris in the 1930s, the Martinican Césaire and the Senegalese Senghor coined 'négritude' to affirm African and Caribbean cultures against French assimilation. Césaire's long poem (1939) and Senghor's anthology of Black poetry in French (1948), prefaced by Sartre's 'Black Orpheus', made it a movement. Senghor became Senegal's first president; Césaire's Discourse on Colonialism (1950) shaped Fanon, who later criticized négritude's essentialism.",
+        repliesTo: [
+          { id: "world-ubuntu-tempels", note: "Both affirm an African philosophy and culture that colonial thought denied." },
+        ],
+      },
+      {
+        id: "world-ambedkar-buddha",
+        title: "The Buddha and His Dhamma",
+        author: "B. R. Ambedkar",
+        year: "1956",
+        era: "modern-crossings",
+        tradition: "india",
+        tagline: "Buddhism reinterpreted as a social philosophy of equality, and a mass conversion out of caste.",
+        summary:
+          "The Dalit leader who chaired the drafting of India's constitution concluded that Hinduism could not be reformed from within. On 14 October 1956 in Nagpur he and several hundred thousand followers converted to Buddhism. His last book, published after his death, reread the Buddha as a rational social reformer whose dhamma was about justice and the abolition of caste, setting aside karma and rebirth as traditionally taught. His 'Navayāna' Buddhism has millions of followers.",
+        repliesTo: [
+          { id: "world-buddha", note: "Reinterprets the Buddha's teaching as a social gospel of equality." },
+          { id: "world-vivekananda-gandhi", note: "Rejects Gandhi's defence of a reformed caste order." },
+          { id: "world-gita", note: "Reads the Gītā as a defence of caste duty, which he opposes." },
+        ],
+      },
+      {
+        id: "world-qutb",
+        title: "Milestones (Maʿālim fī al-Ṭarīq)",
+        author: "Sayyid Qutb",
+        year: "1964",
+        era: "modern-crossings",
+        tradition: "islamic-persian",
+        tagline: "Modern societies, Muslim ones included, live in jāhiliyya; sovereignty belongs to God alone.",
+        summary:
+          "Written largely in Nasser's prisons, Qutb's manifesto declared that every existing society, including nominally Muslim ones, had returned to pre-Islamic ignorance (jāhiliyya) by putting human rule in place of God's sovereignty (ḥākimiyya), and called for a vanguard to restore Islam. Qutb was hanged in 1966. The book became the most influential text of radical Islamism, read by the founders of al-Qaeda.",
+        repliesTo: [
+          { id: "world-iqbal", note: "Rejects Iqbal's modernist reconstruction for a return to divine sovereignty." },
+          { id: "world-ibn-khaldun", note: "Answers the cycle of decline with a call to revolutionary renewal." },
+        ],
+        repliesToExternal: ["Abul A'la Maududi's political theology"],
+      },
+      {
+        id: "world-nyerere",
+        title: "Ujamaa and the Arusha Declaration",
+        author: "Julius Nyerere",
+        year: "1962 / 1967",
+        era: "modern-crossings",
+        tradition: "africa",
+        tagline: "African socialism built on the extended family, self-reliance and the village.",
+        summary:
+          "Tanzania's first president argued that socialism was an attitude of mind rooted in the traditional African family (ujamaa, 'familyhood'), not a European import. The Arusha Declaration (1967) nationalized banks and major industries and called for self-reliance; villagization followed, often by force, and the economy faltered. His ideas shaped African socialism and Pan-Africanism, and he stepped down voluntarily in 1985.",
+        repliesTo: [
+          { id: "world-ubuntu-tempels", note: "Grounds politics in the communal ethic that ubuntu names." },
+          { id: "world-negritude", note: "Shares Senghor's search for an African socialism." },
+        ],
+      },
+      {
+        id: "world-freire",
+        title: "Pedagogy of the Oppressed",
+        author: "Paulo Freire",
+        year: "1968",
+        era: "modern-crossings",
+        tradition: "americas",
+        tagline: "Education as liberation: not depositing facts but naming the world together.",
+        summary:
+          "Freire, who had taught peasants in northeast Brazil to read in weeks by starting from words of their own lives, wrote in exile after the 1964 coup. He rejected 'banking' education, in which teachers deposit knowledge in passive students, for dialogue that raises critical consciousness (conscientização) of oppression. One of the most cited books in the social sciences, it shaped adult literacy campaigns, liberation theology and critical pedagogy worldwide.",
+        repliesTo: [
+          { id: "world-mariategui", note: "Continues the Latin American search for a liberation grounded in the people's own experience." },
+        ],
+        repliesToExternal: ["Hegel's master–slave dialectic, Marx and Fanon"],
+      },
+      {
+        id: "world-shariati",
+        title: "Return to the Self and Red Shiʿism",
+        author: "Ali Shariati",
+        year: "1969 – 1977",
+        era: "modern-crossings",
+        tradition: "islamic-persian",
+        tagline: "Shiʿism as a religion of revolt against tyranny, not of clerical quietism.",
+        summary:
+          "Trained in Paris, where he translated Fanon and met Third World thinkers, Shariati lectured to packed halls in Tehran's Hosseiniyeh Ershad. He contrasted the revolutionary 'Red Shiʿism' of the martyr Husayn with the 'Black Shiʿism' of the Safavid state and the clergy, and called on intellectuals to return to their own culture. He died in 1977; his ideas mobilized the young generation of the 1979 revolution, which then took a clerical form he had opposed.",
+        repliesTo: [
+          { id: "world-iqbal", note: "Wrote on Iqbal as a model of Muslim self-renewal." },
+          { id: "world-qutb", kind: "parallel", note: "A Shiʿite, leftist counterpart to Qutb's Islamic revolution." },
+        ],
+      },
+      {
+        id: "world-dussel",
+        title: "Philosophy of Liberation",
+        author: "Enrique Dussel",
+        year: "1977",
+        era: "modern-crossings",
+        tradition: "americas",
+        tagline: "Before 'I think' came 'I conquer': philosophy from the underside of modernity.",
+        summary:
+          "The Argentine philosopher, exiled to Mexico after a bomb attack in 1973, argued that European modernity began in 1492 with the conquest of the Americas, so that Descartes's ego cogito was preceded by an ego conquiro. Philosophy must start from the 'exteriority' of the excluded victim, the poor and colonized. Drawing on Levinas and Marx, he became a founder of decolonial thought.",
+        repliesTo: [
+          { id: "world-freire", note: "Shares Freire's starting point in the oppressed." },
+          { id: "world-mariategui", note: "Continues the Latin American tradition of critical thought." },
+        ],
+        repliesToExternal: ["Emmanuel Levinas's ethics of the Other"],
+      },
+      {
+        id: "world-li-zehou",
+        title: "Critique of Critical Philosophy and The Path of Beauty",
+        author: "Li Zehou (李泽厚)",
+        year: "1979 / 1981",
+        era: "modern-crossings",
+        tradition: "china",
+        tagline: "Reason 'sediments' from practice: Kant and Marx read through Confucian culture.",
+        summary:
+          "Li Zehou's study of Kant, published as China reopened after the Cultural Revolution, argued that the forms of human understanding are 'sedimented' over history from collective practice, joining Kant's subject to Marx's labour. The Path of Beauty traced Chinese aesthetics as an expression of this culture-psychological formation. He was the leading thinker of the 1980s 'culture fever', went into exile in the US after 1989, and proposed a revived 'Confucianism of emotion'.",
+        repliesTo: [
+          { id: "world-mou-zongsan", note: "Offers a materialist reading of Kant and Confucianism against Mou's idealist one." },
+          { id: "world-confucius", note: "Reads Confucian ritual as the sedimented psychology of Chinese culture." },
+        ],
+      },
+      {
+        id: "world-spivak",
+        title: "Can the Subaltern Speak?",
+        author: "Gayatri Chakravorty Spivak",
+        year: "1988",
+        era: "modern-crossings",
+        tradition: "india",
+        tagline: "Those silenced by colonialism and patriarchy cannot be heard through those who speak for them.",
+        summary:
+          "Taking the debate over widow-burning (sati) in colonial India, Spivak showed that the woman herself was spoken for both by British reformers ('white men saving brown women from brown men') and by Indian traditionalists, and asked whether the subaltern could represent herself at all. The essay, by the translator of Derrida's Of Grammatology, became a founding text of postcolonial theory, alongside the Subaltern Studies historians.",
+        repliesTo: [
+          { id: "world-vivekananda-gandhi", note: "Questions the nationalist recovery of an authentic Indian voice." },
+          { id: "world-ambedkar-buddha", note: "Like Ambedkar, attends to those whom elite nationalism excluded." },
+        ],
+        repliesToExternal: ["Ranajit Guha and the Subaltern Studies collective (1982 –)"],
+      },
+      {
+        id: "world-soroush",
+        title: "The Theoretical Contraction and Expansion of Sharia",
+        author: "Abdolkarim Soroush",
+        year: "1990",
+        era: "later",
+        tradition: "islamic-persian",
+        tagline: "Religion is eternal, but our knowledge of religion is human and historical.",
+        summary:
+          "Soroush, once a figure of the Islamic Republic's cultural revolution, argued that religion itself must be distinguished from religious knowledge, which grows and changes with human science and philosophy. No interpretation, including the clergy's, can claim final authority. His essays became the intellectual basis of Iran's reformist movement of the 1990s and of debates on Islam and democracy; he left Iran in 2000.",
+        repliesTo: [
+          { id: "world-shariati", note: "Criticizes Shariati's ideologization of religion." },
+          { id: "world-mulla-sadra", note: "Draws on the Persian philosophical tradition and on Rumi." },
+        ],
+        repliesToExternal: ["Karl Popper's philosophy of science"],
+      },
+      {
+        id: "world-quijano",
+        title: "Coloniality of Power, Eurocentrism and Latin America",
+        author: "Aníbal Quijano (with Walter Mignolo)",
+        year: "1992 / 2000",
+        era: "later",
+        tradition: "americas",
+        tagline: "Colonialism ended; coloniality, the racial ranking of the world, did not.",
+        summary:
+          "The Peruvian sociologist argued that the conquest of America created a global order based on the classification of humanity by race, joined to capitalism and Eurocentric knowledge, which outlived formal colonialism as the 'coloniality of power'. With Mignolo, Lugones and others he founded the 'decolonial' school, whose calls to decolonize knowledge spread through universities worldwide.",
+        repliesTo: [
+          { id: "world-dussel", note: "Builds on Dussel's account of modernity beginning in 1492." },
+          { id: "world-mariategui", note: "Continues Mariátegui's analysis of race and land in Peru." },
+        ],
+      },
+      {
+        id: "world-mbembe",
+        title: "On the Postcolony and Necropolitics",
+        author: "Achille Mbembe",
+        year: "2001 / 2003",
+        era: "later",
+        tradition: "africa",
+        tagline: "Postcolonial power rules through excess and the right to decide who may die.",
+        summary:
+          "The Cameroonian philosopher analysed postcolonial African rule as a 'commandement' in which rulers and ruled share an obscene, carnivalesque intimacy, rather than a simple opposition of domination and resistance. His essay 'Necropolitics' (2003) extended Foucault's biopower: modern sovereignty includes the power to expose populations to death, from the plantation and colony to occupied territories. He is among the most influential African thinkers today.",
+        repliesTo: [
+          { id: "world-hountondji-wiredu", note: "Moves African philosophy from the debate over ethnophilosophy to the analysis of power." },
+          { id: "world-negritude", note: "Rejects nativist answers to colonialism, négritude included." },
+        ],
+        repliesToExternal: ["Michel Foucault's biopower and Frantz Fanon"],
+      },
+      {
+        id: "world-zhao-tingyang",
+        title: "The Tianxia System",
+        author: "Zhao Tingyang (赵汀阳)",
+        year: "2005",
+        era: "later",
+        tradition: "china",
+        tagline: "All-under-heaven: a world order that includes everyone and has no outside.",
+        summary:
+          "Zhao argued that the Western system of competing nation-states cannot solve global problems, and revived the Zhou idea of tianxia, 'all under heaven', as a world order based on inclusion and relations rather than enemies. The book launched a large debate in and beyond China; critics saw in it a justification of Chinese hierarchy, supporters a genuine alternative to Westphalian sovereignty.",
+        repliesTo: [
+          { id: "world-confucius", note: "Draws on Zhou and Confucian ideas of a moral world order." },
+          { id: "world-li-zehou", note: "Part of the post-1980s search for a Chinese philosophy of modernity." },
+        ],
+      },
+      {
+        id: "world-karatani",
+        title: "The Structure of World History",
+        author: "Karatani Kōjin (柄谷行人)",
+        year: "2010",
+        era: "later",
+        tradition: "japan",
+        tagline: "History read through modes of exchange, not modes of production.",
+        summary:
+          "Karatani, Japan's best-known critic, reorganized Marx's history around four modes of exchange: reciprocity of the gift, plunder and redistribution by the state, commodity exchange in the market, and a fourth, 'X', which returns to reciprocity at a higher level as in universal religions and a future world republic. Capital, nation and state form an interlocking 'Borromean knot'. He received the Berggruen Prize in 2022.",
+        repliesTo: [
+          { id: "world-maruyama", note: "Continues Japanese critical theory of the state and modernity." },
+          { id: "world-nishida", note: "Rejects the Kyoto School's nationalist philosophy of world history." },
+        ],
+        repliesToExternal: ["Marx, Kant's perpetual peace and Marcel Mauss's gift"],
       },
     ],
   });

@@ -97,7 +97,26 @@
               </button>
             </div>
 
+            <div class="popover-section">
+              <button
+                type="button"
+                id="open-path-finder"
+                class="btn-secondary popover-export"
+                title="Find the chain of replies between any two entries, across all subjects"
+              >
+                Path Finder…
+              </button>
+            </div>
+
             <div class="popover-section popover-footer">
+              <button
+                type="button"
+                id="export-text"
+                class="btn-secondary popover-export popover-export--wide"
+                title="Download this view as plain text in the arrow format: 12. Author, Title (year) → replies to …"
+              >
+                Export as Text (→)
+              </button>
               <button
                 type="button"
                 id="export-json"
@@ -174,6 +193,10 @@
       <div class="view-banner">
         <h1 id="page-title">Genealogy of Ideas</h1>
         <p id="page-subtitle" class="subtitle"></p>
+        <div id="path-banner" class="path-banner" hidden>
+          <span id="path-banner-text"></span>
+          <button type="button" id="path-banner-clear" class="btn-link">Clear path</button>
+        </div>
       </div>
 
       <div id="tree-canvas" class="tree-canvas">
@@ -301,6 +324,7 @@
           autocomplete="off"
         />
         <select id="index-group-by" class="select-control" aria-label="Group index by">
+          <option value="thinker" selected>By Thinker (all their sciences)</option>
           <option value="author">A–Z by Author</option>
           <option value="title">A–Z by Title</option>
           <option value="discipline">By Science</option>
@@ -315,6 +339,11 @@
         </select>
       </div>
 
+      <label id="index-multi-wrap" class="index-multi">
+        <input type="checkbox" id="index-multi-only" />
+        Only thinkers with entries in two or more sciences
+      </label>
+
       <div id="index-alpha-bar" class="index-alpha-bar" aria-label="Jump to letter"></div>
 
       <div id="index-results" class="index-results" role="region" aria-live="polite"></div>
@@ -325,6 +354,56 @@
           <button type="button" id="index-reset-btn" class="btn-secondary">Reset</button>
           <button type="button" id="index-done-btn" class="btn-primary">Close</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="path-dialog" class="modal modal--path" aria-labelledby="path-modal-title">
+    <div class="modal-form">
+      <div class="modal-header">
+        <h2 id="path-modal-title">Path Finder</h2>
+        <button type="button" id="close-path-modal" class="icon-btn" aria-label="Close path finder">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="path-pickers">
+          <div class="path-picker" data-end="from">
+            <label for="path-from-input">From</label>
+            <input
+              id="path-from-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Search a thinker or work…"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="path-from-list"
+            />
+            <ul id="path-from-list" class="path-suggestions" role="listbox" hidden></ul>
+          </div>
+          <button type="button" id="path-swap" class="icon-btn path-swap" aria-label="Swap the two entries" title="Swap">⇄</button>
+          <div class="path-picker" data-end="to">
+            <label for="path-to-input">To</label>
+            <input
+              id="path-to-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Search a thinker or work…"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="path-to-list"
+            />
+            <ul id="path-to-list" class="path-suggestions" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <div id="path-result" class="path-result" aria-live="polite"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="path-show-tree" class="btn-secondary" disabled>Show on the ALL tree</button>
+        <button type="button" id="path-done" class="btn-primary">Close</button>
       </div>
     </div>
   </dialog>
@@ -347,6 +426,10 @@
   <script src="src/disciplines/sociology-anthropology.js"></script>
   <script src="src/disciplines/mythology.js"></script>
   <script src="src/disciplines/science-mathematics.js"></script>
+  <script src="src/disciplines/logic.js"></script>
+  <script src="src/disciplines/media-theory.js"></script>
+  <script src="src/disciplines/comparative-religion.js"></script>
+  <script src="src/disciplines/engineering.js"></script>
   <script src="src/disciplines/cross-links.js"></script>
   <script src="src/app.js"></script>
 </body>

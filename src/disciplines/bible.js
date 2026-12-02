@@ -10,7 +10,7 @@
     color: "#a16207",
     soft: "#fef9c3",
     subtitle:
-      "Canonical books of the Old and New Testaments — internal covenant echoes and cross-references into philosophy, politics, law, economics, theology, and psychology",
+      "Canonical books of the Old and New Testaments — their internal covenant echoes, and how the Bible was translated, criticized and rediscovered from the Septuagint to the Dead Sea Scrolls",
     emptyIntro:
       "Each card represents a whole book of the Bible (without chapter-and-verse slicing), showing how later books echo and reinterpret earlier ones from Genesis onward—and how individual biblical books radiate into every science in this genealogy.",
     storageKeys: {
@@ -31,7 +31,10 @@
       { id: "prophets", label: "Prophets & Apocalyptic", period: "c. 760 – 165 BC", universalEra: "antiquity-roots" },
       { id: "gospels", label: "The Gospels & Acts", period: "1st c. AD", universalEra: "classical-late" },
       { id: "epistles-apocalypse", label: "Epistles & Revelation", period: "1st c. AD", universalEra: "classical-late" },
-      { id: "later", label: "Later Additions", period: "Canon Additions", universalEra: "later" },
+      { id: "rec-translation", label: "Reception: Greek and Latin Bibles", period: "c. 250 BC – AD 405", universalEra: "classical-late" },
+      { id: "rec-print", label: "Reception: Print, Reformation and Translation", period: "1516 – 1611", universalEra: "renaissance-reformation" },
+      { id: "rec-criticism", label: "Reception: Historical Criticism", period: "1670 – 1906", universalEra: "early-modern" },
+      { id: "rec-discoveries", label: "Reception: Discoveries and Literary Readings", period: "1947 – Present", universalEra: "twentieth-century" },
     ],
     corePath: [
       "bib-genesis",
@@ -643,6 +646,165 @@
             note: "Culminates in Isaiah's promise of new heavens, new earth, and wiped-away tears.",
             cross: true,
           },
+        ],
+      },
+      {
+        id: "bib-septuagint",
+        title: "The Septuagint (Greek Old Testament)",
+        author: "Jewish translators in Alexandria",
+        year: "c. 250 – 100 BC",
+        era: "rec-translation",
+        universalEra: "antiquity-roots",
+        tradition: "torah",
+        tagline: "The Hebrew scriptures in Greek: the Bible the first Christians read.",
+        summary:
+          "The Letter of Aristeas tells of seventy-two elders translating the Torah for Ptolemy II's library; in fact the Torah was rendered into Greek in Alexandria in the 3rd century BC and the other books over the next two centuries, with additional books (Wisdom, Maccabees, Sirach) that the later Hebrew canon excluded. The New Testament writers mostly quote it; Isaiah's 'virgin' (parthenos) in Matthew comes from it. It remains the Old Testament of the Orthodox churches.",
+        repliesTo: [
+          { id: "bib-genesis", note: "Begins with the Torah, translated for the Greek-speaking Jews of Alexandria." },
+          { id: "bib-isaiah", note: "Its Greek Isaiah supplied texts the Gospels read as prophecies of Christ." },
+        ],
+      },
+      {
+        id: "bib-vulgate",
+        title: "The Vulgate",
+        author: "Jerome",
+        year: "c. 382 – 405",
+        era: "rec-translation",
+        tradition: "new-testament",
+        tagline: "A Latin Bible from the Hebrew, which became the Bible of the West for a thousand years.",
+        summary:
+          "Commissioned by Pope Damasus to revise the Latin Gospels, Jerome went on to translate most of the Old Testament directly from Hebrew rather than the Septuagint, learning the language in Bethlehem; Augustine worried this would divide the churches. His version, the 'common' (vulgata) Bible, became standard in the medieval West, and the Council of Trent declared it authentic in 1546.",
+        repliesTo: [
+          { id: "bib-septuagint", note: "Goes back behind the Greek to the 'Hebrew truth'." },
+          { id: "bib-mark", note: "Begins as a revision of the Old Latin Gospels." },
+        ],
+      },
+      {
+        id: "bib-erasmus-luther",
+        title: "Erasmus's Greek New Testament and Luther's German Bible",
+        author: "Desiderius Erasmus; Martin Luther",
+        year: "1516 / 1522 – 1534",
+        era: "rec-print",
+        tradition: "new-testament",
+        tagline: "Back to the sources: the printed Greek text, then the Bible in the people's language.",
+        summary:
+          "Erasmus published the first printed Greek New Testament (1516) with a new Latin translation that corrected the Vulgate, for example rendering Jesus's call as 'repent' rather than 'do penance'. Working from Erasmus's second edition, Luther translated the New Testament into German in eleven weeks at the Wartburg (1522) and completed the whole Bible in 1534. His Bible shaped the German language and made Scripture alone (sola scriptura) available to every reader.",
+        repliesTo: [
+          { id: "bib-vulgate", note: "Corrects Jerome's Latin against the Greek." },
+          { id: "bib-romans", note: "Luther reads Romans as the key to the whole Bible: justification by faith." },
+        ],
+      },
+      {
+        id: "bib-kjv",
+        title: "Tyndale's New Testament and the King James Version",
+        author: "William Tyndale; the translators appointed by James I",
+        year: "1526 / 1611",
+        era: "rec-print",
+        tradition: "new-testament",
+        tagline: "The English Bible that shaped the language and its literature.",
+        summary:
+          "Tyndale printed the first English New Testament translated from Greek (1526) and was executed for heresy in 1536. Some 47 scholars appointed by James I produced the Authorized Version (1611), reusing perhaps four-fifths of Tyndale's New Testament. Phrases such as 'the powers that be' and 'a law unto themselves' entered everyday English, and for three centuries it was the Bible of the English-speaking world, from the Puritans to the American civil rights movement.",
+        repliesTo: [
+          { id: "bib-erasmus-luther", note: "Tyndale worked from Erasmus's Greek and Luther's German." },
+          { id: "bib-psalms", note: "Its Psalms and prophets became the voice of English poetry and preaching." },
+        ],
+      },
+      {
+        id: "bib-spinoza",
+        title: "Theological-Political Treatise",
+        author: "Baruch Spinoza",
+        year: "1670",
+        era: "rec-criticism",
+        tradition: "torah",
+        tagline: "Read Scripture like nature: from its own history, not from authority.",
+        summary:
+          "Spinoza argued that the Bible should be interpreted by studying its language, its authors and the history of its books, and concluded that Moses did not write the Pentateuch, that the prophets were people of vivid imagination rather than special knowledge, and that Scripture teaches obedience and charity, not philosophy. He defended freedom of thought against religious authority. Published anonymously and banned, it founded historical criticism of the Bible.",
+        repliesTo: [
+          { id: "bib-deuteronomy", note: "Notes that Deuteronomy reports Moses' death and so could not be his work." },
+          { id: "bib-kjv", note: "Argues against reading the Bible as the infallible word that the Reformation translations proclaimed." },
+        ],
+        repliesToExternal: ["Ibn Ezra's hints about the authorship of the Torah, and Hobbes's Leviathan (1651)"],
+      },
+      {
+        id: "bib-strauss",
+        title: "The Life of Jesus, Critically Examined",
+        author: "David Friedrich Strauss",
+        year: "1835",
+        era: "rec-criticism",
+        universalEra: "revolution-idealism",
+        tradition: "new-testament",
+        tagline: "The Gospels are myth: the early church's faith told as history.",
+        summary:
+          "Strauss argued that neither supernatural belief nor rationalist explanations of the miracles made sense of the Gospels; they were mythical expressions of the early Christians' messianic faith, shaped by Old Testament expectations. The book caused a scandal and cost him his post, but began the modern quest for the historical Jesus. George Eliot translated it into English (1846).",
+        repliesTo: [
+          { id: "bib-john", note: "Treats John's Gospel as theological rather than historical." },
+          { id: "bib-spinoza", note: "Carries historical criticism into the Gospels." },
+        ],
+      },
+      {
+        id: "bib-wellhausen",
+        title: "Prolegomena to the History of Israel",
+        author: "Julius Wellhausen",
+        year: "1878",
+        era: "rec-criticism",
+        universalEra: "radical-19c",
+        tradition: "torah",
+        tagline: "The Torah woven from four sources, with the Law coming after the Prophets.",
+        summary:
+          "Wellhausen gave classic form to the documentary hypothesis: the Pentateuch combines four sources, the Yahwist (J), Elohist (E), Deuteronomist (D) and Priestly writer (P), and the priestly law came last, after the prophets, in the exile and after. Ancient Israelite religion thus moved from nature festivals to prophetic ethics to priestly legalism. The model dominated Old Testament study for a century and is still the starting point of debate.",
+        repliesTo: [
+          { id: "bib-genesis", note: "Separates the two creation stories into Priestly and Yahwist sources." },
+          { id: "bib-leviticus", note: "Dates the priestly law to the exile, after the prophets." },
+          { id: "bib-spinoza", note: "Completes the argument that Moses did not write the Torah." },
+        ],
+      },
+      {
+        id: "bib-schweitzer",
+        title: "The Quest of the Historical Jesus",
+        author: "Albert Schweitzer",
+        year: "1906",
+        era: "rec-criticism",
+        universalEra: "twentieth-century",
+        tradition: "new-testament",
+        tagline: "Each era found its own face in the historical Jesus; the real one was an apocalyptic prophet.",
+        summary:
+          "Surveying a century of lives of Jesus from Reimarus to Wrede, Schweitzer showed that liberal scholars had made Jesus a moral teacher in their own image. The historical Jesus expected the imminent end of the world and died trying to force it. The book closed the 'first quest'; Schweitzer then trained as a doctor and left for Lambaréné in Gabon, receiving the Nobel Peace Prize in 1952.",
+        repliesTo: [
+          { id: "bib-strauss", note: "Reviews the quest Strauss began." },
+          { id: "bib-mark", note: "Reads Mark's Jesus as an apocalyptic prophet." },
+          { id: "bib-daniel", note: "Places Jesus within the apocalyptic expectation that runs from Daniel." },
+        ],
+      },
+      {
+        id: "bib-dead-sea-scrolls",
+        title: "The Dead Sea Scrolls and the Great Isaiah Scroll",
+        author: "The Qumran community; discovered by Bedouin shepherds",
+        year: "1947",
+        era: "rec-discoveries",
+        tradition: "prophets",
+        tagline: "Biblical manuscripts a thousand years older than any known before.",
+        summary:
+          "In 1947 Bedouin found scrolls in a cave near Qumran; eleven caves eventually yielded about 900 manuscripts from the 3rd century BC to the 1st century AD. They include parts of every book of the Hebrew Bible except Esther, among them the complete Great Isaiah Scroll, which largely agrees with the medieval Masoretic text while revealing earlier textual variety. Published in full only by 2011, they transformed the study of the Bible's text and of Judaism in Jesus's time.",
+        repliesTo: [
+          { id: "bib-isaiah", note: "The Great Isaiah Scroll is the oldest complete copy of a biblical book." },
+          { id: "bib-septuagint", note: "Some scrolls support readings known before only from the Greek translation." },
+        ],
+      },
+      {
+        id: "bib-alter",
+        title: "The Art of Biblical Narrative and The Hebrew Bible",
+        author: "Robert Alter",
+        year: "1981 / 2018",
+        era: "rec-discoveries",
+        universalEra: "later",
+        tradition: "history",
+        tagline: "The Bible read as literature, and translated to keep its Hebrew style.",
+        summary:
+          "Against the source-splitting of historical criticism, Alter read biblical stories as deliberate literary art, with conventions such as 'type-scenes', repetition with variation, and terse dialogue that leave the reader to infer motive. His complete translation of the Hebrew Bible (2018), twenty-four years in the making, tried to keep the Hebrew's concreteness and rhythm. With Frank Kermode's Literary Guide to the Bible (1987) his work made the literary study of the Bible a field of its own.",
+        repliesTo: [
+          { id: "bib-1-samuel", note: "Reads the David story as one of the great works of narrative art." },
+          { id: "bib-wellhausen", note: "Reads the text as a whole where source criticism divided it." },
+          { id: "bib-kjv", note: "Measures his translation against the King James Version's literary power." },
         ],
       },
     ],

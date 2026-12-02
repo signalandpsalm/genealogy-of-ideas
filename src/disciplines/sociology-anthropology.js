@@ -1197,6 +1197,99 @@
           },
         ],
       },
+      {
+        id: "soc-collins",
+        title: "Black Feminist Thought",
+        author: "Patricia Hill Collins",
+        year: "1990",
+        era: "soc-global-sts",
+        tradition: "critical-practice",
+        tagline: "Race, class and gender form one 'matrix of domination', seen best from the margins.",
+        summary:
+          "Collins argued that Black women's experience, as domestic workers, intellectuals and activists, gives them an 'outsider within' standpoint from which the interlocking systems of race, class, gender and sexuality are visible. She called these a 'matrix of domination' and treated everyday knowledge, music and literature as sources of theory. With Crenshaw's intersectionality, the book reshaped sociology's study of inequality.",
+        repliesTo: [
+          { id: "soc-dubois", note: "Builds on Du Bois's double consciousness and the sociology of the color line." },
+          { id: "soc-berger-luckmann", note: "Treats knowledge as socially situated, from a standpoint of the oppressed." },
+        ],
+      },
+      {
+        id: "soc-ontological-turn",
+        title: "Cosmological Perspectivism and Beyond Nature and Culture",
+        author: "Eduardo Viveiros de Castro; Philippe Descola",
+        year: "1998 / 2005",
+        era: "soc-global-sts",
+        tradition: "cultural-anthro",
+        tagline: "Amazonian peoples share one culture with animals and see different natures: the ontological turn.",
+        summary:
+          "Viveiros de Castro argued that Amazonian thought inverts Western 'multiculturalism': all beings, jaguars and peccaries included, see themselves as persons with the same culture, but inhabit different bodies and so different worlds ('multinaturalism'). Descola, Lévi-Strauss's successor at the Collège de France, classified four ontologies (animism, totemism, analogism, naturalism) and showed the modern split of nature and culture to be one among them. Their 'ontological turn' reoriented anthropology and environmental thought.",
+        repliesTo: [
+          { id: "soc-levi-strauss", note: "Both are heirs of Lévi-Strauss's structural study of Amerindian thought." },
+          { id: "soc-latour", note: "Shares Latour's claim that 'we have never been modern'." },
+          { id: "soc-tylor-morgan", note: "Rehabilitates animism, which Tylor had treated as primitive error." },
+        ],
+      },
+      {
+        id: "soc-putnam",
+        title: "Bowling Alone",
+        author: "Robert D. Putnam",
+        year: "1995 / 2000",
+        era: "soc-global-sts",
+        tradition: "classical-sociology",
+        tagline: "Americans stopped joining, and social capital declined.",
+        summary:
+          "Putnam documented the decline since the 1960s of American participation in clubs, churches, unions, civic associations and even bowling leagues, and argued that this loss of 'social capital', the networks and trust that make cooperation possible, weakened democracy, health and safety. He blamed generational change and television above all. The book made 'social capital' a household term and set off debates about civil society and loneliness.",
+        repliesTo: [
+          { id: "soc-tocqueville", note: "Measures the decline of the associations Tocqueville saw as democracy's school." },
+          { id: "soc-bourdieu", note: "Uses 'social capital' in a civic sense, unlike Bourdieu's theory of class." },
+          { id: "soc-durkheim", note: "Echoes Durkheim's concern with social integration." },
+        ],
+      },
+      {
+        id: "soc-bauman",
+        title: "Liquid Modernity",
+        author: "Zygmunt Bauman",
+        year: "2000",
+        era: "soc-global-sts",
+        tradition: "critical-practice",
+        tagline: "Solid modernity's structures melt; everything becomes flexible, temporary and individual.",
+        summary:
+          "Bauman, a Polish sociologist expelled in 1968 who taught in Leeds, argued that modernity had passed from a 'solid' phase of fixed institutions, long careers and planned societies to a 'liquid' one in which work, relationships, identities and communities are flexible and short-lived, and individuals bear the risks alone. The idea, developed in a long series of books, made him one of the most read sociologists in the world.",
+        repliesTo: [
+          { id: "soc-marx-engels", note: "Takes the image 'all that is solid melts into air' from the Communist Manifesto." },
+          { id: "soc-beck-giddens", note: "Develops Beck's risk society and individualization." },
+        ],
+      },
+      {
+        id: "soc-rosa",
+        title: "Social Acceleration and Resonance",
+        author: "Hartmut Rosa",
+        year: "2005 / 2016",
+        era: "soc-global-sts",
+        tradition: "critical-practice",
+        tagline: "Modern life speeds up without limit; the good life needs resonance, not more speed.",
+        summary:
+          "Rosa, a successor of the Frankfurt School, argued that modern society stabilizes itself only through constant growth and acceleration of technology, social change and the pace of life, producing alienation, a loss of meaningful relation to the world. In Resonance (2016) he proposed responsive relationships with people, nature, work and art as the measure of a good life. His work became central to the critique of acceleration and burnout.",
+        repliesTo: [
+          { id: "soc-habermas-soc", note: "Continues Frankfurt School critical theory after Habermas." },
+          { id: "soc-simmel", note: "Develops Simmel's analysis of the tempo of metropolitan life." },
+        ],
+      },
+      {
+        id: "soc-hochschild",
+        title: "Strangers in Their Own Land",
+        author: "Arlie Russell Hochschild",
+        year: "2016",
+        era: "soc-contemporary",
+        tradition: "classical-sociology",
+        tagline: "The 'deep story' of the American right: others cutting in line.",
+        summary:
+          "The Berkeley sociologist, known for The Managed Heart (1983) on emotional labour, spent five years in Louisiana's Tea Party country, where residents supported the industries and politicians that polluted their land. She found a shared 'deep story' of people waiting patiently in line for the American Dream while others, helped by the government, cut ahead. Published just before Trump's election, it became the most read sociological account of the populist right.",
+        repliesTo: [
+          { id: "soc-goffman", note: "Builds on Goffman's study of how feelings are managed in social life." },
+          { id: "soc-putnam", note: "Studies the communities whose civic and economic fabric had frayed." },
+          { id: "soc-mills", note: "Connects private troubles to public issues, as Mills urged." },
+        ],
+      },
     ],
   });
 })();

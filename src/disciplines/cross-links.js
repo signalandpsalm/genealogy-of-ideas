@@ -2522,5 +2522,253 @@
       note: "Von Neumann witnessed Gödel's 1930 announcement and carried formal-systems thinking into computer architecture and the singularity.",
       cross: false,
     },
+
+    // === LOGIC BRIDGES (10) ===
+    {
+      from: "phil-aristotle",
+      to: "logic-aristotle",
+      note: "Aristotle's Organon anchors both his wider philosophical system and two millennia of formal syllogistic logic.",
+      cross: false,
+    },
+    {
+      from: "sci-euclid",
+      to: "logic-euclid",
+      note: "Euclid's Elements serves simultaneously as the model of axiomatic mathematical proof and formal deductive structure.",
+      cross: false,
+    },
+    {
+      from: "phil-bacon",
+      to: "logic-bacon",
+      note: "Bacon's Novum Organum challenges Aristotelian syllogisms in both epistemology and inductive logic.",
+      cross: false,
+    },
+    {
+      from: "info-leibniz",
+      to: "logic-leibniz",
+      note: "Leibniz's binary arithmetic and Characteristica Universalis are twin halves of his dream of mechanized reasoning.",
+      cross: false,
+    },
+    {
+      from: "phil-kant",
+      to: "logic-kant",
+      note: "Kant's Critique of Pure Reason distinguishes transcendental logic from the formal general logic of his lectures.",
+      cross: false,
+    },
+    {
+      from: "sci-cantor-frege",
+      to: "logic-frege",
+      note: "Cantor's set theory and Frege's Begriffsschrift jointly launch modern mathematical logic and set-theoretic foundations.",
+      cross: false,
+    },
+    {
+      from: "logic-frege",
+      to: "phil-frege-wittgenstein",
+      note: "Frege's predicate logic and sense/reference distinction directly launch 20th-century analytic philosophy.",
+      cross: false,
+    },
+    {
+      from: "logic-wittgenstein",
+      to: "phil-frege-wittgenstein",
+      note: "The Tractatus Logico-Philosophicus turns truth-functional logic into a picture theory of language and metaphysics.",
+      cross: false,
+    },
+    {
+      from: "sci-godel",
+      to: "logic-godel",
+      note: "Gödel's completeness and incompleteness theorems stand at the center of both mathematical foundations and formal logic.",
+      cross: false,
+    },
+    {
+      from: "logic-godel",
+      to: "sci-turing-church",
+      note: "Gödelian undecidability directly framed the Entscheidungsproblem that Turing and Church resolved in 1936.",
+      cross: false,
+    },
+
+    // === MEDIA THEORY BRIDGES (10) ===
+    {
+      from: "phil-plato",
+      to: "media-plato-phaedrus",
+      note: "Plato's Phaedrus myth of Theuth inaugurates Western media theory by warning that writing weakens living memory.",
+      cross: false,
+    },
+    {
+      from: "phil-aristotle",
+      to: "media-aristotle-rhetoric",
+      note: "Aristotle's Rhetoric systematizes persuasion, ethos, pathos, and logos as civic communication.",
+      cross: false,
+    },
+    {
+      from: "sci-shen-kuo",
+      to: "media-movable-type",
+      note: "Shen Kuo's Dream Pool Essays preserves the earliest eyewitness account of Bi Sheng's ceramic movable type.",
+      cross: false,
+    },
+    {
+      from: "lit-milton",
+      to: "media-milton",
+      note: "Milton's Areopagitica stands beside Paradise Lost as a landmark defense of unlicensed print.",
+      cross: false,
+    },
+    {
+      from: "lit-benjamin",
+      to: "media-benjamin",
+      note: "Benjamin's Work of Art essay bridges modernist aesthetics and media-technological reproducibility.",
+      cross: false,
+    },
+    {
+      from: "lit-adorno",
+      to: "media-adorno",
+      note: "Adorno and Horkheimer's Culture Industry chapter bridges critical aesthetics and mass-media critique.",
+      cross: false,
+    },
+    {
+      from: "info-shannon",
+      to: "media-shannon-weaver",
+      note: "Weaver popularized Shannon's mathematical theory of communication as the foundational sender-channel-receiver model of media.",
+      cross: false,
+    },
+    {
+      from: "media-mcluhan",
+      to: "acc-baudrillard",
+      note: "Baudrillard radicalized McLuhan's 'the medium is the message' into total simulation and hyperreality.",
+      cross: false,
+    },
+    {
+      from: "media-baudrillard",
+      to: "acc-baudrillard",
+      note: "Baudrillard's media essays on simulacra and the Gulf War feed directly into accelerationist hyperreality.",
+      cross: false,
+    },
+    {
+      from: "media-eisenstein",
+      to: "soc-anderson",
+      note: "Eisenstein's print-revolution history complements Benedict Anderson's account of print-capitalism forging imagined nations.",
+      cross: false,
+    },
+
+    // === COMPARATIVE RELIGION BRIDGES (10) ===
+    {
+      from: "myth-quran",
+      to: "rel-quran",
+      note: "The Qur'an stands in both comparative Near Eastern narrative traditions and the canonical scripture of Islam.",
+      cross: false,
+    },
+    {
+      from: "myth-kojiki",
+      to: "rel-kojiki",
+      note: "Kojiki and Nihon Shoki function both as mythic chronicles and as foundational texts of Shinto ritual and cosmology.",
+      cross: false,
+    },
+    {
+      from: "rel-hadith",
+      to: "law-shafii",
+      note: "Authenticated Hadith collections form the Sunnah pillar alongside the Qur'an in al-Shāfiʿī's usul al-fiqh.",
+      cross: false,
+    },
+    {
+      from: "rel-biruni",
+      to: "world-ibn-khaldun",
+      note: "Al-Bīrūnī's non-polemical ethnography of Indian thought anticipates Ibn Khaldūn's comparative science of civilization.",
+      cross: false,
+    },
+    {
+      from: "world-laozi",
+      to: "rel-daozang",
+      note: "The Daodejing sits at the philosophical root of the vast Zhengtong Daozang ritual and alchemical canon.",
+      cross: true,
+    },
+    {
+      from: "rel-muller",
+      to: "soc-frazer",
+      note: "Max Müller's Sacred Books of the East and comparative philology set the stage for Frazer's comparative anthropology of religion.",
+      cross: false,
+    },
+    {
+      from: "rel-weber",
+      to: "soc-weber",
+      note: "Weber's Economic Ethics of the World Religions extends Economy and Society's comparative sociology to China, India, and Israel.",
+      cross: false,
+    },
+    {
+      from: "rel-eliade",
+      to: "occ-jung",
+      note: "Eliade and Jung collaborated at Eranos around sacred archetypes, symbols, and comparative mythology.",
+      cross: false,
+    },
+    {
+      from: "soc-geertz",
+      to: "rel-asad",
+      note: "Talal Asad's Genealogies of Religion directly critiques Geertz's universalizing symbolic definition of religion.",
+      cross: false,
+    },
+    {
+      from: "rel-boyer",
+      to: "psy-haidt",
+      note: "Boyer's cognitive science of religion converges with Haidt's evolutionary moral psychology of sacredness.",
+      cross: false,
+    },
+
+    // === ENGINEERING BRIDGES (10) ===
+    {
+      from: "acc-babbage",
+      to: "eng-babbage",
+      note: "Babbage's mechanical Difference Engine pairs industrial manufacturing theory with precision Victorian engineering.",
+      cross: false,
+    },
+    {
+      from: "eng-carnot",
+      to: "sci-carnot-boltzmann",
+      note: "Carnot's practical analysis of steam-engine efficiency launched theoretical thermodynamics and statistical entropy.",
+      cross: false,
+    },
+    {
+      from: "sci-faraday-maxwell",
+      to: "eng-edison-tesla",
+      note: "Faraday's induction and Maxwell's equations powered Edison, Tesla, and Westinghouse's electrification of society.",
+      cross: false,
+    },
+    {
+      from: "sci-faraday-maxwell",
+      to: "eng-maxwell-governors",
+      note: "Maxwell's 'On Governors' turned steam-engine feedback into mathematical control theory.",
+      cross: false,
+    },
+    {
+      from: "eng-feedback",
+      to: "info-wiener",
+      note: "Bell Labs feedback-amplifier and wartime servomechanism theory directly informed Wiener's Cybernetics.",
+      cross: false,
+    },
+    {
+      from: "info-von-neumann",
+      to: "eng-edvac",
+      note: "The 1945 EDVAC report translated stored-program architecture into electronic computer engineering.",
+      cross: false,
+    },
+    {
+      from: "sci-quantum-mechanics",
+      to: "eng-transistor",
+      note: "Quantum semiconductor physics enabled Bardeen, Brattain, and Shockley's 1947 point-contact transistor.",
+      cross: false,
+    },
+    {
+      from: "eng-berners-lee",
+      to: "soc-castells",
+      note: "Berners-Lee's World Wide Web provided the hypertext infrastructure behind Castells's Network Society.",
+      cross: false,
+    },
+    {
+      from: "eng-cerf-kahn",
+      to: "law-lessig",
+      note: "TCP/IP's end-to-end packet architecture is the core technical layer analyzed in Lessig's 'Code is law.'",
+      cross: false,
+    },
+    {
+      from: "eng-transformer",
+      to: "sci-deep-learning-alphafold",
+      note: "Attention-based Transformer engineering directly powered AlphaFold's protein-structure breakthroughs.",
+      cross: false,
+    },
   ];
 })();

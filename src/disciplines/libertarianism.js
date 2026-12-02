@@ -63,12 +63,6 @@
         period: "2009 – Present",
         universalEra: "later",
       },
-      {
-        id: "later",
-        label: "Later Additions",
-        period: "1990 – Present",
-        universalEra: "later",
-      },
     ],
     corePath: [
       "lib-salamanca",
@@ -1100,6 +1094,54 @@
             id: "lib-block",
             note: "Block, Rothbard's student, became his friend and adviser.",
           },
+        ],
+      },
+      {
+        id: "lib-ron-paul",
+        title: "The Ron Paul Revolution and End the Fed",
+        author: "Ron Paul",
+        year: "2007 / 2009",
+        era: "since-2009",
+        tradition: "old-right",
+        tagline: "A congressman's campaign turns Austrian economics into a youth movement.",
+        summary:
+          "Paul, a Texas congressman and Austrian-school sound-money advocate, ran for the Republican nomination in 2008 and 2012 against foreign wars and the Federal Reserve. His campaign raised record sums online in 'money bombs' (about $6 million on 16 December 2007), filled campuses, and introduced Mises and Rothbard to a generation. End the Fed (2009) became a best seller as the financial crisis hit, and his movement fed the Tea Party, Bitcoin's early community and his son Rand Paul's career.",
+        repliesTo: [
+          { id: "lib-paleo", note: "Carries the Rothbard–Rockwell paleo strategy into a national campaign." },
+          { id: "lib-rothbard", note: "Popularizes Rothbard's case against the Federal Reserve." },
+          { id: "lib-hayek-denationalisation", note: "Calls for competing currencies, as Hayek proposed." },
+        ],
+      },
+      {
+        id: "lib-silk-road",
+        title: "Silk Road",
+        author: "Ross Ulbricht ('Dread Pirate Roberts')",
+        year: "2011 – 2013",
+        era: "since-2009",
+        tradition: "crypto",
+        tagline: "Agorism in practice: an anonymous market paid in bitcoin, beyond the state's reach.",
+        summary:
+          "Launched in February 2011 on the Tor network, Silk Road let buyers and sellers trade, mostly in drugs, anonymously for bitcoin, and its founder presented it in agorist terms as a free market escaping the state. The FBI shut it down in 2013, and Ulbricht was sentenced to life in prison in 2015. It was Bitcoin's first large real-world economy and a turning point in its public image; President Trump pardoned Ulbricht in January 2025.",
+        repliesTo: [
+          { id: "lib-konkin", note: "Puts Konkin's counter-economics into practice." },
+          { id: "lib-satoshi", note: "Uses bitcoin as the currency of a stateless market." },
+          { id: "lib-may", note: "Realizes the 'crypto anarchy' May predicted." },
+        ],
+      },
+      {
+        id: "lib-network-state",
+        title: "The Network State",
+        author: "Balaji Srinivasan",
+        year: "2022",
+        era: "since-2009",
+        tradition: "crypto",
+        tagline: "Start a new country as an online community that crowdfunds territory and seeks recognition.",
+        summary:
+          "The former Coinbase executive and investor argued that new countries can be founded from the cloud first: a community organized online around a shared purpose, with a crypto ledger for its records, acquires physical enclaves around the world and eventually wins diplomatic recognition. The book inspired 'network school' and pop-up city experiments such as Zuzalu (2023) and was read across Silicon Valley's political turn.",
+        repliesTo: [
+          { id: "lib-seasteading", note: "Moves exit from the ocean to the internet." },
+          { id: "lib-satoshi", note: "Builds the new polity on blockchain records." },
+          { id: "lib-hoppe", note: "Shares Hoppe's hope for small, voluntary political orders." },
         ],
       },
     ],

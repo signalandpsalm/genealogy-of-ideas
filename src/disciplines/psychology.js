@@ -912,14 +912,14 @@
       },
       {
         id: "psy-haidt",
-        title: "The Emotional Dog and Its Rational Tail / The Righteous Mind",
+        title: "The Emotional Dog and Its Rational Tail / The Righteous Mind / The Anxious Generation",
         author: "Jonathan Haidt",
-        year: "2001 / 2012",
+        year: "2001 / 2012 / 2024",
         era: "later",
         tradition: "social",
         tagline: "Moral intuition comes first and reasoning follows; liberals and conservatives draw on different moral foundations.",
         summary:
-          "Haidt's social intuitionist model holds that moral judgements are fast intuitions, and that reasoning mostly comes afterwards to justify them: the rider serves the elephant. Moral foundations theory proposes several intuitive foundations, such as care, fairness, loyalty, authority and sanctity, with liberty added later; The Righteous Mind (2012) argued that American liberals rely mainly on care and fairness while conservatives draw on all of them. Some of his findings have been contested in replication and cross-cultural studies.",
+          "Haidt's social intuitionist model holds that moral judgements are fast intuitions, and that reasoning mostly comes afterwards to justify them: the rider serves the elephant. Moral foundations theory proposes several intuitive foundations, such as care, fairness, loyalty, authority and sanctity, with liberty added later; The Righteous Mind (2012) argued that American liberals rely mainly on care and fairness while conservatives draw on all of them. Some of his findings have been contested in replication and cross-cultural studies. The Anxious Generation (2024) blamed smartphones and social media for a rise in adolescent anxiety and depression after about 2012; it became a global best seller and drove school phone bans, while researchers such as Candice Odgers disputed the causal evidence.",
         repliesTo: [
           r("psy-hume", "Takes Hume's 'reason is the slave of the passions' as his model."),
           r("psy-kahneman-tversky", "Applies the two-system picture of fast intuition and slow reasoning to morality."),
@@ -955,6 +955,86 @@
           r("psy-social-obedience", "Exposed weaknesses in classic social psychology, including the Stanford Prison Experiment."),
           r("psy-kahneman-tversky", "Kahneman's 2012 open letter warned of a coming 'train wreck' in priming research."),
         ],
+      },
+      {
+        id: "psy-mindfulness",
+        title: "Full Catastrophe Living and Mindfulness-Based Therapy",
+        author: "Jon Kabat-Zinn; Zindel Segal, Mark Williams & John Teasdale",
+        year: "1990 / 2002",
+        era: "later",
+        tradition: "cognitive",
+        tagline: "Buddhist meditation, stripped of religion, becomes a clinical method.",
+        summary:
+          "Kabat-Zinn, a molecular biologist and Zen practitioner, founded an eight-week Mindfulness-Based Stress Reduction course at the University of Massachusetts in 1979 and described it in Full Catastrophe Living (1990). Segal, Williams and Teasdale combined it with cognitive therapy to prevent relapse in depression (2002), and Britain's NICE recommended it. Mindfulness spread into hospitals, schools, the military and corporations, and was criticized as 'McMindfulness' for detaching meditation from ethics.",
+        repliesTo: [
+          { id: "psy-ellis-beck", note: "Joins meditation to cognitive therapy: observing thoughts instead of disputing them." },
+          { id: "psy-rogers", note: "Shares the humanist emphasis on non-judgmental acceptance." },
+        ],
+        repliesToExternal: ["Buddhist vipassanā and Zen practice"],
+      },
+      {
+        id: "psy-psychedelic-renaissance",
+        title: "The Psychedelic Renaissance",
+        author: "Roland Griffiths, Robin Carhart-Harris and others; Michael Pollan",
+        year: "2006 / 2018",
+        era: "later",
+        tradition: "brain",
+        tagline: "Banned drugs return as treatments for depression, addiction and fear of death.",
+        summary:
+          "After decades in which research was all but impossible, a 2006 Johns Hopkins study found that psilocybin occasioned mystical experiences that volunteers rated among the most meaningful of their lives. Trials followed for depression, addiction and end-of-life anxiety; the US Food and Drug Administration gave psilocybin therapy 'breakthrough' status in 2018–19, and Pollan's How to Change Your Mind (2018) brought it to a mass audience. Setbacks such as the FDA's 2024 rejection of MDMA therapy showed the evidence was still contested.",
+        repliesTo: [
+          { id: "psy-james", note: "Takes up James's interest in altered states and mystical experience." },
+          { id: "psy-dsm-iii", note: "Offers treatments for the diagnostic categories psychiatry built after DSM-III." },
+        ],
+        repliesToExternal: ["Timothy Leary, Stanislav Grof and the 1950s–60s LSD research"],
+      },
+      {
+        id: "psy-dsm-5-rdoc",
+        title: "DSM-5 and the Research Domain Criteria",
+        author: "American Psychiatric Association; Thomas Insel and the US National Institute of Mental Health",
+        year: "2013",
+        era: "later",
+        tradition: "brain",
+        tagline: "Psychiatry's manual is revised, and its main funder declares it scientifically invalid.",
+        summary:
+          "The fifth edition of the DSM (2013) replaced the multiaxial system and changed categories such as autism spectrum disorder and grief, amid criticism that it widened diagnosis. Weeks before its release, NIMH director Insel announced that the agency would no longer orient research to DSM categories, which describe symptoms rather than causes, and would fund work along its Research Domain Criteria, dimensions of brain and behaviour from genes to circuits. The split framed the debate over what mental disorders are.",
+        repliesTo: [
+          { id: "psy-dsm-iii", note: "Revises the descriptive system DSM-III created." },
+          { id: "psy-anti-psychiatry", note: "Revives questions about the validity of psychiatric categories." },
+        ],
+      },
+      {
+        id: "psy-van-der-kolk",
+        title: "The Body Keeps the Score",
+        author: "Bessel van der Kolk",
+        year: "2014",
+        era: "later",
+        tradition: "brain",
+        tagline: "Trauma is stored in the body and the brain's alarm systems, not only in memory.",
+        summary:
+          "The Dutch-born psychiatrist, who had helped define post-traumatic stress disorder, argued that trauma reshapes the brain and body, leaving survivors in a state of threat that talk therapy alone cannot reach, and recommended body-based treatments such as yoga, EMDR and neurofeedback. The book spent years on best-seller lists and made 'trauma' a central concept of popular psychology; critics questioned some of its neuroscience and the broadening of the term.",
+        repliesTo: [
+          { id: "psy-dsm-iii", note: "PTSD entered psychiatry's manual with DSM-III in 1980." },
+          { id: "psy-freud", note: "Returns to the early question of trauma and memory that Freud and Janet raised." },
+          { id: "psy-damasio", note: "Like Damasio, grounds emotion and selfhood in the body." },
+        ],
+      },
+      {
+        id: "psy-feldman-barrett",
+        title: "How Emotions Are Made",
+        author: "Lisa Feldman Barrett",
+        year: "2017",
+        era: "later",
+        tradition: "brain",
+        tagline: "Emotions are not triggered reflexes but predictions the brain constructs.",
+        summary:
+          "Against the 'classical view' that a few basic emotions are hard-wired circuits with universal facial expressions, Barrett argued that the brain constructs emotions from bodily sensations, concepts and context, as predictions about what the body needs. Her theory of constructed emotion, built on predictive processing, challenged Paul Ekman's basic emotions and the emotion-recognition technology based on them.",
+        repliesTo: [
+          { id: "psy-friston-clark", note: "Applies predictive processing to emotion." },
+          { id: "psy-damasio", note: "Builds on the role of the body in feeling, but rejects fixed emotion circuits." },
+          { id: "psy-james", note: "Revives James's view that emotion follows bodily change." },
+        ],
+        repliesToExternal: ["Paul Ekman's basic emotions"],
       },
     ],
   });

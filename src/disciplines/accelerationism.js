@@ -50,7 +50,6 @@
         universalEra: "twentieth-century",
       },
       { id: "present", label: "The Present", period: "2009 – Today", universalEra: "later" },
-      { id: "later", label: "Later Additions", period: "1990 – Present", universalEra: "later" },
     ],
     corePath: [
       "acc-butler",

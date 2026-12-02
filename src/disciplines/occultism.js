@@ -66,8 +66,8 @@
       },
       {
         id: "twentieth",
-        label: "The 20th Century: Critics & Scholars",
-        period: "1927 – 1964",
+        label: "The 20th Century: Traditionalists, Witches & the New Age",
+        period: "1927 – 1980",
         universalEra: "twentieth-century",
       },
       {
@@ -78,7 +78,7 @@
       },
       {
         id: "later",
-        label: "Later Additions",
+        label: "Since 1990: Esotericism in the Academy",
         period: "1990 – Present",
         universalEra: "later",
       },
@@ -933,6 +933,99 @@
           "Shugendō traces itself to the 7th-century wonder-worker En no Gyōja and took organized form in the Heian and Kamakura periods. Its yamabushi ('those who lie in the mountains') undergo austerities on sacred peaks such as Ōmine and Haguro, including fasting, cold-water purification and ritual mountain walks, to gain powers of healing and exorcism. It fused native mountain cults with the ritual of Shingon and Tendai esoteric Buddhism (mikkyō) and with Daoist techniques.",
         repliesToExternal: ["Native kami mountain cults"],
         repliesTo: [],
+      },
+      {
+        id: "occ-gardner",
+        title: "Witchcraft Today and the Birth of Wicca",
+        author: "Gerald Gardner (with Doreen Valiente)",
+        year: "1954",
+        era: "twentieth",
+        tradition: "movements",
+        tagline: "A retired civil servant presents a surviving witch religion, and founds one.",
+        summary:
+          "After England repealed its Witchcraft Act in 1951, Gardner published Witchcraft Today, claiming to describe an ancient pagan witch cult that had survived in secret, as Margaret Murray had theorized. Its rituals of the Goddess and the Horned God drew on ceremonial magic, Freemasonry and Crowley, and Doreen Valiente rewrote much of the liturgy. Wicca spread through Britain and the US and became the largest new religion of modern Paganism.",
+        repliesTo: [
+          { id: "occ-crowley", note: "Borrowed passages from Crowley, whom he had met in 1947." },
+          { id: "occ-golden-dawn", note: "Builds its circle rituals from Golden Dawn ceremonial magic." },
+        ],
+        repliesToExternal: ["Margaret Murray, The Witch-Cult in Western Europe (1921)"],
+      },
+      {
+        id: "occ-lavey",
+        title: "The Satanic Bible",
+        author: "Anton Szandor LaVey",
+        year: "1969",
+        era: "twentieth",
+        tradition: "magic",
+        tagline: "Satan as a symbol of the carnal self: an atheist religion of indulgence.",
+        summary:
+          "LaVey founded the Church of Satan in San Francisco in 1966 and set out its creed in The Satanic Bible, which sold over a million copies. Satan stands not for a being but for human pride, desire and rebellion against Christian morality; ritual is psychodrama. It shaped later Satanism, heavy metal imagery and, in a different direction, the political Satanic Temple (2013).",
+        repliesTo: [
+          { id: "occ-crowley", note: "Draws on Crowley's 'Do what thou wilt' and ceremonial style." },
+        ],
+        repliesToExternal: ["Ayn Rand and Friedrich Nietzsche"],
+      },
+      {
+        id: "occ-chaos-magic",
+        title: "Liber Null and Chaos Magic",
+        author: "Peter J. Carroll and Ray Sherwin (after Austin Osman Spare)",
+        year: "1978",
+        era: "twentieth",
+        tradition: "magic",
+        tagline: "Belief is a tool: use any system, then drop it.",
+        summary:
+          "Carroll and Sherwin, founders of the Illuminates of Thanateros, stripped magic of fixed doctrine. Following the artist Austin Osman Spare's sigils, they taught that belief itself is a technique: the magician adopts and discards paradigms (gods, fictional characters, scientific models) for their results. Chaos magic became the dominant style of postmodern occultism, influencing Grant Morrison's comics and online 'meme magic'.",
+        repliesTo: [
+          { id: "occ-crowley", note: "Keeps Crowley's experimental magic without his religion of Thelema." },
+          { id: "occ-golden-dawn", note: "Abandons the Golden Dawn's grand correspondences for results." },
+        ],
+      },
+      {
+        id: "occ-new-age",
+        title: "The New Age: Esalen, Findhorn and The Aquarian Conspiracy",
+        author: "Esalen Institute; Findhorn community; Marilyn Ferguson",
+        year: "1962 – 1980",
+        era: "twentieth",
+        tradition: "movements",
+        tagline: "A coming Age of Aquarius of personal transformation and holistic consciousness.",
+        summary:
+          "The Esalen Institute in California (1962) and the Findhorn community in Scotland (1962) became centres of a movement blending Theosophy, Eastern religion, humanistic psychology, channelling and holistic healing. Marilyn Ferguson's best seller The Aquarian Conspiracy (1980) described a leaderless network transforming society through personal change. The New Age became a vast market of spirituality and shaped 'spiritual but not religious' culture.",
+        repliesTo: [
+          { id: "occ-blavatsky", note: "Inherits Theosophy's synthesis of Eastern religion and occultism, and its expectation of a new age." },
+          { id: "occ-jung", note: "Draws on Jung's psychology of archetypes and individuation." },
+          { id: "occ-gurdjieff", note: "Takes up Gurdjieff's 'work' on consciousness." },
+        ],
+      },
+      {
+        id: "occ-western-esotericism",
+        title: "Western Esotericism as an Academic Field",
+        author: "Antoine Faivre; Wouter J. Hanegraaff",
+        year: "1992 / 2012",
+        era: "later",
+        tradition: "critics",
+        tagline: "Esotericism studied as the 'rejected knowledge' of Western culture.",
+        summary:
+          "Faivre, holder of a chair in the history of esoteric currents at the Sorbonne, defined Western esotericism by characteristics such as correspondences, living nature, imagination and transmutation (1992). Hanegraaff, first holder of an Amsterdam chair (1999), argued in Esotericism and the Academy (2012) that esotericism is the 'rejected knowledge' that Protestant and Enlightenment polemics excluded from respectable culture. Their work made the field a recognized academic discipline.",
+        repliesTo: [
+          { id: "occ-yates", note: "Builds on Yates's Hermetic tradition while criticizing her grand narrative." },
+          { id: "occ-casaubon", note: "Studies how Casaubon and later critics drew the line that excluded esotericism." },
+        ],
+      },
+      {
+        id: "occ-myth-disenchantment",
+        title: "The Myth of Disenchantment",
+        author: "Jason Ā. Josephson-Storm",
+        year: "2017",
+        era: "later",
+        tradition: "critics",
+        tagline: "Modernity was never disenchanted: its founders were steeped in magic and spirits.",
+        summary:
+          "Josephson-Storm argued that the story of modernity as the loss of magic is a myth: belief in spirits and magic remained widespread, and the theorists of disenchantment themselves, from Max Weber, who moved in esoteric circles at Ascona, to Freud and the early anthropologists, were closely involved with occultism. The book changed how scholars of religion and social theory understand secularization.",
+        repliesTo: [
+          { id: "occ-western-esotericism", note: "Extends the study of 'rejected knowledge' into the history of social theory." },
+          { id: "occ-spiritualism", note: "Shows how spiritualism and psychical research ran through modern science." },
+        ],
+        repliesToExternal: ["Max Weber's 'disenchantment of the world' (1917)"],
       },
     ],
   });

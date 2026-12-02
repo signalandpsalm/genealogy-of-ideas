@@ -61,6 +61,7 @@
     showCross: false,
     showBridges: true,
     showCore: false,
+    pathIds: null, // a chain from the Path Finder, highlighted in ALL
   };
 
   var graph = null;
@@ -124,6 +125,19 @@
     exportJsonBtn: document.getElementById("export-json"),
     importJsonBtn: document.getElementById("import-json"),
     importJsonInput: document.getElementById("import-json-input"),
+    exportTextBtn: document.getElementById("export-text"),
+    indexMultiWrap: document.getElementById("index-multi-wrap"),
+    indexMultiOnly: document.getElementById("index-multi-only"),
+    openPathFinder: document.getElementById("open-path-finder"),
+    pathDialog: document.getElementById("path-dialog"),
+    closePathModal: document.getElementById("close-path-modal"),
+    pathDoneBtn: document.getElementById("path-done"),
+    pathSwapBtn: document.getElementById("path-swap"),
+    pathShowTreeBtn: document.getElementById("path-show-tree"),
+    pathResult: document.getElementById("path-result"),
+    pathBanner: document.getElementById("path-banner"),
+    pathBannerText: document.getElementById("path-banner-text"),
+    pathBannerClear: document.getElementById("path-banner-clear"),
   };
 
   function loadJson(key, fallback) {
@@ -322,10 +336,87 @@
     return getDisciplineById(state.disciplineId) || DISCIPLINES[0];
   }
 
+  // ---------- Entry links ----------
+  // The address is "#<view>" or "#<view>/<entry-id>", so every entry has its own
+  // link. A bare "#<entry-id>" also works and opens the entry in its own subject.
+
+  function findEntryOwnerId(entryId) {
+    for (var i = 0; i < DISCIPLINES.length; i += 1) {
+      var found = getAllBooksForDiscipline(DISCIPLINES[i]).some(function (b) {
+        return b.id === entryId;
+      });
+      if (found) return DISCIPLINES[i].id;
+    }
+    return null;
+  }
+
+  function parseHash() {
+    var raw = (window.location.hash || "").replace(/^#/, "").trim();
+    try {
+      raw = decodeURIComponent(raw);
+    } catch (_) {
+      // Keep the raw text
+    }
+    if (!raw) return { view: null, entry: null };
+    var slash = raw.indexOf("/");
+    var view = slash === -1 ? raw : raw.slice(0, slash);
+    var entry = slash === -1 ? null : raw.slice(slash + 1) || null;
+    if (isValidViewId(view)) return { view: view, entry: entry };
+    var owner = findEntryOwnerId(raw);
+    return owner ? { view: owner, entry: raw } : { view: null, entry: null };
+  }
+
+  function hashFor(viewId, entryId) {
+    return "#" + viewId + (entryId ? "/" + entryId : "");
+  }
+
+  function entryUrl(viewId, entryId) {
+    return window.location.href.split("#")[0] + hashFor(viewId, entryId);
+  }
+
+  // Keep the address bar on what is open, without adding a history step per click.
+  function syncHashToState() {
+    if (!state.disciplineId) return;
+    var want = hashFor(state.disciplineId, state.selectedId);
+    if (window.location.hash === want) return;
+    try {
+      window.history.replaceState(null, "", want);
+    } catch (_) {
+      // Some file:// pages refuse replaceState; copied links still work.
+    }
+  }
+
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        done(true);
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function resolveInitialDisciplineId() {
-    var hashId = (window.location.hash || "").replace(/^#/, "").trim();
-    if (hashId && isValidViewId(hashId)) {
-      return hashId;
+    var fromHash = parseHash().view;
+    if (fromHash) {
+      return fromHash;
     }
     try {
       var savedId = localStorage.getItem(ACTIVE_DISCIPLINE_KEY);
@@ -790,6 +881,30 @@
     return card;
   }
 
+  function readProgressFor(discs) {
+    var total = 0;
+    var read = 0;
+    discs.forEach(function (d) {
+      var map = state.progressByDiscipline[d.id] || {};
+      getAllBooksForDiscipline(d).forEach(function (b) {
+        total += 1;
+        if (map[b.id] && map[b.id].status === "read") read += 1;
+      });
+    });
+    return { read: read, total: total };
+  }
+
+  // Each tab shows how much of it has been read: "12/71" and a thin bar under the label.
+  function applyTabProgress(btn, countSpan, label, p) {
+    countSpan.textContent = p.read > 0 ? p.read + "/" + p.total : String(p.total);
+    btn.title =
+      label + ": " + (p.read > 0 ? p.read + " of " + p.total + " read" : p.total + " entries");
+    if (p.read > 0 && p.total > 0) {
+      btn.classList.add("has-progress");
+      btn.style.setProperty("--tab-progress", ((p.read / p.total) * 100).toFixed(1) + "%");
+    }
+  }
+
   function renderDisciplineTabs() {
     els.disciplineTabs.innerHTML = "";
 
@@ -797,11 +912,6 @@
     COMPOSITE_VIEWS.forEach(function (comp) {
       var included = getIncludedDisciplinesForView(comp.id);
       if (included.length === 0) return;
-
-      var totalCount = 0;
-      included.forEach(function (d) {
-        totalCount += getAllBooksForDiscipline(d).length;
-      });
 
       var btn = document.createElement("button");
       btn.type = "button";
@@ -815,7 +925,7 @@
       labelSpan.textContent = comp.name;
       var countSpan = document.createElement("span");
       countSpan.className = "tab-count";
-      countSpan.textContent = String(totalCount);
+      applyTabProgress(btn, countSpan, comp.name, readProgressFor(included));
 
       btn.appendChild(labelSpan);
       btn.appendChild(countSpan);
@@ -848,7 +958,7 @@
 
       var countSpan = document.createElement("span");
       countSpan.className = "tab-count";
-      countSpan.textContent = String(getAllBooksForDiscipline(d).length);
+      applyTabProgress(btn, countSpan, d.name, readProgressFor([d]));
 
       btn.appendChild(labelSpan);
       btn.appendChild(countSpan);
@@ -1132,6 +1242,7 @@
     createArrowMarker(defs, "arrow-ancestor", "#d97706");
     createArrowMarker(defs, "arrow-descendant", "#0d9488");
     createArrowMarker(defs, "arrow-core", "#7c3aed");
+    createArrowMarker(defs, "arrow-path", "#db2777");
     svg.appendChild(defs);
 
     var canvasRect = canvas.getBoundingClientRect();
@@ -1222,10 +1333,24 @@
     var lineage = getLineage(focusId, state.lineageMode);
     var coreSet = new Set(graph.discipline.corePath || []);
 
+    // A Path Finder chain stays lit until it is cleared; a selected or hovered
+    // card takes over the highlighting while it has focus.
+    var pathSet = null;
+    var pathPairs = null;
+    if (state.pathIds && !focusId) {
+      pathSet = new Set(state.pathIds);
+      pathPairs = new Set();
+      for (var pi = 0; pi + 1 < state.pathIds.length; pi += 1) {
+        pathPairs.add(state.pathIds[pi] + ">" + state.pathIds[pi + 1]);
+        pathPairs.add(state.pathIds[pi + 1] + ">" + state.pathIds[pi]);
+      }
+    }
+
     els.canvas.classList.toggle("show-cross", state.showCross);
     els.canvas.classList.toggle("hide-bridges", !state.showBridges);
-    els.clearSelection.hidden = !state.selectedId;
+    els.clearSelection.hidden = !state.selectedId && !state.pathIds;
     els.lineageHint.hidden = !focusId;
+    updatePathBanner();
 
     cardElements.forEach(function (card, id) {
       var book = graph.byId.get(id);
@@ -1236,13 +1361,17 @@
       var isAncestor = lineage.ancestors.has(id);
       var isDescendant = lineage.descendants.has(id);
       var isCore = state.showCore && coreSet.has(id);
+      var onPath = Boolean(pathSet && pathSet.has(id));
 
       card.classList.toggle("is-selected", isSelected);
       card.classList.toggle("is-ancestor", isAncestor);
       card.classList.toggle("is-descendant", isDescendant);
       card.classList.toggle("is-core", isCore && !isSelected);
+      card.classList.toggle("is-on-path", onPath);
 
-      var shouldDim = Boolean(focusId) && !isSelected && !isAncestor && !isDescendant;
+      var shouldDim =
+        (Boolean(focusId) && !isSelected && !isAncestor && !isDescendant) ||
+        Boolean(pathSet && !onPath);
       card.classList.toggle("is-dimmed", shouldDim);
     });
 
@@ -1276,12 +1405,18 @@
         }
       }
 
+      var isPathEdge = Boolean(pathPairs && pathPairs.has(entry.from + ">" + entry.to));
+
       el.classList.toggle("edge--ancestor", isAncestorEdge);
       el.classList.toggle("edge--descendant", isDescendantEdge);
       el.classList.toggle("edge--core", isCoreEdge && !isAncestorEdge && !isDescendantEdge);
+      el.classList.toggle("edge--path", isPathEdge);
 
-      var activeEdge = isAncestorEdge || isDescendantEdge;
-      el.classList.toggle("edge--dimmed", Boolean(focusId) && !activeEdge && !isCoreEdge);
+      var activeEdge = isAncestorEdge || isDescendantEdge || isPathEdge;
+      el.classList.toggle(
+        "edge--dimmed",
+        (Boolean(focusId) && !activeEdge && !isCoreEdge) || Boolean(pathPairs && !isPathEdge)
+      );
 
       // A link type switched off in the View menu stays invisible even while
       // other edges are dimmed; it only appears when it belongs to the focus.
@@ -1290,7 +1425,9 @@
       var suppressed = !activeEdge && !isCoreEdge && (bridgeHidden || crossHidden);
       el.classList.toggle("edge--suppressed", suppressed);
 
-      if (isAncestorEdge) {
+      if (isPathEdge) {
+        el.setAttribute("marker-end", "url(#arrow-path)");
+      } else if (isAncestorEdge) {
         el.setAttribute("marker-end", "url(#arrow-ancestor)");
       } else if (isDescendantEdge) {
         el.setAttribute("marker-end", "url(#arrow-descendant)");
@@ -1576,8 +1713,10 @@
     if (!book) {
       container.classList.remove("is-open");
       container.setAttribute("aria-hidden", "true");
+      syncHashToState();
       return;
     }
+    syncHashToState();
 
     container.classList.add("is-open");
     container.setAttribute("aria-hidden", "false");
@@ -1627,9 +1766,41 @@
     summaryEl.className = "inspector-summary";
     summaryEl.textContent = book.summary || book.tagline;
 
+    var actions = document.createElement("div");
+    actions.className = "inspector-actions";
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "btn-secondary btn-small";
+    copyBtn.textContent = "Copy link";
+    copyBtn.title = "Copy a link that opens this entry";
+    copyBtn.addEventListener("click", function () {
+      var url = entryUrl(state.disciplineId, book.id);
+      copyText(url, function (ok) {
+        if (ok) {
+          copyBtn.textContent = "Link copied";
+        } else {
+          window.prompt("Copy this link:", url);
+        }
+      });
+    });
+
+    var pathBtn = document.createElement("button");
+    pathBtn.type = "button";
+    pathBtn.className = "btn-secondary btn-small";
+    pathBtn.textContent = "Find a path from here";
+    pathBtn.title = "Find the chain of replies between this entry and another one, in any subject";
+    pathBtn.addEventListener("click", function () {
+      openPathFinder(book.id);
+    });
+
+    actions.appendChild(copyBtn);
+    actions.appendChild(pathBtn);
+
     container.appendChild(topbar);
     container.appendChild(titleEl);
     container.appendChild(authorEl);
+    container.appendChild(actions);
     container.appendChild(summaryEl);
 
     var trackerSec = document.createElement("div");
@@ -1652,6 +1823,7 @@
         setBookProgress(book.id, { status: st });
         updateCardStatusIndicator(book.id, st);
         updateProgressBar();
+        renderDisciplineTabs();
         updateHighlights();
         renderInspector();
       });
@@ -1977,17 +2149,116 @@
       };
     }
 
-    var blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json",
-    });
+    downloadFile(
+      JSON.stringify(payload, null, 2),
+      "genealogy-" + discipline.id + ".json",
+      "application/json"
+    );
+  }
+
+  function downloadFile(text, filename, type) {
+    var blob = new Blob([text], { type: type });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "genealogy-" + discipline.id + ".json";
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+  }
+
+  // The current view as plain text in the arrow format the chains are written in:
+  // "12. Author, Title (year) [Tradition] → replies to Author (3): tagline",
+  // with each reply's note on its own line below.
+  function exportArrowText() {
+    var discipline = graph.discipline;
+    var number = new Map();
+    var groups = [];
+    var n = 0;
+    (discipline.eras || []).forEach(function (era) {
+      var eraBooks = graph.books.filter(function (b) {
+        return b.era === era.id;
+      });
+      if (!eraBooks.length) return;
+      groups.push({ era: era, books: eraBooks });
+      eraBooks.forEach(function (b) {
+        n += 1;
+        number.set(b.id, n);
+      });
+    });
+
+    var lines = [discipline.title || discipline.name + " Genealogy"];
+    if (discipline.subtitle) lines.push(discipline.subtitle);
+    lines.push("");
+    lines.push(
+      "Exported from Genealogy of Ideas on " +
+        new Date().toISOString().slice(0, 10) +
+        '. "→" means "replies to"; the square brackets give the ' +
+        (discipline.isComposite && discipline.id === "all" ? "subject." : "tradition.")
+    );
+
+    groups.forEach(function (group) {
+      lines.push("");
+      lines.push(eraOptionLabel(group.era));
+      lines.push("");
+      group.books.forEach(function (b) {
+        var parents = graph.parents.get(b.id) || [];
+        var head =
+          number.get(b.id) +
+          ". " +
+          b.author +
+          ", " +
+          b.title +
+          " (" +
+          b.year +
+          ") [" +
+          formatTraditionLabel(b.tradition) +
+          "]";
+        if (parents.length) {
+          head +=
+            " → replies to " +
+            parents
+              .map(function (p) {
+                return graph.byId.get(p.id).author + " (" + number.get(p.id) + ")";
+              })
+              .join("; ");
+        }
+        lines.push(head + ": " + (b.tagline || ""));
+        parents.forEach(function (p) {
+          if (!p.note) return;
+          var parent = graph.byId.get(p.id);
+          var tags = [];
+          if (p.kind && LINK_KIND_LABELS[p.kind]) tags.push(LINK_KIND_LABELS[p.kind].toLowerCase());
+          if (p.bridge && parent._sourceDisciplineShortName) {
+            tags.push("from " + parent._sourceDisciplineShortName);
+          }
+          lines.push(
+            "   · to " + parent.author + (tags.length ? " [" + tags.join(", ") + "]" : "") + ": " + p.note
+          );
+        });
+        if (Array.isArray(b.repliesToExternal) && b.repliesToExternal.length) {
+          lines.push("   · also answers: " + b.repliesToExternal.join("; "));
+        }
+      });
+    });
+
+    var core = (discipline.corePath || []).filter(function (id) {
+      return graph.byId.has(id);
+    });
+    if (core.length > 1) {
+      lines.push("");
+      lines.push(
+        "Core reading path: " +
+          core
+            .map(function (id) {
+              return graph.byId.get(id).author;
+            })
+            .join(" → ")
+      );
+    }
+
+    downloadFile(lines.join("\n") + "\n", "genealogy-" + discipline.id + ".txt", "text/plain;charset=utf-8");
   }
 
   function cleanString(value) {
@@ -2194,11 +2465,13 @@
     if (!typingNotes || !state.selectedId) renderInspector();
   }
 
-  function switchDiscipline(disciplineId, selectBookId) {
+  // opts.pathIds: a Path Finder chain to keep highlighted in the new view.
+  function switchDiscipline(disciplineId, selectBookId, opts) {
     var targetId = isValidViewId(disciplineId) ? disciplineId : DISCIPLINES[0].id;
     state.disciplineId = targetId;
 
     state.selectedId = selectBookId || null;
+    state.pathIds = (opts && opts.pathIds) || null;
     state.hoveredId = null;
     state.search = "";
     state.tradition = "all";
@@ -2211,11 +2484,14 @@
     } catch (_) {
       // Ignore storage write errors
     }
-    if (window.location.hash !== "#" + targetId) {
-      window.location.hash = targetId;
+    // One history step per subject switch; selecting entries only replaces it.
+    var wantHash = hashFor(targetId, selectBookId);
+    if (window.location.hash !== wantHash) {
+      window.location.hash = wantHash.slice(1);
     }
 
     renderTree();
+    if (state.selectedId && !graph.byId.has(state.selectedId)) state.selectedId = null;
     renderInspector();
 
     if (selectBookId && cardElements.has(selectBookId)) {
@@ -2255,6 +2531,145 @@
     return ch >= "A" && ch <= "Z" ? ch : "#";
   }
 
+  // ---------- Thinkers: one person, entries in several sciences ----------
+  // A person has one entry per science, and the author line is spelled a little
+  // differently from science to science ("F. A. Hayek", "Friedrich Hayek",
+  // "Hayek"), so names are matched on surname plus first name or initial.
+
+  var NAME_TITLES = {
+    st: true, saint: true, sir: true, pope: true, prince: true, king: true,
+    emperor: true, imam: true, rabbi: true, sri: true, dr: true, the: true, with: true,
+  };
+
+  // "Karl Marx & Friedrich Engels" -> two names; parentheses that list several
+  // people ("Kyoto School (Nishida Kitarō, Nishitani Keiji)") add those names too.
+  function splitAuthorNames(author) {
+    var extra = [];
+    var text = String(author || "").replace(/\(([^)]*)\)/g, function (_, inner) {
+      if (/[,&;]/.test(inner)) extra.push(inner);
+      return " ";
+    });
+    return [text]
+      .concat(extra)
+      .join(";")
+      .split(/\s*(?:;|&|,|\band\b|\bet al\.?)\s*/)
+      .map(function (s) {
+        return s.replace(/\s+/g, " ").trim();
+      })
+      .filter(function (s) {
+        return /[A-Za-zÀ-ɏ]/.test(s) && !/^(?:jr|sr|eds?|others|attributed)\.?$/i.test(s);
+      });
+  }
+
+  function nameParts(name) {
+    var tokens = normalizeForSort(name)
+      .split(/\s+/)
+      .map(function (t) {
+        return t.replace(/[^a-z0-9.]/g, "");
+      })
+      .filter(function (t) {
+        return t && t !== ".";
+      });
+    while (tokens.length > 1 && NAME_TITLES[tokens[0].replace(/\./g, "")]) tokens.shift();
+    if (!tokens.length) return null;
+    var surname = tokens[tokens.length - 1].replace(/\./g, "");
+    if (!surname) return null;
+    if (tokens.length === 1) return { surname: surname, first: null, isInitial: false };
+    var first = tokens[0];
+    var bare = first.replace(/\./g, "");
+    var isInitial = first.indexOf(".") !== -1 || bare.length <= 1;
+    return { surname: surname, first: isInitial ? bare.charAt(0) : bare, isInitial: isInitial };
+  }
+
+  // Groups index entries into people. Within one surname, full first names are
+  // different people; an initial or a bare surname joins the one person it can
+  // only mean, and otherwise stands alone.
+  function buildThinkers(entries) {
+    var bySurname = new Map();
+    var people = [];
+    entries.forEach(function (entry) {
+      var named = false;
+      splitAuthorNames(entry.author).forEach(function (name) {
+        // "Anonymous" is many different people: never merge it.
+        if (/^(?:anonymous|unknown|various)\b/i.test(name)) return;
+        var p = nameParts(name);
+        if (!p) return;
+        named = true;
+        if (!bySurname.has(p.surname)) bySurname.set(p.surname, []);
+        bySurname.get(p.surname).push({ entry: entry, name: name, first: p.first, isInitial: p.isInitial });
+      });
+      if (!named) {
+        var sortName = normalizeForSort(entry.author).replace(/^[^a-z0-9]+/, "") || "#";
+        people.push({
+          key: "entry|" + entry.id,
+          surname: sortName,
+          first: "",
+          names: [entry.author],
+          label: entry.author,
+          entries: [entry],
+          scienceCount: 1,
+        });
+      }
+    });
+
+    bySurname.forEach(function (recs, surname) {
+      var clusters = new Map();
+      function personFor(key) {
+        if (!clusters.has(key)) {
+          clusters.set(key, { key: surname + "|" + key, surname: surname, first: key, names: [], entries: [] });
+        }
+        return clusters.get(key);
+      }
+      function add(person, rec) {
+        person.names.push(rec.name);
+        if (person.entries.indexOf(rec.entry) === -1) person.entries.push(rec.entry);
+      }
+      recs
+        .filter(function (r) {
+          return r.first && !r.isInitial;
+        })
+        .forEach(function (r) {
+          add(personFor(r.first), r);
+        });
+      recs
+        .filter(function (r) {
+          return r.first && r.isInitial;
+        })
+        .forEach(function (r) {
+          var same = Array.from(clusters.keys()).filter(function (k) {
+            return k.charAt(0) === r.first;
+          });
+          add(personFor(same.length === 1 ? same[0] : r.first), r);
+        });
+      recs
+        .filter(function (r) {
+          return !r.first;
+        })
+        .forEach(function (r) {
+          var keys = Array.from(clusters.keys());
+          add(personFor(keys.length === 1 ? keys[0] : ""), r);
+        });
+      clusters.forEach(function (person) {
+        person.label = person.names.reduce(function (best, n) {
+          return n.length > best.length ? n : best;
+        }, "");
+        var sciences = new Set(
+          person.entries.map(function (e) {
+            return e.disciplineId;
+          })
+        );
+        person.scienceCount = sciences.size;
+        people.push(person);
+      });
+    });
+
+    people.sort(function (a, b) {
+      if (a.surname !== b.surname) return a.surname < b.surname ? -1 : 1;
+      return a.first < b.first ? -1 : a.first > b.first ? 1 : 0;
+    });
+    return people;
+  }
+
   function collectAllIndexEntries() {
     var universalRank = new Map();
     UNIVERSAL_ERAS.forEach(function (era, idx) {
@@ -2263,8 +2678,14 @@
     var entries = [];
     DISCIPLINES.forEach(function (disc, discIdx) {
       var eraToUniversal = new Map();
+      var eraLabels = new Map();
+      var traditionLabels = new Map();
       (disc.eras || []).forEach(function (era) {
         eraToUniversal.set(era.id, era.universalEra || "later");
+        eraLabels.set(era.id, era.label);
+      });
+      (disc.traditions || []).forEach(function (t) {
+        traditionLabels.set(t.id, t.label);
       });
       var progressMap = state.progressByDiscipline[disc.id] || {};
       var books = getAllBooksForDiscipline(disc);
@@ -2294,6 +2715,8 @@
               book.tagline,
               disc.name,
               disc.shortName,
+              traditionLabels.get(book.tradition) || "",
+              eraLabels.get(book.era) || "",
             ].join(" ")
           ),
         });
@@ -2337,7 +2760,8 @@
     var queryTokens = normalizeForSort(els.indexSearch.value).split(/\s+/).filter(Boolean);
     var discFilter = els.indexDisciplineFilter.value || "all";
     var statusFilter = els.indexStatusFilter.value || "all";
-    var groupBy = els.indexGroupBy.value || "author";
+    var groupBy = els.indexGroupBy.value || "thinker";
+    var multiOnly = Boolean(els.indexMultiOnly && els.indexMultiOnly.checked);
 
     var filtered = allEntries.filter(function (entry) {
       if (discFilter !== "all" && entry.disciplineId !== discFilter) return false;
@@ -2348,67 +2772,116 @@
       return true;
     });
 
+    var thinkers = buildThinkers(allEntries);
+    var multiCount = thinkers.filter(function (p) {
+      return p.scienceCount > 1;
+    }).length;
     if (els.indexSummaryPill) {
-      els.indexSummaryPill.textContent = allEntries.length + " entries · " + DISCIPLINES.length + " sciences";
+      els.indexSummaryPill.textContent =
+        allEntries.length +
+        " entries · " +
+        DISCIPLINES.length +
+        " sciences · " +
+        multiCount +
+        " thinkers in 2+ sciences";
     }
-    if (els.indexCount) {
-      els.indexCount.textContent =
-        filtered.length === allEntries.length
-          ? "Showing all " + allEntries.length + " entries"
-          : "Showing " + filtered.length + " of " + allEntries.length + " entries";
-    }
+    if (els.indexMultiWrap) els.indexMultiWrap.hidden = groupBy !== "thinker";
 
     var universalById = new Map();
     UNIVERSAL_ERAS.forEach(function (era) {
       universalById.set(era.id, era);
     });
 
-    filtered.sort(function (a, b) {
-      if (groupBy === "title") {
-        var ta = normalizeForSort(stripLeadingArticle(a.title));
-        var tb = normalizeForSort(stripLeadingArticle(b.title));
-        if (ta !== tb) return ta < tb ? -1 : 1;
-      } else if (groupBy === "discipline") {
-        if (a.disciplineIdx !== b.disciplineIdx) return a.disciplineIdx - b.disciplineIdx;
-      } else if (groupBy === "era") {
-        if (a.universalEraRank !== b.universalEraRank) return a.universalEraRank - b.universalEraRank;
-      }
-      var aa = normalizeForSort(a.author);
-      var ab = normalizeForSort(b.author);
-      if (aa !== ab) return aa < ab ? -1 : 1;
-      var t2a = normalizeForSort(a.title);
-      var t2b = normalizeForSort(b.title);
-      return t2a < t2b ? -1 : t2a > t2b ? 1 : 0;
-    });
-
     var groups = [];
-    var groupMap = new Map();
-    filtered.forEach(function (entry) {
-      var key;
-      var label;
-      if (groupBy === "author") {
-        key = getAlphaKey(entry.author, false);
-        label = key;
-      } else if (groupBy === "title") {
-        key = getAlphaKey(entry.title, true);
-        label = key;
-      } else if (groupBy === "discipline") {
-        key = entry.disciplineId;
-        label = entry.disciplineName;
-      } else {
-        key = entry.universalEra;
-        var eraMeta = universalById.get(key);
-        label = eraMeta ? eraMeta.label + " (" + eraMeta.period + ")" : key;
-      }
-      if (!groupMap.has(key)) {
-        var g = { key: key, label: label, items: [] };
-        groupMap.set(key, g);
-        groups.push(g);
-      }
-      groupMap.get(key).items.push(entry);
-    });
+    var shown = new Set();
 
-    var isAlpha = groupBy === "author" || groupBy === "title";
+    if (groupBy === "thinker") {
+      // One group per person, A–Z by surname, with their entries in time order.
+      var passing = new Set(filtered);
+      thinkers.forEach(function (person) {
+        if (multiOnly && person.scienceCount < 2) return;
+        var items = person.entries.filter(function (e) {
+          return passing.has(e);
+        });
+        if (!items.length) return;
+        items.sort(function (a, b) {
+          if (a.universalEraRank !== b.universalEraRank) return a.universalEraRank - b.universalEraRank;
+          return a.disciplineIdx - b.disciplineIdx;
+        });
+        var c = person.surname.charAt(0).toUpperCase();
+        groups.push({
+          key: person.key,
+          label: person.label,
+          letter: c >= "A" && c <= "Z" ? c : "#",
+          items: items,
+          scienceCount: person.scienceCount,
+        });
+        items.forEach(function (e) {
+          shown.add(e);
+        });
+      });
+    } else {
+      filtered.sort(function (a, b) {
+        if (groupBy === "title") {
+          var ta = normalizeForSort(stripLeadingArticle(a.title));
+          var tb = normalizeForSort(stripLeadingArticle(b.title));
+          if (ta !== tb) return ta < tb ? -1 : 1;
+        } else if (groupBy === "discipline") {
+          if (a.disciplineIdx !== b.disciplineIdx) return a.disciplineIdx - b.disciplineIdx;
+        } else if (groupBy === "era") {
+          if (a.universalEraRank !== b.universalEraRank) return a.universalEraRank - b.universalEraRank;
+        }
+        var aa = normalizeForSort(a.author);
+        var ab = normalizeForSort(b.author);
+        if (aa !== ab) return aa < ab ? -1 : 1;
+        var t2a = normalizeForSort(a.title);
+        var t2b = normalizeForSort(b.title);
+        return t2a < t2b ? -1 : t2a > t2b ? 1 : 0;
+      });
+
+      var groupMap = new Map();
+      filtered.forEach(function (entry) {
+        var key;
+        var label;
+        if (groupBy === "author") {
+          key = getAlphaKey(entry.author, false);
+          label = key;
+        } else if (groupBy === "title") {
+          key = getAlphaKey(entry.title, true);
+          label = key;
+        } else if (groupBy === "discipline") {
+          key = entry.disciplineId;
+          label = entry.disciplineName;
+        } else {
+          key = entry.universalEra;
+          var eraMeta = universalById.get(key);
+          label = eraMeta ? eraMeta.label + " (" + eraMeta.period + ")" : key;
+        }
+        if (!groupMap.has(key)) {
+          var g = { key: key, label: label, letter: key, items: [] };
+          groupMap.set(key, g);
+          groups.push(g);
+        }
+        groupMap.get(key).items.push(entry);
+        shown.add(entry);
+      });
+    }
+
+    if (els.indexCount) {
+      els.indexCount.textContent =
+        shown.size === allEntries.length
+          ? "Showing all " + allEntries.length + " entries"
+          : "Showing " + shown.size + " of " + allEntries.length + " entries";
+    }
+
+    var isAlpha = groupBy === "author" || groupBy === "title" || groupBy === "thinker";
+    var lettersPresent = new Set();
+    groups.forEach(function (g) {
+      if (isAlpha && !lettersPresent.has(g.letter)) {
+        lettersPresent.add(g.letter);
+        g.firstOfLetter = true;
+      }
+    });
     els.indexAlphaBar.hidden = !isAlpha;
     els.indexAlphaBar.innerHTML = "";
     if (isAlpha) {
@@ -2419,9 +2892,9 @@
         btn.type = "button";
         btn.className = "index-alpha-btn";
         btn.textContent = letter;
-        btn.disabled = !groupMap.has(letter);
+        btn.disabled = !lettersPresent.has(letter);
         btn.addEventListener("click", function () {
-          var target = els.indexResults.querySelector('.index-group[data-group="' + letter + '"]');
+          var target = els.indexResults.querySelector('.index-group[data-letter="' + letter + '"]');
           if (target) {
             target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
           }
@@ -2443,8 +2916,12 @@
     var frag = document.createDocumentFragment();
     groups.forEach(function (group) {
       var section = document.createElement("section");
-      section.className = "index-group";
+      section.className =
+        "index-group" +
+        (groupBy === "thinker" ? " index-group--person" : "") +
+        (group.scienceCount > 1 ? " index-group--multi" : "");
       section.dataset.group = group.key;
+      if (group.firstOfLetter) section.dataset.letter = group.letter;
 
       var header = document.createElement("div");
       header.className = "index-group-header";
@@ -2452,7 +2929,11 @@
       titleSpan.textContent = group.label;
       var countSpan = document.createElement("span");
       countSpan.className = "index-group-count";
-      countSpan.textContent = String(group.items.length);
+      countSpan.textContent =
+        group.scienceCount > 1 ? group.scienceCount + " sciences" : String(group.items.length);
+      if (group.scienceCount > 1) {
+        countSpan.title = group.label + " has entries in " + group.scienceCount + " sciences";
+      }
       header.appendChild(titleSpan);
       header.appendChild(countSpan);
       section.appendChild(header);
@@ -2526,6 +3007,389 @@
     if (els.indexSearch) {
       els.indexSearch.focus();
     }
+  }
+
+  // ---------- Path Finder ----------
+  // The shortest chain of replies between any two entries, across all subjects.
+
+  var pathPick = { from: null, to: null };
+  var pathGraph = null;
+  var pathLast = null;
+
+  // Every entry of every subject, joined by its replies and by the links between subjects.
+  function getPathGraph() {
+    if (pathGraph) return pathGraph;
+    var nodes = new Map();
+    var up = new Map();
+    var down = new Map();
+    DISCIPLINES.forEach(function (d) {
+      getAllBooksForDiscipline(d).forEach(function (b) {
+        nodes.set(b.id, {
+          book: b,
+          disc: d,
+          blob: normalizeForSort([b.author, b.title, b.year, d.shortName || d.name].join(" ")),
+        });
+        up.set(b.id, []);
+        down.set(b.id, []);
+      });
+    });
+    function link(fromId, toId, note, kind, bridge) {
+      if (!nodes.has(fromId) || !nodes.has(toId) || fromId === toId) return;
+      var known = up.get(toId).some(function (e) {
+        return e.id === fromId;
+      });
+      if (known) return;
+      up.get(toId).push({ id: fromId, note: note || "", kind: kind || "", bridge: bridge });
+      down.get(fromId).push({ id: toId, note: note || "", kind: kind || "", bridge: bridge });
+    }
+    nodes.forEach(function (info, id) {
+      (Array.isArray(info.book.repliesTo) ? info.book.repliesTo : []).forEach(function (r) {
+        if (r && r.id) link(r.id, id, r.note, r.kind, false);
+      });
+    });
+    CROSS_LINKS.forEach(function (l) {
+      if (l) link(l.from, l.to, l.note, l.kind, true);
+    });
+    pathGraph = { nodes: nodes, up: up, down: down };
+    return pathGraph;
+  }
+
+  // Prefers a line of descent (each step answers the one before), in either
+  // direction; failing that, the shortest connection that ignores direction.
+  // Each step says whether the next entry answers this one ("down") or this
+  // entry answers the next one ("up").
+  function findReplyPath(g, a, b) {
+    function search(start, goal, useDown, useUp) {
+      var prev = new Map();
+      prev.set(start, null);
+      var queue = [start];
+      var head = 0;
+      while (head < queue.length) {
+        var cur = queue[head];
+        head += 1;
+        if (cur === goal) break;
+        var next = [];
+        if (useDown) {
+          g.down.get(cur).forEach(function (e) {
+            next.push({ id: e.id, dir: "down", edge: e });
+          });
+        }
+        if (useUp) {
+          g.up.get(cur).forEach(function (e) {
+            next.push({ id: e.id, dir: "up", edge: e });
+          });
+        }
+        next.forEach(function (step) {
+          if (!prev.has(step.id)) {
+            prev.set(step.id, { from: cur, dir: step.dir, edge: step.edge });
+            queue.push(step.id);
+          }
+        });
+      }
+      if (!prev.has(goal)) return null;
+      var ids = [goal];
+      var steps = [];
+      var node = goal;
+      while (prev.get(node)) {
+        var p = prev.get(node);
+        steps.unshift({ dir: p.dir, edge: p.edge });
+        ids.unshift(p.from);
+        node = p.from;
+      }
+      return { ids: ids, steps: steps };
+    }
+    var forward = search(a, b, true, false);
+    if (forward) return { mode: "forward", ids: forward.ids, steps: forward.steps };
+    var backward = search(b, a, true, false);
+    if (backward) return { mode: "backward", ids: backward.ids, steps: backward.steps };
+    var any = search(a, b, true, true);
+    return any ? { mode: "mixed", ids: any.ids, steps: any.steps } : null;
+  }
+
+  function pathEntryLabel(info) {
+    return info.book.author + " — " + info.book.title;
+  }
+
+  function pathMessage(text) {
+    var p = document.createElement("p");
+    p.className = "path-message";
+    p.textContent = text;
+    return p;
+  }
+
+  function renderPathResult() {
+    var box = els.pathResult;
+    if (!box) return;
+    box.innerHTML = "";
+    pathLast = null;
+    els.pathShowTreeBtn.disabled = true;
+
+    if (!pathPick.from || !pathPick.to) {
+      box.appendChild(pathMessage("Choose two entries, from any subject, to see the chain of replies between them."));
+      return;
+    }
+    if (pathPick.from === pathPick.to) {
+      box.appendChild(pathMessage("That is the same entry twice. Choose a different one."));
+      return;
+    }
+    var g = getPathGraph();
+    var result = findReplyPath(g, pathPick.from, pathPick.to);
+    if (!result) {
+      box.appendChild(pathMessage("No chain of replies connects these two entries."));
+      return;
+    }
+    pathLast = result;
+    els.pathShowTreeBtn.disabled = false;
+
+    var stepCount = result.steps.length;
+    var stepsText = stepCount + " step" + (stepCount === 1 ? "" : "s");
+    var first = g.nodes.get(result.ids[0]);
+    var last = g.nodes.get(result.ids[result.ids.length - 1]);
+    var lead;
+    if (result.mode === "mixed") {
+      lead =
+        "Neither descends from the other, but they are connected in " +
+        stepsText +
+        " through shared sources and answers.";
+    } else {
+      lead =
+        last.book.author +
+        " descends from " +
+        first.book.author +
+        " through a line of replies " +
+        stepsText +
+        " long.";
+    }
+    box.appendChild(pathMessage(lead));
+
+    var list = document.createElement("ol");
+    list.className = "path-chain";
+    result.ids.forEach(function (id, i) {
+      var info = g.nodes.get(id);
+      var node = document.createElement("li");
+      node.className = "path-node";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "path-node-btn";
+      btn.style.setProperty("--tradition-color", info.disc.color);
+      btn.style.setProperty("--tradition-soft", info.disc.soft || "");
+      btn.title = "Open in " + info.disc.name;
+
+      var meta = document.createElement("span");
+      meta.className = "path-node-meta";
+      meta.textContent = info.book.year + " · " + (info.disc.shortName || info.disc.name);
+      var name = document.createElement("span");
+      name.className = "path-node-name";
+      name.textContent = pathEntryLabel(info);
+      btn.appendChild(meta);
+      btn.appendChild(name);
+      btn.addEventListener("click", function () {
+        els.pathDialog.close();
+        switchDiscipline(info.disc.id, id);
+      });
+      node.appendChild(btn);
+      list.appendChild(node);
+
+      var step = result.steps[i];
+      if (!step) return;
+      var stepEl = document.createElement("li");
+      stepEl.className = "path-step path-step--" + step.dir;
+      var label = document.createElement("span");
+      label.className = "path-step-label";
+      label.textContent = step.dir === "down" ? "↓ is answered by" : "↑ replies to";
+      stepEl.appendChild(label);
+      if (step.edge.bridge) {
+        var bridgeTag = document.createElement("span");
+        bridgeTag.className = "cross-science-tag";
+        bridgeTag.textContent = "Across subjects";
+        stepEl.appendChild(bridgeTag);
+      }
+      if (step.edge.kind && LINK_KIND_LABELS[step.edge.kind]) {
+        var kindTag = document.createElement("span");
+        kindTag.className = "link-kind-tag link-kind-tag--" + step.edge.kind;
+        kindTag.textContent = LINK_KIND_LABELS[step.edge.kind];
+        kindTag.title = LINK_KIND_TITLES[step.edge.kind];
+        stepEl.appendChild(kindTag);
+      }
+      if (step.edge.note) {
+        var note = document.createElement("span");
+        note.className = "path-step-note";
+        note.textContent = step.edge.note;
+        stepEl.appendChild(note);
+      }
+      list.appendChild(stepEl);
+    });
+    box.appendChild(list);
+  }
+
+  // A search box with a short list of matching entries under it.
+  function setupPathPicker(end) {
+    var wrap = els.pathDialog.querySelector('.path-picker[data-end="' + end + '"]');
+    if (!wrap) return;
+    var input = wrap.querySelector("input");
+    var list = wrap.querySelector(".path-suggestions");
+    var options = [];
+    var active = -1;
+
+    function close() {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      active = -1;
+    }
+
+    function choose(id) {
+      var info = getPathGraph().nodes.get(id);
+      if (!info) return;
+      pathPick[end] = id;
+      input.value = pathEntryLabel(info);
+      close();
+      renderPathResult();
+    }
+
+    function markActive() {
+      Array.prototype.forEach.call(list.children, function (li, i) {
+        li.classList.toggle("is-active", i === active);
+        li.setAttribute("aria-selected", String(i === active));
+      });
+    }
+
+    function refresh() {
+      pathPick[end] = null;
+      renderPathResult();
+      list.innerHTML = "";
+      options = [];
+      var tokens = normalizeForSort(input.value).split(/\s+/).filter(Boolean);
+      if (!tokens.length) {
+        close();
+        return;
+      }
+      var matches = [];
+      getPathGraph().nodes.forEach(function (info, id) {
+        for (var i = 0; i < tokens.length; i += 1) {
+          if (info.blob.indexOf(tokens[i]) === -1) return;
+        }
+        var author = normalizeForSort(info.book.author);
+        matches.push({ id: id, info: info, rank: author.indexOf(tokens[0]) === 0 ? 0 : 1 });
+      });
+      matches.sort(function (a, b) {
+        return a.rank - b.rank;
+      });
+      options = matches.slice(0, 8);
+      if (!options.length) {
+        var none = document.createElement("li");
+        none.className = "path-suggestion path-suggestion--none";
+        none.textContent = "No entry matches";
+        list.appendChild(none);
+      }
+      options.forEach(function (opt, i) {
+        var li = document.createElement("li");
+        li.className = "path-suggestion";
+        li.setAttribute("role", "option");
+        li.id = "path-" + end + "-opt-" + i;
+        var name = document.createElement("span");
+        name.textContent = pathEntryLabel(opt.info);
+        var meta = document.createElement("span");
+        meta.className = "path-suggestion-meta";
+        meta.textContent = opt.info.book.year + " · " + (opt.info.disc.shortName || opt.info.disc.name);
+        li.appendChild(name);
+        li.appendChild(meta);
+        li.addEventListener("click", function () {
+          choose(opt.id);
+        });
+        list.appendChild(li);
+      });
+      active = options.length ? 0 : -1;
+      markActive();
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+    }
+
+    input.addEventListener("input", refresh);
+    input.addEventListener("keydown", function (e) {
+      if (list.hidden || !options.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        active = Math.min(options.length - 1, active + 1);
+        markActive();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        active = Math.max(0, active - 1);
+        markActive();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (active >= 0) choose(options[active].id);
+      } else if (e.key === "Escape") {
+        // Close the list, not the whole dialog
+        e.preventDefault();
+        close();
+      }
+    });
+    input.addEventListener("blur", function () {
+      window.setTimeout(close, 150);
+    });
+    // Keep focus in the box while a suggestion is clicked.
+    list.addEventListener("mousedown", function (e) {
+      e.preventDefault();
+    });
+
+    wrap.setValue = function (id) {
+      var info = id ? getPathGraph().nodes.get(id) : null;
+      pathPick[end] = info ? id : null;
+      input.value = info ? pathEntryLabel(info) : "";
+      close();
+    };
+    wrap.focusInput = function () {
+      input.focus();
+    };
+  }
+
+  function getPathPicker(end) {
+    return els.pathDialog.querySelector('.path-picker[data-end="' + end + '"]');
+  }
+
+  function openPathFinder(fromId) {
+    if (!els.pathDialog) return;
+    setViewMenuOpen(false);
+    pathGraph = null; // custom entries may have changed
+    if (fromId) {
+      getPathPicker("from").setValue(fromId);
+      if (pathPick.to === fromId) getPathPicker("to").setValue(null);
+    }
+    renderPathResult();
+    if (!els.pathDialog.open) els.pathDialog.showModal();
+    getPathPicker(pathPick.from ? "to" : "from").focusInput();
+  }
+
+  function showPathOnTree() {
+    if (!pathLast) return;
+    var ids = pathLast.ids.slice();
+    els.pathDialog.close();
+    switchDiscipline("all", null, { pathIds: ids });
+    requestAnimationFrame(function () {
+      var card = cardElements.get(ids[0]);
+      if (card) card.scrollIntoView({ behavior: scrollBehavior(), block: "center", inline: "center" });
+    });
+  }
+
+  function clearPath() {
+    if (!state.pathIds) return;
+    state.pathIds = null;
+    updateHighlights();
+  }
+
+  function updatePathBanner() {
+    if (!els.pathBanner) return;
+    var ids = state.pathIds;
+    els.pathBanner.hidden = !ids;
+    if (!ids) return;
+    var names = ids
+      .map(function (id) {
+        var b = graph.byId.get(id);
+        return b ? b.author : null;
+      })
+      .filter(Boolean);
+    els.pathBannerText.textContent =
+      "Path: " + names.join(" → ") + " (" + (ids.length - 1) + " step" + (ids.length === 2 ? "" : "s") + ")";
   }
 
   function bindEvents() {
@@ -2609,12 +3473,15 @@
       }
       if (e.key === "Escape") {
         if (!els.viewMenuPopover.hidden) setViewMenuOpen(false);
-        if (
-          state.selectedId &&
-          !els.addDialog.open &&
-          (!els.indexDialog || !els.indexDialog.open)
-        ) {
+        var dialogOpen =
+          els.addDialog.open ||
+          (els.indexDialog && els.indexDialog.open) ||
+          (els.pathDialog && els.pathDialog.open);
+        if (dialogOpen) return;
+        if (state.selectedId) {
           closeInspector();
+        } else if (state.pathIds) {
+          clearPath();
         }
       }
     });
@@ -2625,7 +3492,45 @@
       }
     });
 
-    els.clearSelection.addEventListener("click", closeInspector);
+    els.clearSelection.addEventListener("click", function () {
+      closeInspector();
+      clearPath();
+    });
+
+    if (els.pathDialog) {
+      setupPathPicker("from");
+      setupPathPicker("to");
+      if (els.openPathFinder) {
+        els.openPathFinder.addEventListener("click", function () {
+          openPathFinder(null);
+        });
+      }
+      els.closePathModal.addEventListener("click", function () {
+        els.pathDialog.close();
+      });
+      els.pathDoneBtn.addEventListener("click", function () {
+        els.pathDialog.close();
+      });
+      els.pathDialog.addEventListener("click", function (e) {
+        if (e.target === els.pathDialog) els.pathDialog.close();
+      });
+      els.pathSwapBtn.addEventListener("click", function () {
+        var from = pathPick.from;
+        var to = pathPick.to;
+        getPathPicker("from").setValue(to);
+        getPathPicker("to").setValue(from);
+        renderPathResult();
+      });
+      els.pathShowTreeBtn.addEventListener("click", showPathOnTree);
+      if (els.pathBannerClear) els.pathBannerClear.addEventListener("click", clearPath);
+    }
+
+    if (els.exportTextBtn) {
+      els.exportTextBtn.addEventListener("click", function () {
+        setViewMenuOpen(false);
+        exportArrowText();
+      });
+    }
 
     els.openAddModal.addEventListener("click", function () {
       setViewMenuOpen(false);
@@ -2663,13 +3568,42 @@
       els.indexGroupBy.addEventListener("change", renderIndexModal);
       els.indexDisciplineFilter.addEventListener("change", renderIndexModal);
       els.indexStatusFilter.addEventListener("change", renderIndexModal);
+      if (els.indexMultiOnly) els.indexMultiOnly.addEventListener("change", renderIndexModal);
       els.indexResetBtn.addEventListener("click", function () {
         els.indexSearch.value = "";
-        els.indexGroupBy.value = "author";
+        els.indexGroupBy.value = "thinker";
         els.indexDisciplineFilter.value = "all";
         els.indexStatusFilter.value = "all";
+        if (els.indexMultiOnly) els.indexMultiOnly.checked = false;
         renderIndexModal();
         els.indexSearch.focus();
+      });
+
+      // Keyboard: Down from the search box into the list, Up/Down between rows,
+      // Enter in the search box opens the first result.
+      els.indexSearch.addEventListener("keydown", function (e) {
+        var firstRow = els.indexResults.querySelector(".index-row");
+        if (!firstRow) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          firstRow.focus();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          firstRow.click();
+        }
+      });
+      els.indexResults.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        var rows = Array.prototype.slice.call(els.indexResults.querySelectorAll(".index-row"));
+        var i = rows.indexOf(document.activeElement);
+        if (i === -1) return;
+        e.preventDefault();
+        if (e.key === "ArrowDown" && i < rows.length - 1) {
+          rows[i + 1].focus();
+        } else if (e.key === "ArrowUp") {
+          if (i > 0) rows[i - 1].focus();
+          else els.indexSearch.focus();
+        }
       });
     }
 
@@ -2692,10 +3626,16 @@
 
     window.addEventListener("storage", handleExternalStorageChange);
 
+    // Back/forward, or a pasted entry link: open the view and entry it names.
     window.addEventListener("hashchange", function () {
-      var hashId = (window.location.hash || "").replace(/^#/, "").trim();
-      if (hashId && hashId !== state.disciplineId && isValidViewId(hashId)) {
-        switchDiscipline(hashId);
+      var target = parseHash();
+      if (!target.view) return;
+      if (target.view !== state.disciplineId) {
+        switchDiscipline(target.view, target.entry);
+      } else if (target.entry && target.entry !== state.selectedId && graph.byId.has(target.entry)) {
+        selectAndScrollTo(target.entry);
+      } else if (!target.entry && state.selectedId) {
+        closeInspector();
       }
     });
 
@@ -2734,7 +3674,8 @@
   function init() {
     refreshStorageCaches();
     bindEvents();
-    switchDiscipline(resolveInitialDisciplineId());
+    var start = parseHash();
+    switchDiscipline(start.view || resolveInitialDisciplineId(), start.entry);
     watchTopbarHeight();
   }
 

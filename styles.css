@@ -35,6 +35,9 @@
   --on-ink: #ffffff;
   --ancestor-bg: #fffbeb;
   --descendant-bg: #f0fdfa;
+  --bg-soft: var(--surface-muted);
+  --path: #db2777;
+  --path-bg: #fdf2f8;
 
   color-scheme: light;
 }
@@ -99,6 +102,7 @@ body {
 }
 
 .discipline-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -621,6 +625,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  scroll-margin-top: calc(var(--topbar-h, 0px) + 20px);
 }
 
 .book-card:hover {
@@ -1287,11 +1292,10 @@ body {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  .modal-footer {
-    padding: 14px 20px;
-    border-top: 1px solid var(--border);
-    background: var(--bg);
-  }
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
 
 /* Master Index Modal */
 .modal--index {
@@ -1705,6 +1709,8 @@ body {
     --on-ink: #141210;
     --ancestor-bg: #2a200f;
     --descendant-bg: #0e2623;
+    --path: #f472b6;
+    --path-bg: #2d1322;
   }
 
   /* Solid "ink" buttons flip to light, so their text must flip to dark */
@@ -1827,5 +1833,313 @@ body {
 
   .index-row-status--reading {
     color: #fbbf24;
+  }
+}
+
+/* ---------- Reading progress on each tab ---------- */
+.discipline-tab.has-progress::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--read-ink) var(--tab-progress, 0%),
+    transparent var(--tab-progress, 0%)
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.discipline-tab.is-active.has-progress::after {
+  background: linear-gradient(
+    90deg,
+    #86efac var(--tab-progress, 0%),
+    rgba(255, 255, 255, 0.18) var(--tab-progress, 0%)
+  );
+  opacity: 1;
+}
+
+/* ---------- Detail panel actions ---------- */
+.inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -4px 0 12px;
+}
+
+.btn-small {
+  font-size: 11.5px;
+  padding: 4px 9px;
+}
+
+/* ---------- View menu: the text export spans both columns ---------- */
+.popover-export--wide {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Path Finder ---------- */
+.book-card.is-on-path {
+  box-shadow: 0 0 0 2px var(--path), var(--shadow-md);
+  background: var(--path-bg);
+}
+
+.edge--path {
+  stroke: var(--path);
+  stroke-width: 2.6;
+  opacity: 1 !important;
+}
+
+.path-banner {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--path);
+  background: var(--path-bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.path-banner[hidden] {
+  display: none;
+}
+
+.modal--path {
+  width: min(720px, 95vw);
+}
+
+.path-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+
+.path-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.path-picker input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.path-picker input:focus {
+  outline: 2px solid var(--path);
+  outline-offset: -1px;
+}
+
+.path-swap {
+  margin-bottom: 3px;
+  font-size: 17px;
+}
+
+.path-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.path-suggestions[hidden] {
+  display: none;
+}
+
+.path-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.path-suggestion.is-active,
+.path-suggestion:hover {
+  background: var(--path-bg);
+}
+
+.path-suggestion--none {
+  color: var(--ink-subtle);
+  font-weight: 500;
+  cursor: default;
+}
+
+.path-suggestion-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+}
+
+.path-result {
+  min-height: 60px;
+}
+
+.path-message {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.path-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.path-node-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--tradition-color, var(--path));
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.path-node-btn:hover,
+.path-node-btn:focus-visible {
+  background: var(--surface-muted);
+}
+
+.path-node-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.path-node-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-subtle);
+}
+
+.path-node-name {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.path-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-left: 18px;
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid var(--path);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.path-step--up {
+  border-left-style: dashed;
+}
+
+.path-step-label {
+  font-weight: 700;
+  color: var(--path);
+}
+
+.path-step-note {
+  flex-basis: 100%;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .path-pickers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path-swap {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* ---------- Index: thinkers ---------- */
+.index-multi {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 20px 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.index-multi[hidden] {
+  display: none;
+}
+
+.index-group--person .index-group-header {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.index-group--multi .index-group-count {
+  background: var(--accent-secondary);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .discipline-tab.is-active.has-progress::after {
+    background: linear-gradient(
+      90deg,
+      #166534 var(--tab-progress, 0%),
+      rgba(0, 0, 0, 0.15) var(--tab-progress, 0%)
+    );
+  }
+
+  .index-group--multi .index-group-count {
+    color: #0b1f1c;
   }
 }

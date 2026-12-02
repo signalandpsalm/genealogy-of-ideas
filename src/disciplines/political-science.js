@@ -1630,6 +1630,99 @@
           },
         ],
       },
+      {
+        id: "waltz-theory-international",
+        title: "Theory of International Politics",
+        author: "Kenneth Waltz",
+        year: "1979",
+        era: "modern",
+        tradition: "athens",
+        tagline: "Anarchy, not human nature, makes states compete: structural realism.",
+        summary:
+          "Waltz moved realism's explanation from the lust for power in human nature to the structure of the international system. With no government above states, each must look to its own security; the distribution of capabilities among the great powers, not their ideologies, shapes how they behave, and a bipolar world is the most stable. 'Neorealism' set the terms of international-relations theory for decades, and its rivals (neoliberal institutionalism, constructivism) defined themselves against it.",
+        repliesTo: [
+          { id: "morgenthau-politics-nations", note: "Rebuilds Morgenthau's realism on the structure of the system instead of human nature." },
+          { id: "hobbes-leviathan", note: "States without a common power are in Hobbes's state of nature." },
+        ],
+      },
+      {
+        id: "hardt-negri-empire",
+        title: "Empire",
+        author: "Michael Hardt & Antonio Negri",
+        year: "2000",
+        era: "contemporary",
+        tradition: "synthesis",
+        tagline: "Sovereignty has become a decentred global network; against it stands the multitude.",
+        summary:
+          "Written by an American literary theorist and an Italian Marxist then under house arrest, Empire argued that globalization had replaced imperialism centred on nation-states with a new, networked sovereignty without outside, combining global markets, supranational institutions and biopolitical control. The revolutionary subject is no longer the working class but the 'multitude' of all productive singularities. Published just before the Seattle-era anti-globalization movement peaked, it became its best-known theory.",
+        repliesTo: [
+          { id: "foucault-discipline", note: "Builds on Foucault's biopower and Deleuze's societies of control." },
+          { id: "marx-capital", note: "Recasts Marx's analysis of capital for a globalized, immaterial economy." },
+          { id: "lenin-state-revolution", note: "Rejects Lenin's account of imperialism as rivalry among nation-states." },
+        ],
+      },
+      {
+        id: "mearsheimer-tragedy",
+        title: "The Tragedy of Great Power Politics",
+        author: "John Mearsheimer",
+        year: "2001",
+        era: "contemporary",
+        tradition: "athens",
+        tagline: "Great powers seek regional hegemony; China cannot rise peacefully.",
+        summary:
+          "Mearsheimer's 'offensive realism' holds that because states can never be sure of others' intentions, great powers maximize their relative power and seek to dominate their own region while preventing rivals from doing the same elsewhere. He predicted intense US–China security competition, and in 2014 he blamed Western expansion of NATO for the Ukraine crisis, an argument that made him one of the most debated scholars after Russia's 2022 invasion.",
+        repliesTo: [
+          { id: "waltz-theory-international", note: "Argues against Waltz's 'defensive realism' that states maximize power, not just security." },
+          { id: "thucydides-war", note: "A modern version of the Athenian thesis that the strong do what they can." },
+        ],
+      },
+      {
+        id: "acemoglu-robinson-nations",
+        title: "Why Nations Fail",
+        author: "Daron Acemoglu & James A. Robinson",
+        year: "2012",
+        era: "contemporary",
+        tradition: "synthesis",
+        tagline: "Inclusive institutions make nations rich; extractive ones keep them poor.",
+        summary:
+          "Comparing cases such as the two Nogaleses on the US–Mexico border and North and South Korea, the authors argue that prosperity depends on political and economic institutions that distribute power broadly and protect property and opportunity, while elites who capture the state build 'extractive' institutions that block growth. Their work on colonial origins and institutions won the 2024 Nobel Prize in economics, with Simon Johnson.",
+        repliesTo: [
+          { id: "fukuyama-end-history", note: "Explains why liberal institutions take hold in some places and not others." },
+          { id: "tocqueville-democracy", note: "Echoes Tocqueville's comparative study of how institutions shape a society." },
+        ],
+      },
+      {
+        id: "levitsky-ziblatt-democracies",
+        title: "How Democracies Die",
+        author: "Steven Levitsky & Daniel Ziblatt",
+        year: "2018",
+        era: "contemporary",
+        tradition: "synthesis",
+        tagline: "Democracies now die slowly, at the hands of elected leaders, when unwritten norms erode.",
+        summary:
+          "Drawing on cases from interwar Europe to Venezuela, Hungary and Turkey, two Harvard political scientists argued that modern democracies rarely fall to coups. Elected autocrats capture referees, sideline opponents and change the rules, and constitutions hold only with two unwritten norms: mutual toleration of rivals and forbearance in using power. Written after Trump's election, it became the most read political science book of its time and framed the debate about 'democratic backsliding'.",
+        repliesTo: [
+          { id: "federalist-papers", note: "Argues Madison's checks and balances depend on norms the constitution does not write down." },
+          { id: "schmitt-political", note: "Describes how leaders exploit emergencies and exceptions, as Schmitt theorized, to subvert democracy." },
+          { id: "fukuyama-end-history", note: "Questions whether liberal democracy's victory was final." },
+        ],
+      },
+      {
+        id: "deneen-liberalism-failed",
+        title: "Why Liberalism Failed",
+        author: "Patrick Deneen",
+        year: "2018",
+        era: "contemporary",
+        tradition: "jerusalem",
+        tagline: "Liberalism failed because it succeeded: it dissolved the communities it depended on.",
+        summary:
+          "Deneen argued that liberalism, in both its market and its state forms, set out to liberate individuals from family, place, religion and tradition, and in succeeding produced atomized citizens, a technocratic state and an entitled meritocracy. Praised by Barack Obama and read widely on the post-liberal right, it became a manifesto of the 'postliberal' turn; Regime Change (2023) proposed a 'common good' alternative.",
+        repliesTo: [
+          { id: "macintyre-after-virtue", note: "Extends MacIntyre's critique of the liberal self." },
+          { id: "tocqueville-democracy", note: "Takes up Tocqueville's fear of individualism and a soft despotism." },
+          { id: "rawls-justice", note: "Rejects the liberal neutrality Rawls theorized." },
+        ],
+      },
     ],
   });
 })();
