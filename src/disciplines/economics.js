@@ -112,7 +112,7 @@
         tagline:
           "The first economic problem is scarcity: the gods hid humanity's livelihood, so people must work.",
         summary:
-          "Hesiod's farming poem is addressed to his brother Perses, who had squandered his share of their inheritance. Zeus hid the means of life after Prometheus stole fire, so work is the only honest road to plenty, and a 'good strife', competition with one's neighbor, drives effort. It is the first Western reflection on scarcity, labor and fair dealing.",
+          "Hesiod's farming poem is addressed to his brother Perses, who had squandered his share of their inheritance. Zeus hid the means of life to punish Prometheus's deceit, so work is the only honest road to plenty, and a 'good strife', competition with one's neighbor, drives effort. It is the first Western reflection on scarcity, labor and fair dealing.",
         repliesToExternal: ["Homeric aristocratic ethos of plunder and gift"],
         repliesTo: [],
       },
@@ -370,7 +370,7 @@
         tagline:
           "Wealth is the productive power of labor, multiplied by the division of labor and guided as if by an invisible hand.",
         summary:
-          "Smith opens with a pin factory where ten workers dividing the tasks make 48,000 pins a day, against perhaps twenty if each worked alone. The extent of the market limits the division of labor, so freer trade raises productivity. Book IV attacks the 'mercantile system' as a scheme of merchants and judges the Physiocrats nearer the truth but wrong to call manufacturing sterile. People seeking their own gain are led as if by an invisible hand to serve the public good.",
+          "Smith opens with a pin factory where ten workers dividing the tasks make 48,000 pins a day, against fewer than twenty each, perhaps not one, if each worked alone. The extent of the market limits the division of labor, so freer trade raises productivity. Book IV attacks the 'mercantile system' as a scheme of merchants and judges the Physiocrats nearer the truth but wrong to call manufacturing sterile. People seeking their own gain are led as if by an invisible hand to serve the public good.",
         repliesTo: [
           {
             id: "econ-mercantilism",
@@ -824,7 +824,7 @@
         tradition: "neoclassical",
         tagline: "Politicians and bureaucrats are self-interested too, so government failure is as real as market failure.",
         summary:
-          "Buchanan and Tullock applied economic reasoning to politics: voters, politicians and officials pursue their own interests like everyone else. Majority rule lets coalitions push costs onto minorities, interest groups seek favors (Tullock's 'rent-seeking', 1967) and bureaucracies grow. The question is not whether markets are imperfect but whether government would do better. Buchanan won the 1986 Nobel prize.",
+          "Buchanan and Tullock applied economic reasoning to politics: voters, politicians and officials pursue their own interests like everyone else. Majority rule lets coalitions push costs onto minorities, interest groups seek favors (rent-seeking, first described by Tullock in 1967) and bureaucracies grow. The question is not whether markets are imperfect but whether government would do better. Buchanan won the 1986 Nobel prize.",
         repliesTo: [
           {
             id: "econ-neoclassical-synthesis",

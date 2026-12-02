@@ -9,6 +9,22 @@
   var ACTIVE_DISCIPLINE_KEY = "ptree_active_discipline_v1";
   var SVG_NS = "http://www.w3.org/2000/svg";
 
+  // Optional `kind` on a reply (used by Mythology): what sort of link the arrow is.
+  var LINK_KIND_LABELS = {
+    borrowing: "Borrowing",
+    inheritance: "Inherited",
+    parallel: "Parallel",
+    development: "Builds on",
+    reception: "Reception",
+  };
+  var LINK_KIND_TITLES = {
+    borrowing: "Borrowed through documented contact between cultures",
+    inheritance: "Inherited from a common ancestor, reconstructed by comparison",
+    parallel: "A similar story with no demonstrated connection",
+    development: "Developed within the same tradition",
+    reception: "A later retelling or adaptation",
+  };
+
   var COMPOSITE_VIEWS = [
     {
       id: "all",
@@ -76,6 +92,7 @@
     toggleCore: document.getElementById("toggle-core"),
     lineageHint: document.getElementById("lineage-hint"),
     lineageHintBridge: document.getElementById("lineage-hint-bridge"),
+    lineageHintParallel: document.getElementById("lineage-hint-parallel"),
     clearSelection: document.getElementById("clear-selection"),
     progressSummary: document.getElementById("progress-summary"),
     progressReading: document.getElementById("progress-reading-count"),
@@ -265,6 +282,7 @@
           note: link.note || "",
           cross: Boolean(link.cross),
           bridge: true,
+          kind: link.kind || "",
         });
       }
     });
@@ -378,24 +396,47 @@
 
     books.forEach(function (book) {
       var refs = Array.isArray(book.repliesTo) ? book.repliesTo : [];
+      var nonBridgeParents = [];
       refs.forEach(function (ref) {
         if (!ref || !byId.has(ref.id) || ref.id === book.id) return;
         var parentRank = eraRank.get(byId.get(ref.id).era) || 0;
         var childRank = eraRank.get(book.era) || 0;
         var isCross = typeof ref.cross === "boolean" ? ref.cross : childRank - parentRank > 1;
-        parents.get(book.id).push({
+        var parentEdge = {
           id: ref.id,
           note: ref.note || "",
           cross: isCross,
           bridge: Boolean(ref.bridge),
-        });
-        children.get(ref.id).push({
+          kind: ref.kind || "",
+        };
+        var childEdge = {
           id: book.id,
           note: ref.note || "",
           cross: isCross,
           bridge: Boolean(ref.bridge),
-        });
+          kind: ref.kind || "",
+        };
+        parents.get(book.id).push(parentEdge);
+        children.get(ref.id).push(childEdge);
+        if (!ref.bridge) {
+          nonBridgeParents.push({
+            parentRank: parentRank,
+            implicit: typeof ref.cross !== "boolean",
+            parentEdge: parentEdge,
+            childEdge: childEdge,
+          });
+        }
       });
+      // If every non-bridge parent was implicitly marked cross (skipped >1 era)
+      // and none was explicitly cross: true, keep the nearest-era one visible at rest.
+      if (nonBridgeParents.length && nonBridgeParents.every(function (p) { return p.cross === undefined ? p.parentEdge.cross : p.cross; })) {
+        var implicitOnes = nonBridgeParents.filter(function (p) { return p.implicit; });
+        if (implicitOnes.length === nonBridgeParents.length) {
+          implicitOnes.sort(function (a, b) { return b.parentRank - a.parentRank; });
+          implicitOnes[0].parentEdge.cross = false;
+          implicitOnes[0].childEdge.cross = false;
+        }
+      }
     });
 
     var rootTraditions = (discipline.traditions || []).filter(function (t) {
@@ -841,6 +882,13 @@
     els.toggleBridges.textContent = discipline.bridgeLabel || "Cross-Science Bridges";
     els.toggleBridges.setAttribute("aria-pressed", String(state.showBridges));
     els.lineageHintBridge.hidden = !isComposite;
+    if (els.lineageHintParallel) {
+      var hasParallel = false;
+      graph.parents.forEach(function (list) {
+        if (list.some(function (e) { return e.kind === "parallel"; })) hasParallel = true;
+      });
+      els.lineageHintParallel.hidden = !hasParallel;
+    }
 
     els.traditionFilters.innerHTML = "";
     var allBtn = document.createElement("button");
@@ -1135,7 +1183,10 @@
           : edge.cross
           ? "edge--cross"
           : "edge--primary";
-        path.setAttribute("class", "edge " + edgeTypeClass);
+        path.setAttribute(
+          "class",
+          "edge " + edgeTypeClass + (edge.kind === "parallel" ? " edge--parallel" : "")
+        );
         path.setAttribute(
           "marker-end",
           edge.bridge ? "url(#arrow-bridge)" : "url(#arrow-default)"
@@ -1368,7 +1419,7 @@
 
       li.appendChild(btn);
 
-      if (rel.note || rel.bridge) {
+      if (rel.note || rel.bridge || rel.kind) {
         var note = document.createElement("p");
         note.className = "relation-note";
         if (rel.bridge) {
@@ -1376,6 +1427,13 @@
           tag.className = "cross-science-tag";
           tag.textContent = target._sourceDisciplineShortName || "Cross-Tradition";
           note.appendChild(tag);
+        }
+        if (rel.kind && LINK_KIND_LABELS[rel.kind]) {
+          var kindTag = document.createElement("span");
+          kindTag.className = "link-kind-tag link-kind-tag--" + rel.kind;
+          kindTag.textContent = LINK_KIND_LABELS[rel.kind];
+          kindTag.title = LINK_KIND_TITLES[rel.kind];
+          note.appendChild(kindTag);
         }
         if (rel.note) {
           note.appendChild(document.createTextNode(rel.note));

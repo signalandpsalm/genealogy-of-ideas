@@ -526,7 +526,7 @@
         tradition: "crypto",
         tagline: "Hash data in pairs up to a single root, and anyone can verify one item without the whole set.",
         summary:
-          "As a student Merkle had independently invented public-key agreement ('Merkle's puzzles'). His hash tree combines the cryptographic fingerprints of many items, pair by pair, into a single root, so that one item can be shown to belong to a large set with only a few hashes. Patented in 1979, it later became a building block of every blockchain, and of file-sharing and version-control systems.",
+          "As a student Merkle had independently invented public-key agreement ('Merkle's puzzles'). His hash tree combines the cryptographic fingerprints of many items, pair by pair, into a single root, so that one item can be shown to belong to a large set with only a few hashes. Set out in his 1979 thesis and patent application, it later became a building block of every blockchain, and of file-sharing and version-control systems.",
         repliesTo: [
           r("info-diffie-hellman", "Merkle's puzzles anticipated Diffie–Hellman, and his trees made hash-based signatures practical."),
         ],
@@ -642,7 +642,7 @@
         tradition: "compute",
         tagline: "Modern computers can do the planning Mises and Hayek said was impossible.",
         summary:
-          "Two Scottish economists, a computer scientist and an economist, revived computer planning after the Soviet collapse. They argued that with modern computing and labour-time accounting, a democratic planned economy could compute production targets efficiently, and that the calculation argument had depended on the technology of the 1920s and 40s. Their work feeds today's debates about planning with big data and AI.",
+          "Two Scottish authors, a computer scientist and an economist, revived computer planning after the Soviet collapse. They argued that with modern computing and labour-time accounting, a democratic planned economy could compute production targets efficiently, and that the calculation argument had depended on the technology of the 1920s and 40s. Their work feeds today's debates about planning with big data and AI.",
         repliesTo: [
           r("info-lange", "Revives Lange's computer planning with modern hardware."),
           r("info-glushkov-beer", "Learns from OGAS and Cybersyn, which they argue failed for political, not technical, reasons."),

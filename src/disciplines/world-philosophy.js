@@ -294,7 +294,7 @@
         year: "13th c. AD",
         era: "medieval-systems",
         tradition: "india",
-        tagline: "God, individual souls, and matter are fivefold and eternally distinct.",
+        tagline: "God, individual souls, and matter are eternally distinct, in five real differences.",
         summary:
           "Replies to both Śaṅkara and Rāmānuja by rejecting non-dualism altogether. Insists on five eternal real differences—between God, souls, and matter, and among souls and things—defending real difference as the basis of genuine worship.",
         repliesTo: [
@@ -630,7 +630,7 @@
         tradition: "china",
         tagline: "Absorbs Buddhism and Daoism into Confucianism: reality is li (principle) and qi (vital energy).",
         summary:
-          "Answers centuries of Buddhist and Daoist metaphysical dominance by constructing a comprehensive Confucian ontology of principle (li) and material force (qi), reached by 'investigating things' (gewu). Became the civil-service orthodoxy of China, Korea, and Japan for 700 years.",
+          "Answers centuries of Buddhist and Daoist metaphysical dominance by constructing a comprehensive Confucian ontology of principle (li) and material force (qi), reached by 'investigating things' (gewu). Became examination orthodoxy in China (1313–1905) and Korea, and official learning in Tokugawa Japan.",
         repliesTo: [
           {
             id: "world-chinese-buddhism",
@@ -829,7 +829,7 @@
         tradition: "japan",
         tagline: "Rejects imported Chinese rationalism (漢意) to recover native sensitivity — mono no aware.",
         summary:
-          "Replies to Chinese learning as a whole—Confucian moralizing and Neo-Confucian 'Chinese mind' (karagokoro)—by turning to Japan's earliest texts (Kojiki and The Tale of Genji). Celebrates mono no aware, the poignant emotional receptivity to fleeting things.",
+          "Replies to Chinese learning as a whole—Confucian moralizing and Neo-Confucian 'Chinese mind' (karagokoro)—by turning to Japan's own classics (the Kojiki and The Tale of Genji). Celebrates mono no aware, the poignant emotional receptivity to fleeting things.",
         repliesTo: [
           {
             id: "world-jinsai-sorai",
@@ -1053,7 +1053,7 @@
         tradition: "africa",
         tagline: "An Ethiopian rationalist contemporary with Descartes: test every religious dogma by natural reason.",
         summary:
-          "Written in a cave in Ethiopia during religious conflict, the Hatata rejects blind appeal to authority across Christian, Islamic, and Jewish disputes alike. Insists that God implanted natural reason equally in all humans—male and female—as the sole test of truth and justice.",
+          "Shaped by two years hiding in a cave during religious persecution, the Hatata rejects blind appeal to authority across Christian, Islamic, and Jewish disputes alike. Insists that God implanted natural reason equally in all humans—male and female—as the sole test of truth and justice.",
         repliesToExternal: ["Sectarian religious dogmatism"],
         repliesTo: [],
       },

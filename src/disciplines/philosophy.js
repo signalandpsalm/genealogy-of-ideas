@@ -409,7 +409,7 @@
           },
           {
             id: "phil-plato",
-            note: "Carneades turns Plato's Academy skeptical by reviving Socratic questioning against dogmatic systems.",
+            note: "Carneades extends the Academy's skeptical turn, begun by Arcesilaus, reviving Socratic questioning against dogmatic systems.",
             cross: true,
           },
         ],
@@ -684,11 +684,11 @@
         tradition: "faith",
         tagline: "Faith seeking understanding: God is 'that than which nothing greater can be conceived.'",
         summary:
-          "Rooted in Augustine's motto 'faith seeking understanding.' Formulates the famous ontological argument: even the Fool understands the concept of a maximally great being, and since existing in reality is greater than existing only in the mind, God must exist.",
+          "Recasts Augustine's 'believe in order to understand' as 'faith seeking understanding.' Formulates the famous ontological argument: even the Fool understands the concept of a maximally great being, and since existing in reality is greater than existing only in the mind, God must exist.",
         repliesTo: [
           {
             id: "phil-augustine",
-            note: "Carries forward Augustine's 'faith seeking understanding' using pure conceptual analysis.",
+            note: "Carries forward Augustine's 'believe in order to understand' using pure conceptual analysis.",
             cross: false,
           },
         ],
@@ -721,7 +721,7 @@
         tradition: "faith",
         tagline: "Faith and reason agree; rejects Anselm and proves God from the world via the Five Ways.",
         summary:
-          "Answers Averroes's 'double truth' worry and baptizes the newly recovered Aristotle inside Catholic theology. Grace perfects nature rather than destroying it; rejecting Anselm's purely conceptual proof, Aquinas argues from motion, causality, and contingency in the world.",
+          "Answers the Latin Averroists' alleged 'double truth' and baptizes the newly recovered Aristotle inside Catholic theology. Grace perfects nature rather than destroying it; rejecting Anselm's purely conceptual proof, Aquinas argues from motion, causality, and contingency in the world.",
         repliesTo: [
           {
             id: "phil-averroes",
@@ -1103,7 +1103,7 @@
         tradition: "reason",
         tagline: "Nature is not merely posited by the Ego; nature and spirit are one Absolute.",
         summary:
-          "Replies to Fichte's reduction of nature to a mere obstacle ('Not-I') for human striving. Argues that nature itself is 'slumbering spirit' and spirit is 'nature become conscious'—both expressions of a single underlying Absolute.",
+          "Replies to Fichte's reduction of nature to a mere obstacle ('Not-I') for human striving. Argues that nature itself is unconscious spirit and spirit is nature become conscious—both expressions of a single underlying Absolute.",
         repliesTo: [
           {
             id: "phil-fichte",
@@ -1213,7 +1213,7 @@
         era: "germans",
         universalEra: "radical-19c",
         tradition: "nature",
-        tagline: "'Philosophers have only interpreted the world; the point is to change it.'",
+        tagline: "'The philosophers have only interpreted the world … the point is to change it.'",
         summary:
           "Replies to both Hegel's idealism and Feuerbach's merely contemplative materialism. Transforms Hegelian dialectic into historical materialism rooted in labor and class struggle—famously declaring in the 11th Thesis on Feuerbach that philosophy must transform material reality.",
         repliesTo: [

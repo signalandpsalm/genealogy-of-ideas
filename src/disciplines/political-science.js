@@ -199,7 +199,7 @@
         tradition: "beyond",
         tagline: "Govern by virtue and ritual, not by laws and punishments; first rectify the names.",
         summary:
-          "The root of the Chinese political tradition, separate from Jerusalem and Athens. Lead the people with laws and punishments and they will stay out of trouble but feel no shame; lead them with virtue and ritual and they will correct themselves (2.3). Asked what he would do first in government, Confucius answers 'rectify the names' (13.3): let the ruler be a ruler, the minister a minister, the father a father. Rule rests on moral example and the people's trust.",
+          "The root of the Chinese political tradition, separate from Jerusalem and Athens. Lead the people with laws and punishments and they will stay out of trouble but feel no shame; lead them with virtue and ritual and they will correct themselves (2.3). Asked what he would do first in government, Confucius answers 'rectify the names' (13.3); elsewhere: let the ruler be a ruler, the minister a minister, the father a father (12.11). Rule rests on moral example and the people's trust.",
         repliesTo: [],
       },
       {
@@ -560,11 +560,11 @@
         tradition: "jerusalem",
         tagline: "Kings inherit Adam's God-given patriarchal rule from Genesis.",
         summary:
-          "Defends the divine right of kings against Hobbes and natural-freedom consent theorists. Argues from Genesis that no one is born free: all political authority descends directly from Adam's absolute fatherly dominion over his children.",
+          "Written before the Civil War and published in 1680. Defends the divine right of kings against natural-freedom consent theorists such as Bellarmine and Suárez; his Observations (1652) later turned the attack on Hobbes. Argues from Genesis that no one is born free: all political authority descends directly from Adam's absolute fatherly dominion over his children.",
         repliesTo: [
           {
             id: "hobbes-leviathan",
-            note: "Rejects Hobbes's premise that humans are naturally equal and create sovereignty by contract.",
+            note: "His Observations on Hobbes (1652) reject the premise that humans are naturally equal and create sovereignty by contract.",
           },
           {
             id: "bible",
@@ -1081,7 +1081,7 @@
           },
           {
             id: "bible",
-            note: "Explicitly links modern sovereignty to theology: 'All significant concepts of the modern state are secularized theological concepts.'",
+            note: "Explicitly links modern sovereignty to theology: 'All significant concepts of the modern theory of the state are secularized theological concepts.'",
             cross: true,
           },
           {

@@ -110,7 +110,7 @@
         year: "1625",
         era: "roots",
         tradition: "rights",
-        tagline: "Natural law would hold 'even if God did not exist'.",
+        tagline: "Natural law would hold even if there were no God.",
         summary:
           "Writing during the Thirty Years' War, the Dutch jurist built a law of nations on natural rights that bind all peoples whatever their religion. In a famous hypothetical he said natural law would keep its force even if we conceded, which would be wicked, that there is no God. His idea of a right as a faculty a person has passed through Pufendorf to Locke.",
         repliesTo: [
@@ -298,7 +298,7 @@
         repliesTo: [
           {
             id: "lib-jefferson-paine",
-            note: "Takes the Jeffersonian motto 'governs least' one step further: 'governs not at all'.",
+            note: "Takes the motto 'governs least', often wrongly credited to Jefferson, one step further: 'governs not at all'.",
           },
           {
             id: "lib-warren",

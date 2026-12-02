@@ -652,7 +652,7 @@
         era: "soc-functional-structural",
         universalEra: "twentieth-century",
         tradition: "global-contemporary",
-        tagline: "Contrast Western 'organizational' ties with China's 'differential mode of association' (chaxugeju).",
+        tagline: "Contrasts Western 'organizational' ties with China's 'differential mode of association' (chaxugeju).",
         summary:
           "Trained under Malinowski and Park, Fei modeled rural Chinese social structure as concentric ripples radiating from each ego rather than bounded Western voluntary groups.",
         repliesTo: [
@@ -984,7 +984,7 @@
         tradition: "classical-sociology",
         tagline: "Society consists not of human beings, but of autopoietic communications across differentiated subsystems.",
         summary:
-          "Debating Habermas, Luhmann radikalized systems theory by modeling law, economy, science, and politics as self-referential communication networks without a central steering subject.",
+          "Debating Habermas, Luhmann radicalized systems theory by modeling law, economy, science, and politics as self-referential communication networks without a central steering subject.",
         repliesTo: [
           {
             id: "soc-parsons",

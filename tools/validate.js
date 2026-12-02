@@ -13,6 +13,8 @@ const path = require("path");
 const vm = require("vm");
 
 const root = path.resolve(__dirname, "..");
+// Optional `kind` on a reply or link; the app labels each one in the detail panel.
+const LINK_KINDS = ["borrowing", "inheritance", "parallel", "development", "reception"];
 const errors = [];
 const warnings = [];
 const err = (m) => errors.push(m);
@@ -95,6 +97,7 @@ for (const d of D) {
       if (!p) { err(w + ": replies to unknown id '" + r.id + "'"); continue; }
       if (r.id === b.id) err(w + ": replies to itself");
       if (!r.note) warn(w + ": reply to " + r.id + " has no note");
+      if (r.kind !== undefined && !LINK_KINDS.includes(r.kind)) err(w + ": reply to " + r.id + " has unknown kind '" + r.kind + "' (use " + LINK_KINDS.join(", ") + ")");
       if (eraIdx(p) > eraIdx(b)) err(w + ": replies to " + r.id + ", which is in a later era of this subject");
       if (uRank.get(ue(p)) > uRank.get(ue(b))) err(w + ": replies to " + r.id + ", which is later on the shared timeline");
     }
@@ -116,6 +119,7 @@ for (const l of L) {
   if (!a || !b) { err("link " + k + ": unknown id"); continue; }
   if (a.d === b.d) err("link " + k + ": both ends are in [" + a.d + "]; use repliesTo instead");
   if (!l.note) warn("link " + k + ": no note");
+  if (l.kind !== undefined && !LINK_KINDS.includes(l.kind)) err("link " + k + ": unknown kind '" + l.kind + "'");
   const diff = uRank.get(b.ue) - uRank.get(a.ue);
   if (diff < 0) err("link " + k + ": points backwards in time (" + a.ue + " -> " + b.ue + ")");
   if (typeof l.cross !== "boolean") warn("link " + k + ": no boolean 'cross' flag");

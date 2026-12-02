@@ -851,6 +851,44 @@ body {
   border-top-style: dashed;
 }
 
+/* Parallels (similar stories with no demonstrated connection) are dotted, so they
+   never look like the dashed long-range links or bridges. */
+.edge--parallel {
+  stroke-dasharray: 1.5 4.5;
+  stroke-linecap: round;
+}
+
+.line-sample--parallel {
+  border-top-style: dotted;
+}
+
+.link-kind-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: help;
+}
+
+.link-kind-tag--borrowing {
+  border-color: #d97706;
+  color: #b45309;
+}
+
+.link-kind-tag--inheritance {
+  border-color: #0d9488;
+  color: #0f766e;
+}
+
+.link-kind-tag--parallel {
+  border-style: dotted;
+}
+
 /* Slide-Over Inspector Drawer */
 .inspector {
   position: fixed;
@@ -1473,6 +1511,16 @@ body {
   .cross-science-tag {
     background: #271b44;
     color: #c4b5fd;
+  }
+
+  .link-kind-tag--borrowing {
+    border-color: #b45309;
+    color: #fbbf24;
+  }
+
+  .link-kind-tag--inheritance {
+    border-color: #0f766e;
+    color: #5eead4;
   }
 
   /* Tradition colours are tuned for light paper; lift them for dark surfaces */
