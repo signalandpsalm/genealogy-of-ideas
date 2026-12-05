@@ -98,6 +98,10 @@
     showCore: false,
     pathIds: null, // a chain from the Path Finder, highlighted in ALL
     dashboardOpen: false,
+    inspectorOpen: false,
+    inspectorCompact: false,
+    inspectorPos: null,
+    miniMenuBookId: null,
   };
 
   var graph = null;
@@ -134,7 +138,9 @@
     canvas: document.getElementById("tree-canvas"),
     svg: document.getElementById("tree-edges"),
     erasContainer: document.getElementById("tree-eras"),
+    inspectorBackdrop: document.getElementById("inspector-backdrop"),
     inspector: document.getElementById("inspector"),
+    cardMiniMenu: document.getElementById("card-mini-menu"),
     searchInput: document.getElementById("search-input"),
     traditionFilters: document.getElementById("tradition-filters"),
     eraJump: document.getElementById("era-jump"),
@@ -914,11 +920,44 @@
     card.appendChild(authorEl);
     card.appendChild(titleEl);
 
-    card.addEventListener("click", function () {
+    card.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (state.inspectorOpen && state.inspectorCompact) {
+        state.selectedId = book.id;
+        updateHighlights();
+        renderInspector();
+        return;
+      }
+      if (state.selectedId === book.id && els.cardMiniMenu && !els.cardMiniMenu.hidden) {
+        state.selectedId = null;
+        closeCardMiniMenu();
+        updateHighlights();
+        syncHashToState();
+        return;
+      }
+      state.selectedId = book.id;
+      updateHighlights();
+      syncHashToState();
+      var point = e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : null;
+      openCardMiniMenu(book.id, point);
+    });
+
+    card.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeCardMiniMenu();
       state.selectedId = state.selectedId === book.id ? null : book.id;
       updateHighlights();
-      renderInspector();
-      if (state.selectedId === book.id) focusInspector();
+      if (state.inspectorOpen) {
+        renderInspector();
+      } else {
+        syncHashToState();
+      }
+    });
+
+    card.addEventListener("dblclick", function (e) {
+      e.stopPropagation();
+      openInspector(book.id, false);
     });
 
     card.addEventListener("mouseenter", function () {
@@ -1744,19 +1783,261 @@
     return rootNames.length > 0 ? rootNames.join(" + ") : "Independent";
   }
 
-  function selectAndScrollTo(bookId) {
+  function selectAndScrollTo(bookId, openPopup) {
     if (!graph.byId.has(bookId)) return;
     state.selectedId = bookId;
+    if (openPopup) state.inspectorOpen = true;
     updateHighlights();
-    renderInspector();
-    focusInspector();
+    syncHashToState();
     var card = cardElements.get(bookId);
     if (card) {
       card.scrollIntoView({ behavior: scrollBehavior(), block: "center", inline: "center" });
     }
+    if (state.inspectorOpen) {
+      renderInspector();
+      focusInspector();
+    } else {
+      requestAnimationFrame(function () {
+        openCardMiniMenu(bookId, null);
+      });
+    }
   }
 
-  // Move keyboard focus into the drawer when it opens, so Tab continues there.
+  function closeCardMiniMenu() {
+    if (!els.cardMiniMenu) return;
+    els.cardMiniMenu.hidden = true;
+    els.cardMiniMenu.innerHTML = "";
+    state.miniMenuBookId = null;
+  }
+
+  function openCardMiniMenu(bookId, anchorPoint) {
+    if (!els.cardMiniMenu || !graph || !graph.byId.has(bookId)) return;
+    var book = graph.byId.get(bookId);
+    state.miniMenuBookId = bookId;
+    els.cardMiniMenu.innerHTML = "";
+
+    var head = document.createElement("div");
+    head.className = "mini-menu-head";
+    var titleEl = document.createElement("div");
+    titleEl.className = "mini-menu-title";
+    titleEl.textContent = book.title;
+    var metaEl = document.createElement("div");
+    metaEl.className = "mini-menu-meta";
+    metaEl.textContent = book.author + " · " + book.year;
+    head.appendChild(titleEl);
+    head.appendChild(metaEl);
+    els.cardMiniMenu.appendChild(head);
+
+    function addMenuBtn(label, extraClass, onClick) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mini-menu-item" + (extraClass ? " " + extraClass : "");
+      btn.textContent = label;
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        onClick(btn);
+      });
+      els.cardMiniMenu.appendChild(btn);
+      return btn;
+    }
+
+    addMenuBtn("Open Details (90% popup)", "mini-menu-item--primary", function () {
+      openInspector(book.id, false);
+    });
+
+    addMenuBtn("Open Compact Window", "", function () {
+      openInspector(book.id, true);
+    });
+
+    addMenuBtn(
+      state.lineageMode === "full" ? "Show Direct Replies Only" : "Show Full Lineage Path",
+      "",
+      function (btn) {
+        state.lineageMode = state.lineageMode === "full" ? "direct" : "full";
+        els.modeDirect.classList.toggle("is-active", state.lineageMode === "direct");
+        els.modeFull.classList.toggle("is-active", state.lineageMode === "full");
+        updateViewMenuBadge();
+        updateHighlights();
+        btn.textContent =
+          state.lineageMode === "full" ? "Show Direct Replies Only" : "Show Full Lineage Path";
+      }
+    );
+
+    addMenuBtn("Find a path from here…", "", function () {
+      closeCardMiniMenu();
+      openPathFinder(book.id);
+    });
+
+    addMenuBtn("Copy link", "", function (btn) {
+      var url = entryUrl(state.disciplineId, book.id);
+      copyText(url, function (ok) {
+        if (ok) btn.textContent = "Link copied ✓";
+        else window.prompt("Copy this link:", url);
+      });
+    });
+
+    var sep1 = document.createElement("div");
+    sep1.className = "mini-menu-sep";
+    els.cardMiniMenu.appendChild(sep1);
+
+    var prog = getBookProgress(book.id);
+    var statusRow = document.createElement("div");
+    statusRow.className = "mini-menu-status";
+    ["unread", "reading", "read"].forEach(function (st) {
+      var sBtn = document.createElement("button");
+      sBtn.type = "button";
+      sBtn.className = "mini-status-btn" + (prog.status === st ? " is-active" : "");
+      sBtn.textContent = st.charAt(0).toUpperCase() + st.slice(1);
+      sBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setBookProgress(book.id, { status: st });
+        updateCardStatusIndicator(book.id, st);
+        updateProgressBar();
+        renderDisciplineTabs();
+        updateHighlights();
+        Array.prototype.forEach.call(statusRow.children, function (el) {
+          el.classList.toggle("is-active", el === sBtn);
+        });
+        if (state.inspectorOpen) renderInspector();
+      });
+      statusRow.appendChild(sBtn);
+    });
+    els.cardMiniMenu.appendChild(statusRow);
+
+    var sep2 = document.createElement("div");
+    sep2.className = "mini-menu-sep";
+    els.cardMiniMenu.appendChild(sep2);
+
+    addMenuBtn("Clear selection", "", function () {
+      state.selectedId = null;
+      state.inspectorOpen = false;
+      closeCardMiniMenu();
+      updateHighlights();
+      renderInspector();
+    });
+
+    els.cardMiniMenu.hidden = false;
+
+    var menuRect = els.cardMiniMenu.getBoundingClientRect();
+    var mw = menuRect.width || 256;
+    var mh = menuRect.height || 260;
+    var x;
+    var y;
+    if (anchorPoint) {
+      x = anchorPoint.x + 8;
+      y = anchorPoint.y + 8;
+    } else {
+      var card = cardElements.get(book.id);
+      if (card) {
+        var r = card.getBoundingClientRect();
+        x = r.right + 10;
+        if (x + mw > window.innerWidth - 12) {
+          x = r.left - mw - 10;
+        }
+        if (x < 12) {
+          x = r.left;
+        }
+        y = r.top;
+      } else {
+        x = (window.innerWidth - mw) / 2;
+        y = (window.innerHeight - mh) / 2;
+      }
+    }
+    x = Math.max(10, Math.min(x, window.innerWidth - mw - 10));
+    y = Math.max(10, Math.min(y, window.innerHeight - mh - 10));
+    els.cardMiniMenu.style.left = Math.round(x) + "px";
+    els.cardMiniMenu.style.top = Math.round(y) + "px";
+  }
+
+  function applyInspectorWindowPosition() {
+    var container = els.inspector;
+    if (!container) return;
+    if (!state.inspectorCompact) {
+      container.style.left = "";
+      container.style.top = "";
+      container.style.width = "";
+      container.style.height = "";
+      return;
+    }
+    var w = Math.min(400, Math.round(window.innerWidth * 0.92));
+    var h = Math.min(520, Math.round(window.innerHeight * 0.78));
+    if (!state.inspectorPos) {
+      state.inspectorPos = {
+        left: Math.max(16, window.innerWidth - w - 24),
+        top: Math.max(64, window.innerHeight - h - 24),
+      };
+    }
+    var left = Math.max(8, Math.min(state.inspectorPos.left, window.innerWidth - 120));
+    var top = Math.max(8, Math.min(state.inspectorPos.top, window.innerHeight - 60));
+    state.inspectorPos = { left: left, top: top };
+    container.style.left = Math.round(left) + "px";
+    container.style.top = Math.round(top) + "px";
+  }
+
+  function setInspectorCompact(compact) {
+    state.inspectorCompact = Boolean(compact);
+    if (!state.inspectorCompact) {
+      state.inspectorPos = null;
+    }
+    renderInspector();
+  }
+
+  function openInspector(bookId, compact) {
+    if (!graph || !graph.byId.has(bookId)) return;
+    closeCardMiniMenu();
+    state.selectedId = bookId;
+    state.inspectorOpen = true;
+    state.inspectorCompact = Boolean(compact);
+    updateHighlights();
+    renderInspector();
+    focusInspector();
+  }
+
+  function attachInspectorDrag(winbar) {
+    if (!winbar) return;
+    winbar.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      if (e.target.closest("button")) return;
+      e.preventDefault();
+      var container = els.inspector;
+      if (!state.inspectorCompact) {
+        var w = Math.min(400, Math.round(window.innerWidth * 0.92));
+        state.inspectorCompact = true;
+        state.inspectorPos = {
+          left: Math.max(8, Math.min(e.clientX - w / 2, window.innerWidth - w - 8)),
+          top: Math.max(8, e.clientY - 18),
+        };
+        container.classList.add("is-compact");
+        if (els.inspectorBackdrop) els.inspectorBackdrop.hidden = true;
+        applyInspectorWindowPosition();
+        var sizeBtn = container.querySelector(".inspector-size-btn");
+        if (sizeBtn) sizeBtn.textContent = "⤢ Expand 90%";
+      }
+      var rect = container.getBoundingClientRect();
+      var offsetX = e.clientX - rect.left;
+      var offsetY = e.clientY - rect.top;
+      container.classList.add("is-dragging");
+
+      function onMove(ev) {
+        var nextLeft = Math.max(8, Math.min(ev.clientX - offsetX, window.innerWidth - 100));
+        var nextTop = Math.max(8, Math.min(ev.clientY - offsetY, window.innerHeight - 48));
+        state.inspectorPos = { left: nextLeft, top: nextTop };
+        container.style.left = Math.round(nextLeft) + "px";
+        container.style.top = Math.round(nextTop) + "px";
+      }
+
+      function onUp() {
+        container.classList.remove("is-dragging");
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      }
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    });
+  }
+
+  // Move keyboard focus into the window when it opens, so Tab continues there.
   function focusInspector() {
     var title = els.inspector.querySelector(".inspector-title");
     if (title) {
@@ -1768,15 +2049,19 @@
     }
   }
 
-  function closeInspector() {
-    if (!state.selectedId) return;
+  function closeInspector(clearSelection) {
+    if (!state.inspectorOpen && (!clearSelection || !state.selectedId)) return;
     var closingId = state.selectedId;
     var focusWasInside = els.inspector.contains(document.activeElement);
-    state.selectedId = null;
+    state.inspectorOpen = false;
+    if (clearSelection) {
+      state.selectedId = null;
+      closeCardMiniMenu();
+    }
     updateHighlights();
     renderInspector();
-    // Hand focus back to the card the drawer was opened from.
-    if (focusWasInside) {
+    // Hand focus back to the card the window was opened from.
+    if (focusWasInside && closingId) {
       var card = cardElements.get(closingId);
       if (card) {
         try {
@@ -1973,21 +2258,81 @@
     var container = els.inspector;
     container.innerHTML = "";
 
-    var book = state.selectedId ? graph.byId.get(state.selectedId) : null;
+    var book = state.inspectorOpen && state.selectedId ? graph.byId.get(state.selectedId) : null;
     if (!book) {
-      container.classList.remove("is-open");
+      container.classList.remove("is-open", "is-compact");
       container.setAttribute("aria-hidden", "true");
+      if (els.inspectorBackdrop) els.inspectorBackdrop.hidden = true;
       if (els.workspace) els.workspace.classList.remove("has-inspector");
       syncHashToState();
-      scheduleEdgeRedraw();
       return;
     }
     syncHashToState();
 
     container.classList.add("is-open");
+    container.classList.toggle("is-compact", state.inspectorCompact);
     container.setAttribute("aria-hidden", "false");
-    if (els.workspace) els.workspace.classList.add("has-inspector");
-    scheduleEdgeRedraw();
+    if (els.inspectorBackdrop) {
+      els.inspectorBackdrop.hidden = state.inspectorCompact;
+    }
+    applyInspectorWindowPosition();
+
+    var winbar = document.createElement("div");
+    winbar.className = "inspector-winbar";
+    var winLeft = document.createElement("div");
+    winLeft.className = "inspector-winbar-left";
+    var grip = document.createElement("span");
+    grip.className = "inspector-grip";
+    grip.setAttribute("aria-hidden", "true");
+    grip.textContent = "⋮⋮";
+    var winLabel = document.createElement("span");
+    winLabel.className = "inspector-win-label";
+    winLabel.textContent = state.inspectorCompact
+      ? "Compact Window (drag to move · corner to resize)"
+      : book.title + " · Drag bar to pop out small";
+    winLeft.appendChild(grip);
+    winLeft.appendChild(winLabel);
+
+    var winActions = document.createElement("div");
+    winActions.className = "inspector-winbar-actions";
+
+    var sizeBtn = document.createElement("button");
+    sizeBtn.type = "button";
+    sizeBtn.className = "btn-secondary inspector-size-btn";
+    sizeBtn.textContent = state.inspectorCompact ? "⤢ Expand 90%" : "⤡ Compact";
+    sizeBtn.title = state.inspectorCompact
+      ? "Expand back to 90% popup"
+      : "Shrink into a small draggable window";
+    sizeBtn.addEventListener("click", function () {
+      setInspectorCompact(!state.inspectorCompact);
+    });
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "inspector-close";
+    closeBtn.setAttribute("aria-label", "Close details panel");
+    closeBtn.textContent = "✕";
+    closeBtn.addEventListener("click", function () {
+      closeInspector(false);
+    });
+
+    winActions.appendChild(sizeBtn);
+    winActions.appendChild(closeBtn);
+    winbar.appendChild(winLeft);
+    winbar.appendChild(winActions);
+    attachInspectorDrag(winbar);
+    container.appendChild(winbar);
+
+    var scrollWrap = document.createElement("div");
+    scrollWrap.className = "inspector-scroll";
+
+    var grid = document.createElement("div");
+    grid.className = "inspector-grid";
+
+    var leftCol = document.createElement("div");
+    leftCol.className = "inspector-col";
+    var rightCol = document.createElement("div");
+    rightCol.className = "inspector-col";
 
     var eraObj = (graph.discipline.eras || []).find(function (e) {
       return e.id === book.era;
@@ -2009,16 +2354,7 @@
 
     kicker.appendChild(tradBadge);
     kicker.appendChild(eraSpan);
-
-    var closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "inspector-close";
-    closeBtn.setAttribute("aria-label", "Close details panel");
-    closeBtn.textContent = "✕";
-    closeBtn.addEventListener("click", closeInspector);
-
     topbar.appendChild(kicker);
-    topbar.appendChild(closeBtn);
 
     var titleEl = document.createElement("h2");
     titleEl.className = "inspector-title";
@@ -2059,17 +2395,18 @@
     pathBtn.textContent = "Find a path from here";
     pathBtn.title = "Find the chain of replies between this entry and another one, in any subject";
     pathBtn.addEventListener("click", function () {
+      closeInspector(false);
       openPathFinder(book.id);
     });
 
     actions.appendChild(copyBtn);
     actions.appendChild(pathBtn);
 
-    container.appendChild(topbar);
-    container.appendChild(titleEl);
-    container.appendChild(authorEl);
-    container.appendChild(actions);
-    container.appendChild(summaryEl);
+    leftCol.appendChild(topbar);
+    leftCol.appendChild(titleEl);
+    leftCol.appendChild(authorEl);
+    leftCol.appendChild(actions);
+    leftCol.appendChild(summaryEl);
 
     var trackerSec = document.createElement("div");
     trackerSec.className = "inspector-section";
@@ -2121,9 +2458,9 @@
 
     trackerSec.appendChild(textarea);
     trackerSec.appendChild(savedHint);
-    container.appendChild(trackerSec);
+    leftCol.appendChild(trackerSec);
 
-    container.appendChild(
+    rightCol.appendChild(
       renderRelationSection("Replies to", graph.parents.get(book.id) || [])
     );
 
@@ -2143,16 +2480,16 @@
         extChips.appendChild(chip);
       });
       extSec.appendChild(extChips);
-      container.appendChild(extSec);
+      rightCol.appendChild(extSec);
     }
 
-    container.appendChild(
+    rightCol.appendChild(
       renderRelationSection("Replied to by", graph.children.get(book.id) || [])
     );
 
     if (state.disciplineId !== "all") {
       var crossSec = renderCrossScienceInspectorSection(book);
-      if (crossSec) container.appendChild(crossSec);
+      if (crossSec) rightCol.appendChild(crossSec);
     }
 
     if (book.isCustom) {
@@ -2168,8 +2505,13 @@
         );
         if (ok) removeCustomBook(book.id);
       });
-      container.appendChild(delBtn);
+      leftCol.appendChild(delBtn);
     }
+
+    grid.appendChild(leftCol);
+    grid.appendChild(rightCol);
+    scrollWrap.appendChild(grid);
+    container.appendChild(scrollWrap);
   }
 
   function updateCardStatusIndicator(bookId, status) {
@@ -2736,10 +3078,12 @@
   // opts.pathIds: a Path Finder chain to keep highlighted in the new view.
   function switchDiscipline(disciplineId, selectBookId, opts) {
     if (state.dashboardOpen) setDashboardOpen(false);
+    closeCardMiniMenu();
     var targetId = isValidViewId(disciplineId) ? disciplineId : DISCIPLINES[0].id;
     state.disciplineId = targetId;
 
     state.selectedId = selectBookId || null;
+    state.inspectorOpen = Boolean(selectBookId);
     state.pathIds = (opts && opts.pathIds) || null;
     state.hoveredId = null;
     state.search = "";
@@ -4283,7 +4627,21 @@
       ) {
         setSubjectMenuOpen(false);
       }
+      if (
+        els.cardMiniMenu &&
+        !els.cardMiniMenu.hidden &&
+        !els.cardMiniMenu.contains(e.target) &&
+        !e.target.closest(".book-card")
+      ) {
+        closeCardMiniMenu();
+      }
     });
+
+    if (els.inspectorBackdrop) {
+      els.inspectorBackdrop.addEventListener("click", function () {
+        closeInspector(false);
+      });
+    }
 
     if (els.subjectMenuSearch) {
       els.subjectMenuSearch.addEventListener("input", renderSubjectMenuPopover);
@@ -4326,6 +4684,10 @@
       if (e.key === "Escape") {
         if (!els.viewMenuPopover.hidden) setViewMenuOpen(false);
         if (els.subjectMenuPopover && !els.subjectMenuPopover.hidden) setSubjectMenuOpen(false);
+        if (els.cardMiniMenu && !els.cardMiniMenu.hidden) {
+          closeCardMiniMenu();
+          return;
+        }
         if (els.appShell && els.appShell.classList.contains("is-sidebar-mobile-open")) {
           closeMobileSidebar();
         }
@@ -4334,8 +4696,10 @@
           (els.indexDialog && els.indexDialog.open) ||
           (els.pathDialog && els.pathDialog.open);
         if (dialogOpen) return;
-        if (state.selectedId) {
-          closeInspector();
+        if (state.inspectorOpen) {
+          closeInspector(false);
+        } else if (state.selectedId) {
+          closeInspector(true);
         } else if (state.pathIds) {
           clearPath();
         }
@@ -4374,13 +4738,15 @@
     }
 
     els.canvas.addEventListener("click", function (e) {
-      if (state.selectedId && !e.target.closest(".book-card")) {
-        closeInspector();
+      if ((state.selectedId || (els.cardMiniMenu && !els.cardMiniMenu.hidden)) && !e.target.closest(".book-card")) {
+        closeCardMiniMenu();
+        closeInspector(true);
       }
     });
 
     els.clearSelection.addEventListener("click", function () {
-      closeInspector();
+      closeCardMiniMenu();
+      closeInspector(true);
       clearPath();
     });
 
@@ -4520,9 +4886,9 @@
       if (target.view !== state.disciplineId) {
         switchDiscipline(target.view, target.entry);
       } else if (target.entry && target.entry !== state.selectedId && graph.byId.has(target.entry)) {
-        selectAndScrollTo(target.entry);
-      } else if (!target.entry && state.selectedId) {
-        closeInspector();
+        selectAndScrollTo(target.entry, true);
+      } else if (!target.entry && (state.selectedId || state.inspectorOpen)) {
+        closeInspector(true);
       }
     });
 
