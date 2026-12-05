@@ -2770,5 +2770,183 @@
       note: "Attention-based Transformer engineering directly powered AlphaFold's protein-structure breakthroughs.",
       cross: false,
     },
+
+    // === SCIENCE FICTION (BOOKS) BRIDGES (14) ===
+    {
+      from: "sci-kepler",
+      to: "sf-kepler",
+      note: "Kepler paired Astronomia Nova's orbital mechanics with Somnium, turning Copernican astronomy into the first hard-science lunar voyage.",
+      cross: false,
+    },
+    {
+      from: "acc-frankenstein",
+      to: "sf-shelley",
+      note: "Mary Shelley's Frankenstein stands at the root of both technological critique and modern science fiction.",
+      cross: false,
+    },
+    {
+      from: "sci-darwin-wallace",
+      to: "sf-wells",
+      note: "Darwinian natural selection and deep time directly shaped H. G. Wells's Eloi/Morlocks and Martian evolutionary dread.",
+      cross: false,
+    },
+    {
+      from: "acc-butler",
+      to: "sf-capek",
+      note: "Samuel Butler's 'Darwin Among the Machines' anticipated Karel Čapek's fear of engineered labor overtaking its creators.",
+      cross: false,
+    },
+    {
+      from: "sf-huxley",
+      to: "anti-dystopias",
+      note: "Brave New World anchors both literary dystopian SF and the 20th-century warning against painless totalitarianism.",
+      cross: false,
+    },
+    {
+      from: "sf-orwell",
+      to: "anti-dystopias",
+      note: "Nineteen Eighty-Four connects SF dystopia directly to political analysis of totalitarian surveillance.",
+      cross: false,
+    },
+    {
+      from: "phil-descartes",
+      to: "sf-pkd",
+      note: "Descartes's evil-demon skepticism becomes Philip K. Dick's signature premise of simulated memories and rigged worlds.",
+      cross: true,
+    },
+    {
+      from: "soc-geertz",
+      to: "sf-le-guin-left-hand",
+      note: "Geertzian interpretive anthropology parallels Ursula K. Le Guin's ethnographic approach to alien societies.",
+      cross: false,
+    },
+    {
+      from: "sf-heinlein-moon",
+      to: "lib-nozick",
+      note: "Heinlein's lunar frontier anarcho-capitalism resonates with Nozick's minimal-state thought experiments.",
+      cross: false,
+    },
+    {
+      from: "media-mcluhan",
+      to: "sf-gibson",
+      note: "McLuhan's 'global village' and electronic nervous system set the conceptual stage for Gibson's cyberspace.",
+      cross: false,
+    },
+    {
+      from: "sf-vinge",
+      to: "acc-vinge",
+      note: "Vernor Vinge dramatized his own Technological Singularity thesis inside A Fire Upon the Deep.",
+      cross: false,
+    },
+    {
+      from: "lit-borges",
+      to: "sf-ted-chiang",
+      note: "Borges's metaphysical fictions directly inspire Ted Chiang's crystalline philosophical SF stories.",
+      cross: false,
+    },
+    {
+      from: "econ-game-theory",
+      to: "sf-liu-cixin",
+      note: "Liu Cixin's Dark Forest theory applies Nash-equilibrium deterrence and asymmetric distrust to interstellar contact.",
+      cross: false,
+    },
+    {
+      from: "sf-liu-cixin",
+      to: "lit-liu-cixin",
+      note: "The Three-Body Problem stands simultaneously as global hard-SF milestone and modern Chinese literary landmark.",
+      cross: false,
+    },
+
+    // === ROMANTICISM & URBAN ALIENATION BRIDGES (15) ===
+    {
+      from: "phil-rousseau",
+      to: "rom-rousseau",
+      note: "Rousseau's critique of artificial civilization grounds both his philosophy and Romantic solitary interiority.",
+      cross: false,
+    },
+    {
+      from: "lit-goethe",
+      to: "rom-goethe",
+      note: "The Sorrows of Young Werther stands in both literary aesthetics and the genealogy of modern romantic alienation.",
+      cross: false,
+    },
+    {
+      from: "lit-wordsworth-coleridge",
+      to: "rom-wordsworth",
+      note: "Lyrical Ballads bridges Romantic poetics and the critique of industrial 'getting and spending.'",
+      cross: false,
+    },
+    {
+      from: "acc-frankenstein",
+      to: "rom-shelley",
+      note: "Mary Shelley's Creature exposes both industrial Prometheanism and the agony of total social rejection.",
+      cross: false,
+    },
+    {
+      from: "phil-kierkegaard",
+      to: "rom-kierkegaard",
+      note: "Kierkegaard's existential philosophy directly dissects Romantic aestheticism and prescribes concrete commitment.",
+      cross: false,
+    },
+    {
+      from: "lit-balzac-flaubert",
+      to: "rom-flaubert",
+      note: "Madame Bovary bridges realist literary form and the critique of mass-printed Romantic illusions.",
+      cross: false,
+    },
+    {
+      from: "lit-baudelaire",
+      to: "rom-baudelaire",
+      note: "Baudelaire's flâneur and urban spleen bridge modernist aesthetics and the lived phenomenology of the metropolis.",
+      cross: false,
+    },
+    {
+      from: "acc-dostoevsky",
+      to: "rom-underground",
+      note: "Notes from Underground confronts both rationalist utopias and the bitter afterlife of the 1848 Petersburg dreamer.",
+      cross: false,
+    },
+    {
+      from: "lit-dostoevsky",
+      to: "rom-karamazov-active-love",
+      note: "The Brothers Karamazov's 'active love' is Dostoevsky's own direct reply to his White Nights dreamer and Underground Man.",
+      cross: false,
+    },
+    {
+      from: "soc-simmel",
+      to: "rom-simmel",
+      note: "Simmel's 'Metropolis and Mental Life' supplies the core sociological diagnosis of urban sensory overload and the blasé shell.",
+      cross: false,
+    },
+    {
+      from: "lit-kafka",
+      to: "rom-kafka",
+      note: "Kafka's clerks and trials bridge literary modernism and twentieth-century bureaucratic estrangement.",
+      cross: false,
+    },
+    {
+      from: "media-debord",
+      to: "rom-debord",
+      note: "Debord's Society of the Spectacle links media saturation to the loss of unmediated urban encounters.",
+      cross: false,
+    },
+    {
+      from: "sf-ballard",
+      to: "rom-ballard",
+      note: "Ballard's High-Rise turns brutalist urban isolation into both speculative fiction and architectural-psychological satire.",
+      cross: false,
+    },
+    {
+      from: "rom-jane-jacobs",
+      to: "soc-scott",
+      note: "James C. Scott explicitly builds Seeing Like a State's defense of local metis on Jane Jacobs's critique of Robert Moses.",
+      cross: false,
+    },
+    {
+      from: "lit-byung-chul-han",
+      to: "rom-han-burnout",
+      note: "Byung-Chul Han's Burnout Society bridges contemporary aesthetics and the critique of digital self-exploitation.",
+      cross: false,
+    },
   ];
 })();
