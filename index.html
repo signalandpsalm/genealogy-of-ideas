@@ -23,9 +23,65 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-row-primary">
-      <div class="subject-nav-wrap">
+  <div id="app-shell" class="app-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-brand-wrap">
+          <span class="sidebar-brand">Genealogy of Ideas</span>
+          <span id="sidebar-meta" class="sidebar-meta"></span>
+        </div>
+        <button
+          type="button"
+          id="sidebar-collapse-btn"
+          class="icon-btn sidebar-collapse-btn"
+          aria-label="Collapse sidebar"
+          title="Collapse sidebar"
+        >
+          «
+        </button>
+      </div>
+
+      <div class="sidebar-cmd-wrap">
+        <button type="button" id="sidebar-cmd-btn" class="sidebar-cmd-btn" title="Open Master Index (Ctrl+K)">
+          <span>Search &amp; Index…</span>
+          <kbd class="kbd-hint">Ctrl K</kbd>
+        </button>
+      </div>
+
+      <div class="sidebar-primary">
+        <button type="button" id="open-dashboard-btn" class="sidebar-nav-btn">
+          <span class="sidebar-nav-icon" aria-hidden="true">◈</span>
+          <span>Overview Dashboard</span>
+        </button>
+        <button type="button" id="sidebar-all-btn" class="sidebar-nav-btn">
+          <span class="sidebar-nav-icon" aria-hidden="true">◎</span>
+          <span>ALL Unified Tree</span>
+        </button>
+        <button type="button" id="sidebar-path-btn" class="sidebar-nav-btn">
+          <span class="sidebar-nav-icon" aria-hidden="true">⇢</span>
+          <span>Path Finder…</span>
+        </button>
+      </div>
+
+      <div id="sidebar-groups" class="sidebar-groups"></div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-row-primary">
+          <button
+            type="button"
+            id="sidebar-toggle-btn"
+            class="icon-btn sidebar-toggle-btn"
+            aria-label="Toggle sidebar"
+            aria-expanded="true"
+            title="Toggle navigation sidebar"
+          >
+            ☰
+          </button>
+          <div class="subject-nav-wrap">
         <nav id="discipline-tabs" class="discipline-tabs" aria-label="Sciences &amp; disciplines"></nav>
         <div id="subject-menu-popover" class="subject-menu-popover" hidden>
           <div class="subject-menu-search-wrap">
@@ -160,10 +216,21 @@
         <button
           type="button"
           id="open-index-modal"
-          class="btn-secondary"
+          class="btn-secondary btn-index-trigger"
           title="Browse &amp; search the full index across all sciences (Ctrl+K)"
         >
-          Index
+          <span>Index</span>
+          <kbd class="kbd-hint">Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="icon-btn theme-toggle-btn"
+          aria-label="Toggle light/dark theme"
+          title="Toggle light/dark theme"
+        >
+          ☾
         </button>
 
         <button type="button" id="open-add-modal" class="btn-primary">
@@ -200,9 +267,18 @@
         </button>
       </div>
     </div>
+
+    <div id="active-filter-bar" class="active-filter-bar" hidden></div>
   </header>
 
   <main class="workspace">
+    <section
+      id="dashboard-view"
+      class="dashboard-view"
+      aria-label="Reading overview dashboard"
+      hidden
+    ></section>
+
     <section class="tree-pane" aria-label="Genealogy tree">
       <div class="view-banner">
         <h1 id="page-title">Genealogy of Ideas</h1>
@@ -243,6 +319,8 @@
       <!-- Populated dynamically by src/app.js -->
     </aside>
   </main>
+    </div>
+  </div>
 
   <dialog id="add-book-dialog" class="modal">
     <form id="add-book-form" class="modal-form" method="dialog">

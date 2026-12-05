@@ -7,6 +7,8 @@
   var UNIVERSAL_ERAS = window.GenealogyUniversalEras || [];
   var CROSS_LINKS = window.GenealogyCrossLinks || [];
   var ACTIVE_DISCIPLINE_KEY = "ptree_active_discipline_v1";
+  var SIDEBAR_KEY = "ptree_sidebar_collapsed_v1";
+  var THEME_KEY = "ptree_theme_v1";
   var SVG_NS = "http://www.w3.org/2000/svg";
 
   // Optional `kind` on a reply (used by Mythology): what sort of link the arrow is.
@@ -95,6 +97,7 @@
     showBridges: true,
     showCore: false,
     pathIds: null, // a chain from the Path Finder, highlighted in ALL
+    dashboardOpen: false,
   };
 
   var graph = null;
@@ -105,6 +108,23 @@
   var edgeRafId = null;
 
   var els = {
+    appShell: document.getElementById("app-shell"),
+    appSidebar: document.getElementById("app-sidebar"),
+    sidebarBackdrop: document.getElementById("sidebar-backdrop"),
+    sidebarToggleBtn: document.getElementById("sidebar-toggle-btn"),
+    sidebarCollapseBtn: document.getElementById("sidebar-collapse-btn"),
+    sidebarMeta: document.getElementById("sidebar-meta"),
+    sidebarCmdBtn: document.getElementById("sidebar-cmd-btn"),
+    openDashboardBtn: document.getElementById("open-dashboard-btn"),
+    sidebarAllBtn: document.getElementById("sidebar-all-btn"),
+    sidebarPathBtn: document.getElementById("sidebar-path-btn"),
+    sidebarGroups: document.getElementById("sidebar-groups"),
+    themeToggleBtn: document.getElementById("theme-toggle-btn"),
+    activeFilterBar: document.getElementById("active-filter-bar"),
+    dashboardView: document.getElementById("dashboard-view"),
+    workspace: document.querySelector(".workspace"),
+    treePane: document.querySelector(".tree-pane"),
+    filterRow: document.querySelector(".topbar-row-filters"),
     disciplineTabs: document.getElementById("discipline-tabs"),
     subjectMenuPopover: document.getElementById("subject-menu-popover"),
     subjectMenuSearch: document.getElementById("subject-menu-search"),
@@ -1210,6 +1230,7 @@
     if (els.subjectMenuPopover && !els.subjectMenuPopover.hidden) {
       renderSubjectMenuPopover();
     }
+    renderSidebar();
 
     // On narrow screens the tab row scrolls sideways: keep the active tab visible.
     // (Set scrollLeft directly; scrollIntoView would also scroll the page.)
@@ -1591,8 +1612,9 @@
     els.canvas.classList.toggle("show-cross", state.showCross);
     els.canvas.classList.toggle("hide-bridges", !state.showBridges);
     els.clearSelection.hidden = !state.selectedId && !state.pathIds;
-    els.lineageHint.hidden = !focusId;
+    els.lineageHint.hidden = !focusId || state.dashboardOpen;
     updatePathBanner();
+    renderActiveFilterBar();
 
     cardElements.forEach(function (card, id) {
       var book = graph.byId.get(id);
@@ -1955,13 +1977,17 @@
     if (!book) {
       container.classList.remove("is-open");
       container.setAttribute("aria-hidden", "true");
+      if (els.workspace) els.workspace.classList.remove("has-inspector");
       syncHashToState();
+      scheduleEdgeRedraw();
       return;
     }
     syncHashToState();
 
     container.classList.add("is-open");
     container.setAttribute("aria-hidden", "false");
+    if (els.workspace) els.workspace.classList.add("has-inspector");
+    scheduleEdgeRedraw();
 
     var eraObj = (graph.discipline.eras || []).find(function (e) {
       return e.id === book.era;
@@ -2709,6 +2735,7 @@
 
   // opts.pathIds: a Path Finder chain to keep highlighted in the new view.
   function switchDiscipline(disciplineId, selectBookId, opts) {
+    if (state.dashboardOpen) setDashboardOpen(false);
     var targetId = isValidViewId(disciplineId) ? disciplineId : DISCIPLINES[0].id;
     state.disciplineId = targetId;
 
@@ -2754,6 +2781,545 @@
     }
     els.viewMenuPopover.hidden = !isOpen;
     els.viewMenuBtn.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function effectiveTheme() {
+    var explicit = document.documentElement.dataset.theme;
+    if (explicit === "dark" || explicit === "light") return explicit;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function updateThemeButton() {
+    if (!els.themeToggleBtn) return;
+    var isDark = effectiveTheme() === "dark";
+    els.themeToggleBtn.textContent = isDark ? "☀" : "☾";
+    els.themeToggleBtn.title = isDark ? "Switch to light theme" : "Switch to dark theme";
+    els.themeToggleBtn.setAttribute("aria-label", els.themeToggleBtn.title);
+  }
+
+  function initTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (_) {
+      // Ignore storage read errors
+    }
+    updateThemeButton();
+  }
+
+  function toggleTheme() {
+    var next = effectiveTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (_) {
+      // Ignore storage write errors
+    }
+    updateThemeButton();
+    scheduleEdgeRedraw();
+  }
+
+  function closeMobileSidebar() {
+    if (!els.appShell) return;
+    els.appShell.classList.remove("is-sidebar-mobile-open");
+    if (els.sidebarBackdrop) els.sidebarBackdrop.hidden = true;
+    if (els.sidebarToggleBtn && window.innerWidth <= 1024) {
+      els.sidebarToggleBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function toggleSidebar() {
+    if (!els.appShell) return;
+    if (window.innerWidth <= 1024) {
+      var opening = !els.appShell.classList.contains("is-sidebar-mobile-open");
+      els.appShell.classList.toggle("is-sidebar-mobile-open", opening);
+      if (els.sidebarBackdrop) els.sidebarBackdrop.hidden = !opening;
+      if (els.sidebarToggleBtn) els.sidebarToggleBtn.setAttribute("aria-expanded", String(opening));
+    } else {
+      var collapsed = !els.appShell.classList.contains("is-sidebar-collapsed");
+      els.appShell.classList.toggle("is-sidebar-collapsed", collapsed);
+      try {
+        localStorage.setItem(SIDEBAR_KEY, collapsed ? "1" : "0");
+      } catch (_) {
+        // Ignore storage errors
+      }
+      if (els.sidebarToggleBtn) els.sidebarToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+      setTimeout(function () {
+        scheduleEdgeRedraw();
+        syncTopbarOffset();
+      }, 200);
+    }
+  }
+
+  function initSidebar() {
+    if (!els.appShell) return;
+    try {
+      if (localStorage.getItem(SIDEBAR_KEY) === "1") {
+        els.appShell.classList.add("is-sidebar-collapsed");
+        if (els.sidebarToggleBtn) els.sidebarToggleBtn.setAttribute("aria-expanded", "false");
+      }
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  function renderSidebar() {
+    if (!els.sidebarGroups) return;
+    var totalEntries = 0;
+    DISCIPLINES.forEach(function (d) {
+      totalEntries += getAllBooksForDiscipline(d).length;
+    });
+    if (els.sidebarMeta) {
+      els.sidebarMeta.textContent = DISCIPLINES.length + " sciences · " + totalEntries + " entries";
+    }
+    if (els.openDashboardBtn) {
+      els.openDashboardBtn.classList.toggle("is-active", state.dashboardOpen);
+    }
+    if (els.sidebarAllBtn) {
+      els.sidebarAllBtn.classList.toggle(
+        "is-active",
+        !state.dashboardOpen && state.disciplineId === "all"
+      );
+    }
+
+    var catalog = getGroupedSubjectCatalog();
+    els.sidebarGroups.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    catalog.forEach(function (grp) {
+      var details = document.createElement("details");
+      details.className = "sidebar-group";
+      details.open = true;
+
+      var summary = document.createElement("summary");
+      summary.className = "sidebar-group-summary";
+      summary.textContent = grp.label;
+      details.appendChild(summary);
+
+      var list = document.createElement("div");
+      list.className = "sidebar-group-list";
+      grp.entries.forEach(function (entry) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "sidebar-item" +
+          (!state.dashboardOpen && entry.id === state.disciplineId ? " is-active" : "");
+
+        var dot = document.createElement("span");
+        dot.className = "sidebar-item-dot";
+        dot.style.backgroundColor = entry.color;
+
+        var nameSpan = document.createElement("span");
+        nameSpan.className = "sidebar-item-name";
+        nameSpan.textContent = entry.label;
+        nameSpan.title = entry.fullName;
+
+        var countSpan = document.createElement("span");
+        countSpan.className = "sidebar-item-count";
+        countSpan.textContent =
+          entry.prog.read > 0
+            ? entry.prog.read + "/" + entry.prog.total
+            : String(entry.prog.total);
+
+        btn.appendChild(dot);
+        btn.appendChild(nameSpan);
+        btn.appendChild(countSpan);
+
+        if (entry.prog.total > 0 && entry.prog.read > 0) {
+          var bar = document.createElement("span");
+          bar.className = "sidebar-item-bar";
+          bar.style.width = Math.round((entry.prog.read / entry.prog.total) * 100) + "%";
+          btn.appendChild(bar);
+        }
+
+        btn.addEventListener("click", function () {
+          closeMobileSidebar();
+          setDashboardOpen(false);
+          if (entry.id !== state.disciplineId) {
+            switchDiscipline(entry.id);
+          }
+        });
+        list.appendChild(btn);
+      });
+      details.appendChild(list);
+      frag.appendChild(details);
+    });
+    els.sidebarGroups.appendChild(frag);
+  }
+
+  function setDashboardOpen(isOpen) {
+    state.dashboardOpen = Boolean(isOpen);
+    if (els.dashboardView) els.dashboardView.hidden = !state.dashboardOpen;
+    if (els.treePane) els.treePane.hidden = state.dashboardOpen;
+    if (els.filterRow) els.filterRow.hidden = state.dashboardOpen;
+    if (els.activeFilterBar && state.dashboardOpen) els.activeFilterBar.hidden = true;
+    if (els.lineageHint && state.dashboardOpen) els.lineageHint.hidden = true;
+    if (state.dashboardOpen) {
+      if (state.selectedId) closeInspector();
+      renderDashboard();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } else {
+      renderActiveFilterBar();
+      scheduleEdgeRedraw();
+    }
+    renderSidebar();
+  }
+
+  function renderDashboard() {
+    if (!els.dashboardView) return;
+    var totalEntries = 0;
+    var totalRead = 0;
+    var totalReading = 0;
+    var totalNotes = 0;
+    var inProgressItems = [];
+    var starterItems = [];
+
+    DISCIPLINES.forEach(function (disc) {
+      var books = getAllBooksForDiscipline(disc);
+      var progMap = state.progressByDiscipline[disc.id] || {};
+      books.forEach(function (book) {
+        totalEntries += 1;
+        var p = progMap[book.id];
+        if (p) {
+          if (p.status === "read") totalRead += 1;
+          else if (p.status === "reading") {
+            totalReading += 1;
+            inProgressItems.push({ book: book, disc: disc });
+          }
+          if (p.notes && p.notes.trim()) totalNotes += 1;
+        }
+      });
+      if (disc.corePath && disc.corePath.length) {
+        var firstId = disc.corePath[0];
+        var starter = books.find(function (b) { return b.id === firstId; });
+        if (starter) starterItems.push({ book: starter, disc: disc });
+      }
+    });
+
+    var pctRead = totalEntries ? Math.round((totalRead / totalEntries) * 100) : 0;
+    els.dashboardView.innerHTML = "";
+    var frag = document.createDocumentFragment();
+
+    // Header
+    var header = document.createElement("div");
+    header.className = "dash-header";
+    var hText = document.createElement("div");
+    var h1 = document.createElement("h1");
+    h1.className = "dash-title";
+    h1.textContent = "Reading Overview";
+    var sub = document.createElement("p");
+    sub.className = "dash-subtitle";
+    sub.textContent =
+      "Progress across " +
+      DISCIPLINES.length +
+      " sciences, " +
+      totalEntries +
+      " works, and " +
+      CROSS_LINKS.length +
+      " cross-science bridges.";
+    hText.appendChild(h1);
+    hText.appendChild(sub);
+
+    var actions = document.createElement("div");
+    actions.className = "dash-actions";
+    var btnAll = document.createElement("button");
+    btnAll.type = "button";
+    btnAll.className = "btn-primary";
+    btnAll.textContent = "Explore ALL Tree";
+    btnAll.addEventListener("click", function () {
+      switchDiscipline("all");
+    });
+    var btnIndex = document.createElement("button");
+    btnIndex.type = "button";
+    btnIndex.className = "btn-secondary";
+    btnIndex.textContent = "Master Index (Ctrl+K)";
+    btnIndex.addEventListener("click", openIndexModal);
+    var btnPath = document.createElement("button");
+    btnPath.type = "button";
+    btnPath.className = "btn-secondary";
+    btnPath.textContent = "Path Finder…";
+    btnPath.addEventListener("click", function () {
+      openPathFinder(null);
+    });
+    actions.appendChild(btnAll);
+    actions.appendChild(btnIndex);
+    actions.appendChild(btnPath);
+    header.appendChild(hText);
+    header.appendChild(actions);
+    frag.appendChild(header);
+
+    // KPI strip
+    var kpis = document.createElement("div");
+    kpis.className = "dash-kpis";
+    var kpiData = [
+      {
+        value: totalRead + " / " + totalEntries,
+        label: "Works Completed",
+        sub: pctRead + "% overall progress",
+        pct: pctRead,
+      },
+      {
+        value: String(totalReading),
+        label: "Currently Reading",
+        sub: totalReading ? "Active in your queue" : "Mark any work as Reading",
+        pct: totalEntries ? Math.min(100, Math.round((totalReading / 12) * 100)) : 0,
+      },
+      {
+        value: String(totalNotes),
+        label: "Personal Notes",
+        sub: "Saved locally in browser",
+        pct: totalEntries ? Math.min(100, Math.round((totalNotes / Math.max(1, totalRead + totalReading)) * 100)) : 0,
+      },
+      {
+        value: String(CROSS_LINKS.length),
+        label: "Cross-Science Bridges",
+        sub: "Across " + DISCIPLINES.length + " disciplines",
+        pct: 100,
+      },
+    ];
+    kpiData.forEach(function (k) {
+      var card = document.createElement("div");
+      card.className = "dash-kpi-card";
+      var val = document.createElement("div");
+      val.className = "dash-kpi-value";
+      val.textContent = k.value;
+      var lbl = document.createElement("div");
+      lbl.className = "dash-kpi-label";
+      lbl.textContent = k.label;
+      var s = document.createElement("div");
+      s.className = "dash-kpi-sub";
+      s.textContent = k.sub;
+      var track = document.createElement("div");
+      track.className = "dash-kpi-track";
+      var fill = document.createElement("div");
+      fill.className = "dash-kpi-fill";
+      fill.style.width = k.pct + "%";
+      track.appendChild(fill);
+      card.appendChild(val);
+      card.appendChild(lbl);
+      card.appendChild(s);
+      card.appendChild(track);
+      kpis.appendChild(card);
+    });
+    frag.appendChild(kpis);
+
+    // Two-column body
+    var twoCol = document.createElement("div");
+    twoCol.className = "dash-two-col";
+
+    // Left panel: Continue Reading or Core Starters
+    var leftPanel = document.createElement("div");
+    leftPanel.className = "dash-panel";
+    var leftTitle = document.createElement("h2");
+    leftTitle.className = "dash-panel-title";
+    var showItems = inProgressItems.length ? inProgressItems.slice(0, 8) : starterItems.slice(0, 8);
+    leftTitle.textContent = inProgressItems.length
+      ? "Continue Reading (" + inProgressItems.length + ")"
+      : "Recommended Starting Points";
+    leftPanel.appendChild(leftTitle);
+
+    var cardList = document.createElement("div");
+    cardList.className = "dash-card-list";
+    showItems.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dash-entry-btn";
+
+      var main = document.createElement("div");
+      main.className = "dash-entry-main";
+      var t = document.createElement("div");
+      t.className = "dash-entry-title";
+      t.textContent = item.book.title;
+      var m = document.createElement("div");
+      m.className = "dash-entry-meta";
+      m.textContent = item.book.author + " · " + item.book.year;
+      var tg = document.createElement("div");
+      tg.className = "dash-entry-tagline";
+      tg.textContent = item.book.tagline;
+      main.appendChild(t);
+      main.appendChild(m);
+      main.appendChild(tg);
+
+      var pill = document.createElement("span");
+      pill.className = "index-disc-pill";
+      pill.textContent = item.disc.shortName || item.disc.name;
+      pill.style.backgroundColor = item.disc.soft;
+      pill.style.color = item.disc.color;
+
+      btn.appendChild(main);
+      btn.appendChild(pill);
+      btn.addEventListener("click", function () {
+        switchDiscipline(item.disc.id, item.book.id);
+      });
+      cardList.appendChild(btn);
+    });
+    leftPanel.appendChild(cardList);
+
+    // Right panel: Progress by Domain & Science
+    var rightPanel = document.createElement("div");
+    rightPanel.className = "dash-panel";
+    var rightTitle = document.createElement("h2");
+    rightTitle.className = "dash-panel-title";
+    rightTitle.textContent = "Progress by Domain & Science";
+    rightPanel.appendChild(rightTitle);
+
+    var domList = document.createElement("div");
+    domList.className = "dash-domain-list";
+    getGroupedSubjectCatalog().forEach(function (grp) {
+      var domBox = document.createElement("div");
+      var domHead = document.createElement("div");
+      domHead.className = "dash-domain-head";
+      var domName = document.createElement("span");
+      domName.textContent = grp.label;
+      var domRead = 0;
+      var domTotal = 0;
+      var seenDiscs = new Set();
+      grp.entries.forEach(function (entry) {
+        if (entry.isComposite) return;
+        if (!seenDiscs.has(entry.id)) {
+          seenDiscs.add(entry.id);
+          domRead += entry.prog.read;
+          domTotal += entry.prog.total;
+        }
+      });
+      var domMeta = document.createElement("span");
+      domMeta.className = "dash-domain-meta";
+      domMeta.textContent = domRead + " / " + domTotal;
+      domHead.appendChild(domName);
+      domHead.appendChild(domMeta);
+      domBox.appendChild(domHead);
+
+      var rows = document.createElement("div");
+      rows.className = "dash-science-rows";
+      grp.entries.forEach(function (entry) {
+        if (entry.isComposite) return;
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "dash-science-row";
+        var dot = document.createElement("span");
+        dot.className = "sidebar-item-dot";
+        dot.style.backgroundColor = entry.color;
+        var name = document.createElement("span");
+        name.className = "sidebar-item-name";
+        name.textContent = entry.fullName;
+        var bar = document.createElement("span");
+        bar.className = "dash-science-bar";
+        var fill = document.createElement("span");
+        fill.className = "dash-science-fill";
+        var pct = entry.prog.total ? Math.round((entry.prog.read / entry.prog.total) * 100) : 0;
+        fill.style.width = pct + "%";
+        fill.style.backgroundColor = entry.color;
+        fill.style.display = "block";
+        bar.appendChild(fill);
+        var pctEl = document.createElement("span");
+        pctEl.className = "dash-science-pct";
+        pctEl.textContent = entry.prog.read + "/" + entry.prog.total;
+
+        row.appendChild(dot);
+        row.appendChild(name);
+        row.appendChild(bar);
+        row.appendChild(pctEl);
+        row.addEventListener("click", function () {
+          switchDiscipline(entry.id);
+        });
+        rows.appendChild(row);
+      });
+      domBox.appendChild(rows);
+      domList.appendChild(domBox);
+    });
+    rightPanel.appendChild(domList);
+
+    twoCol.appendChild(leftPanel);
+    twoCol.appendChild(rightPanel);
+    frag.appendChild(twoCol);
+
+    els.dashboardView.appendChild(frag);
+  }
+
+  function renderActiveFilterBar() {
+    if (!els.activeFilterBar) return;
+    if (state.dashboardOpen) {
+      els.activeFilterBar.hidden = true;
+      return;
+    }
+    var chips = [];
+    if (state.search.trim()) {
+      chips.push({
+        label: 'Search: "' + state.search.trim() + '"',
+        clear: function () {
+          state.search = "";
+          els.searchInput.value = "";
+        },
+      });
+    }
+    if (state.tradition !== "all") {
+      chips.push({
+        label: "Tradition: " + formatTraditionLabel(state.tradition),
+        clear: function () {
+          state.tradition = "all";
+          renderTraditionFilters();
+        },
+      });
+    }
+    if (state.statusFilter !== "all") {
+      chips.push({
+        label: "Status: " + state.statusFilter,
+        clear: function () {
+          state.statusFilter = "all";
+          els.statusFilter.value = "all";
+          updateViewMenuBadge();
+        },
+      });
+    }
+    if (state.showCore) {
+      chips.push({
+        label: "Core Path",
+        clear: function () {
+          state.showCore = false;
+          els.toggleCore.setAttribute("aria-pressed", "false");
+          updateViewMenuBadge();
+        },
+      });
+    }
+
+    els.activeFilterBar.innerHTML = "";
+    if (!chips.length) {
+      els.activeFilterBar.hidden = true;
+      return;
+    }
+    els.activeFilterBar.hidden = false;
+    var prefix = document.createElement("span");
+    prefix.textContent = "Active filters:";
+    els.activeFilterBar.appendChild(prefix);
+
+    chips.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "active-filter-chip";
+      btn.textContent = c.label + " ✕";
+      btn.addEventListener("click", function () {
+        c.clear();
+        updateHighlights();
+      });
+      els.activeFilterBar.appendChild(btn);
+    });
+
+    if (chips.length > 1) {
+      var resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "btn-link";
+      resetBtn.textContent = "Reset all";
+      resetBtn.addEventListener("click", function () {
+        chips.forEach(function (c) {
+          c.clear();
+        });
+        updateHighlights();
+      });
+      els.activeFilterBar.appendChild(resetBtn);
+    }
   }
 
   function stripLeadingArticle(text) {
@@ -3738,9 +4304,31 @@
         openIndexModal();
         return;
       }
+      if (
+        e.key === "/" &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !state.dashboardOpen
+      ) {
+        var tag = document.activeElement && document.activeElement.tagName;
+        var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        var anyModalOpen =
+          els.addDialog.open ||
+          (els.indexDialog && els.indexDialog.open) ||
+          (els.pathDialog && els.pathDialog.open);
+        if (!typing && !anyModalOpen && els.searchInput) {
+          e.preventDefault();
+          els.searchInput.focus();
+          return;
+        }
+      }
       if (e.key === "Escape") {
         if (!els.viewMenuPopover.hidden) setViewMenuOpen(false);
         if (els.subjectMenuPopover && !els.subjectMenuPopover.hidden) setSubjectMenuOpen(false);
+        if (els.appShell && els.appShell.classList.contains("is-sidebar-mobile-open")) {
+          closeMobileSidebar();
+        }
         var dialogOpen =
           els.addDialog.open ||
           (els.indexDialog && els.indexDialog.open) ||
@@ -3753,6 +4341,37 @@
         }
       }
     });
+
+    if (els.sidebarToggleBtn) els.sidebarToggleBtn.addEventListener("click", toggleSidebar);
+    if (els.sidebarCollapseBtn) els.sidebarCollapseBtn.addEventListener("click", toggleSidebar);
+    if (els.sidebarBackdrop) els.sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+    if (els.sidebarCmdBtn) {
+      els.sidebarCmdBtn.addEventListener("click", function () {
+        closeMobileSidebar();
+        openIndexModal();
+      });
+    }
+    if (els.openDashboardBtn) {
+      els.openDashboardBtn.addEventListener("click", function () {
+        closeMobileSidebar();
+        setDashboardOpen(!state.dashboardOpen);
+      });
+    }
+    if (els.sidebarAllBtn) {
+      els.sidebarAllBtn.addEventListener("click", function () {
+        closeMobileSidebar();
+        switchDiscipline("all");
+      });
+    }
+    if (els.sidebarPathBtn) {
+      els.sidebarPathBtn.addEventListener("click", function () {
+        closeMobileSidebar();
+        openPathFinder(null);
+      });
+    }
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.addEventListener("click", toggleTheme);
+    }
 
     els.canvas.addEventListener("click", function (e) {
       if (state.selectedId && !e.target.closest(".book-card")) {
@@ -3940,6 +4559,8 @@
   }
 
   function init() {
+    initTheme();
+    initSidebar();
     refreshStorageCaches();
     bindEvents();
     var start = parseHash();
