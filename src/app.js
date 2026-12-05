@@ -67,7 +67,7 @@
       id: "politics-law-econ",
       label: "Politics, Law & Economy",
       shortLabel: "Politics & Law",
-      items: ["political-science", "economics", "libertarianism", "law", "sociology-anthropology"],
+      items: ["political-science", "historiography", "economics", "libertarianism", "law", "sociology-anthropology"],
     },
     {
       id: "science-tech-media",
@@ -79,7 +79,7 @@
       id: "literature-mind",
       label: "Literature, Mind & Culture",
       shortLabel: "Arts & Mind",
-      items: ["literature-aesthetics", "science-fiction", "romanticism-alienation", "psychology", "warrior-philosophy"],
+      items: ["literature-aesthetics", "cinema", "anime", "game-design", "science-fiction", "romanticism-alienation", "psychology", "warrior-philosophy"],
     },
   ];
 
@@ -99,7 +99,7 @@
     pathIds: null, // a chain from the Path Finder, highlighted in ALL
     dashboardOpen: false,
     inspectorOpen: false,
-    inspectorMode: "popup", // "popup" | "compact" | "docked"
+    inspectorMode: "docked", // "docked" | "popup" | "compact"
     inspectorPos: null,
     miniMenuBookId: null,
   };
@@ -923,18 +923,18 @@
     card.addEventListener("click", function (e) {
       e.stopPropagation();
       closeCardMiniMenu();
-      if (
-        state.inspectorOpen &&
-        (state.inspectorMode === "compact" || state.inspectorMode === "docked")
-      ) {
-        state.selectedId = book.id;
-        updateHighlights();
-        renderInspector();
+      if (state.selectedId === book.id && state.inspectorOpen) {
+        closeInspector(true);
         return;
       }
-      state.selectedId = state.selectedId === book.id ? null : book.id;
+      state.selectedId = book.id;
+      state.inspectorOpen = true;
+      if (state.inspectorMode !== "compact") {
+        state.inspectorMode = "docked";
+      }
       updateHighlights();
-      syncHashToState();
+      renderInspector();
+      focusInspector();
     });
 
     card.addEventListener("contextmenu", function (e) {
@@ -2009,11 +2009,16 @@
         };
         container.classList.remove("is-docked");
         container.classList.add("is-compact");
+        if (els.appShell) els.appShell.classList.remove("is-inspector-docked");
         if (els.inspectorBackdrop) els.inspectorBackdrop.hidden = true;
         applyInspectorWindowPosition();
         renderInspectorWinbarActions(container.querySelector(".inspector-winbar-actions"));
         var lbl = container.querySelector(".inspector-win-label");
         if (lbl) lbl.textContent = "Compact Window (drag to move · corner to resize)";
+        setTimeout(function () {
+          scheduleEdgeRedraw();
+          syncTopbarOffset();
+        }, 200);
       }
       var rect = container.getBoundingClientRect();
       var offsetX = e.clientX - rect.left;
@@ -2299,23 +2304,41 @@
 
     var book = state.inspectorOpen && state.selectedId ? graph.byId.get(state.selectedId) : null;
     if (!book) {
+      var wasDocked = els.appShell && els.appShell.classList.contains("is-inspector-docked");
       container.classList.remove("is-open", "is-compact", "is-docked");
       container.setAttribute("aria-hidden", "true");
       if (els.inspectorBackdrop) els.inspectorBackdrop.hidden = true;
       if (els.workspace) els.workspace.classList.remove("has-inspector");
+      if (els.appShell) els.appShell.classList.remove("is-inspector-docked");
       syncHashToState();
+      if (wasDocked) {
+        setTimeout(function () {
+          scheduleEdgeRedraw();
+          syncTopbarOffset();
+        }, 200);
+      }
       return;
     }
     syncHashToState();
 
+    var isDocked = state.inspectorMode === "docked";
+    var dockedChanged =
+      els.appShell && els.appShell.classList.contains("is-inspector-docked") !== isDocked;
     container.classList.add("is-open");
     container.classList.toggle("is-compact", state.inspectorMode === "compact");
-    container.classList.toggle("is-docked", state.inspectorMode === "docked");
+    container.classList.toggle("is-docked", isDocked);
     container.setAttribute("aria-hidden", "false");
+    if (els.appShell) els.appShell.classList.toggle("is-inspector-docked", isDocked);
     if (els.inspectorBackdrop) {
       els.inspectorBackdrop.hidden = state.inspectorMode !== "popup";
     }
     applyInspectorWindowPosition();
+    if (dockedChanged) {
+      setTimeout(function () {
+        scheduleEdgeRedraw();
+        syncTopbarOffset();
+      }, 200);
+    }
 
     var winbar = document.createElement("div");
     winbar.className = "inspector-winbar";
