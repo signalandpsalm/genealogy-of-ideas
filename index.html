@@ -25,7 +25,21 @@
 <body>
   <header class="topbar">
     <div class="topbar-row-primary">
-      <nav id="discipline-tabs" class="discipline-tabs" aria-label="Sciences &amp; disciplines"></nav>
+      <div class="subject-nav-wrap">
+        <nav id="discipline-tabs" class="discipline-tabs" aria-label="Sciences &amp; disciplines"></nav>
+        <div id="subject-menu-popover" class="subject-menu-popover" hidden>
+          <div class="subject-menu-search-wrap">
+            <input
+              id="subject-menu-search"
+              type="search"
+              class="subject-menu-search"
+              placeholder="Filter all 24 sciences..."
+              autocomplete="off"
+            />
+          </div>
+          <div id="subject-menu-grid" class="subject-menu-grid"></div>
+        </div>
+      </div>
 
       <div class="topbar-right">
         <div class="progress-widget" aria-label="Reading progress">

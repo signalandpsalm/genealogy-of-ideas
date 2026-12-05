@@ -48,6 +48,39 @@
     },
   ];
 
+  var SUBJECT_GROUPS = [
+    {
+      id: "philosophy-logic",
+      label: "Philosophy & Logic",
+      shortLabel: "Philosophy",
+      items: ["all-philosophy", "philosophy", "world-philosophy", "logic"],
+    },
+    {
+      id: "religion-myth",
+      label: "Religion, Myth & Esoteric",
+      shortLabel: "Religion & Myth",
+      items: ["bible", "christian-theology", "comparative-religion", "mythology", "occultism", "antichrist"],
+    },
+    {
+      id: "politics-law-econ",
+      label: "Politics, Law & Economy",
+      shortLabel: "Politics & Law",
+      items: ["political-science", "economics", "libertarianism", "law", "sociology-anthropology"],
+    },
+    {
+      id: "science-tech-media",
+      label: "Science, Tech & Media",
+      shortLabel: "Science & Tech",
+      items: ["science-mathematics", "engineering", "information-economics", "accelerationism", "media-theory"],
+    },
+    {
+      id: "literature-mind",
+      label: "Literature, Mind & Culture",
+      shortLabel: "Arts & Mind",
+      items: ["literature-aesthetics", "science-fiction", "romanticism-alienation", "psychology", "warrior-philosophy"],
+    },
+  ];
+
   var state = {
     disciplineId: null,
     customBooksByDiscipline: {},
@@ -73,6 +106,9 @@
 
   var els = {
     disciplineTabs: document.getElementById("discipline-tabs"),
+    subjectMenuPopover: document.getElementById("subject-menu-popover"),
+    subjectMenuSearch: document.getElementById("subject-menu-search"),
+    subjectMenuGrid: document.getElementById("subject-menu-grid"),
     pageTitle: document.getElementById("page-title"),
     pageSubtitle: document.getElementById("page-subtitle"),
     canvas: document.getElementById("tree-canvas"),
@@ -905,70 +941,275 @@
     }
   }
 
+  function resolveSubjectItem(id) {
+    var comp = COMPOSITE_VIEWS.find(function (c) {
+      return c.id === id;
+    });
+    if (comp) {
+      var included = getIncludedDisciplinesForView(comp.id);
+      if (!included.length) return null;
+      return {
+        id: comp.id,
+        label: comp.name,
+        fullName: comp.title || comp.name,
+        color: comp.id === "all-philosophy" ? "#0369a1" : "#4338ca",
+        isComposite: true,
+        tabClass: comp.tabClass,
+        included: included,
+        prog: readProgressFor(included),
+      };
+    }
+    var disc = getDisciplineById(id);
+    if (!disc) return null;
+    return {
+      id: disc.id,
+      label: disc.shortName || disc.name,
+      fullName: disc.name,
+      color: disc.color,
+      isComposite: false,
+      tabClass: "",
+      included: [disc],
+      prog: readProgressFor([disc]),
+    };
+  }
+
+  function getGroupedSubjectCatalog() {
+    var assigned = new Set(["all"]);
+    var catalog = [];
+    SUBJECT_GROUPS.forEach(function (grp) {
+      var resolved = grp.items
+        .map(function (id) {
+          assigned.add(id);
+          return resolveSubjectItem(id);
+        })
+        .filter(Boolean);
+      if (resolved.length) {
+        catalog.push({
+          id: grp.id,
+          label: grp.label,
+          shortLabel: grp.shortLabel,
+          entries: resolved,
+        });
+      }
+    });
+    var extras = DISCIPLINES.filter(function (d) {
+      return !assigned.has(d.id);
+    })
+      .map(function (d) {
+        return resolveSubjectItem(d.id);
+      })
+      .filter(Boolean);
+    if (extras.length) {
+      catalog.push({
+        id: "other",
+        label: "Other Sciences",
+        shortLabel: "Other",
+        entries: extras,
+      });
+    }
+    return catalog;
+  }
+
+  function getActiveSubjectGroup(catalog) {
+    for (var i = 0; i < catalog.length; i++) {
+      var found = catalog[i].entries.some(function (entry) {
+        return entry.id === state.disciplineId;
+      });
+      if (found) return catalog[i];
+    }
+    return null;
+  }
+
+  function renderSubjectMenuPopover() {
+    if (!els.subjectMenuGrid) return;
+    var q = normalizeForSort(els.subjectMenuSearch ? els.subjectMenuSearch.value : "");
+    var catalog = getGroupedSubjectCatalog();
+    els.subjectMenuGrid.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    var anyRendered = false;
+
+    catalog.forEach(function (grp) {
+      var groupMatch = q && normalizeForSort(grp.label).indexOf(q) !== -1;
+      var matched = grp.entries.filter(function (entry) {
+        if (!q || groupMatch) return true;
+        return (
+          normalizeForSort(entry.label).indexOf(q) !== -1 ||
+          normalizeForSort(entry.fullName).indexOf(q) !== -1
+        );
+      });
+      if (!matched.length) return;
+      anyRendered = true;
+
+      var sec = document.createElement("div");
+      sec.className = "subject-menu-group";
+      var h = document.createElement("div");
+      h.className = "subject-group-title";
+      h.textContent = grp.label;
+      sec.appendChild(h);
+
+      matched.forEach(function (entry) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "subject-menu-item" + (entry.id === state.disciplineId ? " is-active" : "");
+        var dot = document.createElement("span");
+        dot.className = "subject-menu-dot";
+        dot.style.backgroundColor = entry.color;
+
+        var nameSpan = document.createElement("span");
+        nameSpan.className = "subject-menu-name";
+        nameSpan.textContent = entry.label;
+        nameSpan.title = entry.fullName;
+
+        var countSpan = document.createElement("span");
+        countSpan.className = "subject-menu-count";
+        countSpan.textContent =
+          entry.prog.read > 0
+            ? entry.prog.read + "/" + entry.prog.total
+            : String(entry.prog.total);
+
+        btn.appendChild(dot);
+        btn.appendChild(nameSpan);
+        btn.appendChild(countSpan);
+        btn.addEventListener("click", function () {
+          setSubjectMenuOpen(false);
+          if (entry.id !== state.disciplineId) {
+            switchDiscipline(entry.id);
+          }
+        });
+        sec.appendChild(btn);
+      });
+      frag.appendChild(sec);
+    });
+
+    if (!anyRendered) {
+      var empty = document.createElement("div");
+      empty.className = "subject-menu-empty";
+      empty.textContent = "No sciences match \"" + els.subjectMenuSearch.value + "\"";
+      frag.appendChild(empty);
+    }
+    els.subjectMenuGrid.appendChild(frag);
+  }
+
+  function setSubjectMenuOpen(isOpen) {
+    if (!els.subjectMenuPopover) return;
+    if (isOpen && !els.viewMenuPopover.hidden) {
+      setViewMenuOpen(false);
+    }
+    els.subjectMenuPopover.hidden = !isOpen;
+    var trigger = document.getElementById("subject-menu-btn");
+    if (trigger) trigger.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      if (els.subjectMenuSearch) els.subjectMenuSearch.value = "";
+      renderSubjectMenuPopover();
+      if (els.subjectMenuSearch) els.subjectMenuSearch.focus();
+    }
+  }
+
+  function makeSubjectTabButton(entry, isActive) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className =
+      "discipline-tab " +
+      (entry.tabClass || "") +
+      (isActive ? " is-active" : "");
+    btn.setAttribute("aria-pressed", String(isActive));
+
+    var labelSpan = document.createElement("span");
+    labelSpan.textContent = entry.label;
+    var countSpan = document.createElement("span");
+    countSpan.className = "tab-count";
+    applyTabProgress(btn, countSpan, entry.fullName, entry.prog);
+
+    btn.appendChild(labelSpan);
+    btn.appendChild(countSpan);
+    btn.addEventListener("click", function () {
+      setSubjectMenuOpen(false);
+      if (entry.id !== state.disciplineId) {
+        switchDiscipline(entry.id);
+      }
+    });
+    return btn;
+  }
+
   function renderDisciplineTabs() {
     els.disciplineTabs.innerHTML = "";
+    var catalog = getGroupedSubjectCatalog();
+    var activeGroup = getActiveSubjectGroup(catalog);
 
-    // Composite tabs: ALL, Philosophy
-    COMPOSITE_VIEWS.forEach(function (comp) {
-      var included = getIncludedDisciplinesForView(comp.id);
-      if (included.length === 0) return;
+    // 1. ALL tab always visible
+    var allEntry = resolveSubjectItem("all");
+    if (allEntry) {
+      els.disciplineTabs.appendChild(
+        makeSubjectTabButton(allEntry, state.disciplineId === "all")
+      );
+    }
 
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className =
-        "discipline-tab " +
-        comp.tabClass +
-        (state.disciplineId === comp.id ? " is-active" : "");
-      btn.setAttribute("aria-pressed", String(state.disciplineId === comp.id));
+    // 2. Categorized Subject Switcher dropdown button
+    var switcherBtn = document.createElement("button");
+    switcherBtn.type = "button";
+    switcherBtn.id = "subject-menu-btn";
+    switcherBtn.className = "discipline-tab discipline-tab--switcher";
+    switcherBtn.setAttribute(
+      "aria-expanded",
+      String(els.subjectMenuPopover ? !els.subjectMenuPopover.hidden : false)
+    );
+    switcherBtn.setAttribute("aria-controls", "subject-menu-popover");
+    switcherBtn.textContent =
+      (activeGroup ? activeGroup.shortLabel : "All " + DISCIPLINES.length + " Sciences") + " ▾";
+    switcherBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setSubjectMenuOpen(els.subjectMenuPopover.hidden);
+    });
+    els.disciplineTabs.appendChild(switcherBtn);
 
-      var labelSpan = document.createElement("span");
-      labelSpan.textContent = comp.name;
-      var countSpan = document.createElement("span");
-      countSpan.className = "tab-count";
-      applyTabProgress(btn, countSpan, comp.name, readProgressFor(included));
+    var divider = document.createElement("span");
+    divider.className = "tab-divider";
+    divider.setAttribute("aria-hidden", "true");
+    els.disciplineTabs.appendChild(divider);
 
-      btn.appendChild(labelSpan);
-      btn.appendChild(countSpan);
-      btn.addEventListener("click", function () {
-        if (state.disciplineId !== comp.id) {
-          switchDiscipline(comp.id);
-        }
+    // 3. Hybrid sibling pills: show active domain's 4-6 sciences (or the 5 domains on ALL)
+    if (activeGroup) {
+      activeGroup.entries.forEach(function (entry) {
+        els.disciplineTabs.appendChild(
+          makeSubjectTabButton(entry, entry.id === state.disciplineId)
+        );
       });
-      els.disciplineTabs.appendChild(btn);
-    });
-
-    // Individual discipline tabs: Western, World, Political Science
-    var orderedIndividual = [
-      getDisciplineById("philosophy"),
-      getDisciplineById("world-philosophy"),
-      getDisciplineById("political-science"),
-    ].filter(Boolean);
-    DISCIPLINES.forEach(function (d) {
-      if (orderedIndividual.indexOf(d) === -1) orderedIndividual.push(d);
-    });
-
-    orderedIndividual.forEach(function (d) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "discipline-tab" + (d.id === state.disciplineId ? " is-active" : "");
-      btn.setAttribute("aria-pressed", String(d.id === state.disciplineId));
-
-      var labelSpan = document.createElement("span");
-      labelSpan.textContent = d.shortName || d.name;
-
-      var countSpan = document.createElement("span");
-      countSpan.className = "tab-count";
-      applyTabProgress(btn, countSpan, d.name, readProgressFor([d]));
-
-      btn.appendChild(labelSpan);
-      btn.appendChild(countSpan);
-      btn.addEventListener("click", function () {
-        if (d.id !== state.disciplineId) {
-          switchDiscipline(d.id);
-        }
+    } else {
+      catalog.forEach(function (grp) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "discipline-tab";
+        var labelSpan = document.createElement("span");
+        labelSpan.textContent = grp.shortLabel;
+        var uniqueIncluded = [];
+        var seenIds = new Set();
+        grp.entries.forEach(function (entry) {
+          entry.included.forEach(function (d) {
+            if (!seenIds.has(d.id)) {
+              seenIds.add(d.id);
+              uniqueIncluded.push(d);
+            }
+          });
+        });
+        var countSpan = document.createElement("span");
+        countSpan.className = "tab-count";
+        applyTabProgress(btn, countSpan, grp.label, readProgressFor(uniqueIncluded));
+        btn.appendChild(labelSpan);
+        btn.appendChild(countSpan);
+        btn.addEventListener("click", function () {
+          setSubjectMenuOpen(false);
+          if (grp.entries.length) {
+            switchDiscipline(grp.entries[0].id);
+          }
+        });
+        els.disciplineTabs.appendChild(btn);
       });
-      els.disciplineTabs.appendChild(btn);
-    });
+    }
+
+    if (els.subjectMenuPopover && !els.subjectMenuPopover.hidden) {
+      renderSubjectMenuPopover();
+    }
 
     // On narrow screens the tab row scrolls sideways: keep the active tab visible.
     // (Set scrollLeft directly; scrollIntoView would also scroll the page.)
@@ -979,6 +1220,7 @@
         activeTab.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
       row.scrollLeft = Math.max(0, offset - (row.clientWidth - activeTab.offsetWidth) / 2);
     }
+    requestAnimationFrame(syncTopbarOffset);
   }
 
   function updateViewMenuBadge() {
@@ -2507,6 +2749,9 @@
   }
 
   function setViewMenuOpen(isOpen) {
+    if (isOpen && els.subjectMenuPopover && !els.subjectMenuPopover.hidden) {
+      setSubjectMenuOpen(false);
+    }
     els.viewMenuPopover.hidden = !isOpen;
     els.viewMenuBtn.setAttribute("aria-expanded", String(isOpen));
   }
@@ -3463,7 +3708,29 @@
       ) {
         setViewMenuOpen(false);
       }
+      var subjectBtn = document.getElementById("subject-menu-btn");
+      if (
+        els.subjectMenuPopover &&
+        !els.subjectMenuPopover.hidden &&
+        !els.subjectMenuPopover.contains(e.target) &&
+        (!subjectBtn || !subjectBtn.contains(e.target))
+      ) {
+        setSubjectMenuOpen(false);
+      }
     });
+
+    if (els.subjectMenuSearch) {
+      els.subjectMenuSearch.addEventListener("input", renderSubjectMenuPopover);
+      els.subjectMenuSearch.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          var firstItem = els.subjectMenuGrid && els.subjectMenuGrid.querySelector(".subject-menu-item");
+          if (firstItem) {
+            e.preventDefault();
+            firstItem.click();
+          }
+        }
+      });
+    }
 
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -3473,6 +3740,7 @@
       }
       if (e.key === "Escape") {
         if (!els.viewMenuPopover.hidden) setViewMenuOpen(false);
+        if (els.subjectMenuPopover && !els.subjectMenuPopover.hidden) setSubjectMenuOpen(false);
         var dialogOpen =
           els.addDialog.open ||
           (els.indexDialog && els.indexDialog.open) ||

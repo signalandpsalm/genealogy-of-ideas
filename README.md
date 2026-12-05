@@ -45,7 +45,7 @@ Each science is self-contained, so a thinker can have one entry per science, eac
 
 ## UI & Features
 
-- **Compact 2-Row Header + `View ▾` Menu**: Keeps the tree front and center. Secondary controls (`Direct Replies` vs. `Full Lineage`, reading status filter, `Cross-Tradition Bridges`, `Long-Range Links`, `Core Reading Path`, `Path Finder…`, `Export as Text (→)`, `Export JSON`, and `Import JSON`) live inside the **View** popover.
+- **Compact Hybrid Subject Switcher + `View ▾` Menu**: Keeps the header to one clean row—`ALL` plus a categorized, searchable **Sciences** dropdown (`Philosophy & Logic`, `Religion, Myth & Esoteric`, `Politics, Law & Economy`, `Science, Tech & Media`, `Arts & Mind`) alongside the active domain's sibling pills. Secondary controls (`Direct Replies` vs. `Full Lineage`, reading status filter, `Cross-Tradition Bridges`, `Long-Range Links`, `Core Reading Path`, `Path Finder…`, `Export as Text (→)`, `Export JSON`, and `Import JSON`) live inside the **View** popover.
   - **Cross-Tradition Bridges** off: bridges are hidden *and* left out of lineage highlighting.
   - **Long-Range Links** off: replies that skip an era are hidden at rest to reduce clutter, but still appear for the entry you select or hover.
 - **Master Index (`Index` / `Ctrl+K` / `Cmd+K`)**: Searchable directory across all entries and sciences—group **By Thinker (all their sciences)** (with a filter for thinkers appearing in 2+ sciences), A–Z by author or title (with letter jump bar), by science, or by chronological era, filter by science or reading status, and click any entry to jump straight to its card and open the inspector drawer.
