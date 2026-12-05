@@ -99,7 +99,7 @@
     pathIds: null, // a chain from the Path Finder, highlighted in ALL
     dashboardOpen: false,
     inspectorOpen: false,
-    inspectorCompact: false,
+    inspectorMode: "popup", // "popup" | "compact" | "docked"
     inspectorPos: null,
     miniMenuBookId: null,
   };
@@ -922,17 +922,26 @@
 
     card.addEventListener("click", function (e) {
       e.stopPropagation();
-      if (state.inspectorOpen && state.inspectorCompact) {
+      closeCardMiniMenu();
+      if (
+        state.inspectorOpen &&
+        (state.inspectorMode === "compact" || state.inspectorMode === "docked")
+      ) {
         state.selectedId = book.id;
         updateHighlights();
         renderInspector();
         return;
       }
+      state.selectedId = state.selectedId === book.id ? null : book.id;
+      updateHighlights();
+      syncHashToState();
+    });
+
+    card.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
       if (state.selectedId === book.id && els.cardMiniMenu && !els.cardMiniMenu.hidden) {
-        state.selectedId = null;
         closeCardMiniMenu();
-        updateHighlights();
-        syncHashToState();
         return;
       }
       state.selectedId = book.id;
@@ -942,22 +951,9 @@
       openCardMiniMenu(book.id, point);
     });
 
-    card.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      closeCardMiniMenu();
-      state.selectedId = state.selectedId === book.id ? null : book.id;
-      updateHighlights();
-      if (state.inspectorOpen) {
-        renderInspector();
-      } else {
-        syncHashToState();
-      }
-    });
-
     card.addEventListener("dblclick", function (e) {
       e.stopPropagation();
-      openInspector(book.id, false);
+      openInspector(book.id, "popup");
     });
 
     card.addEventListener("mouseenter", function () {
@@ -1842,11 +1838,15 @@
     }
 
     addMenuBtn("Open Details (90% popup)", "mini-menu-item--primary", function () {
-      openInspector(book.id, false);
+      openInspector(book.id, "popup");
     });
 
     addMenuBtn("Open Compact Window", "", function () {
-      openInspector(book.id, true);
+      openInspector(book.id, "compact");
+    });
+
+    addMenuBtn("Open Docked Right Panel", "", function () {
+      openInspector(book.id, "docked");
     });
 
     addMenuBtn(
@@ -1952,7 +1952,7 @@
   function applyInspectorWindowPosition() {
     var container = els.inspector;
     if (!container) return;
-    if (!state.inspectorCompact) {
+    if (state.inspectorMode !== "compact") {
       container.style.left = "";
       container.style.top = "";
       container.style.width = "";
@@ -1974,20 +1974,20 @@
     container.style.top = Math.round(top) + "px";
   }
 
-  function setInspectorCompact(compact) {
-    state.inspectorCompact = Boolean(compact);
-    if (!state.inspectorCompact) {
+  function setInspectorMode(mode) {
+    state.inspectorMode = mode || "popup";
+    if (state.inspectorMode !== "compact") {
       state.inspectorPos = null;
     }
     renderInspector();
   }
 
-  function openInspector(bookId, compact) {
+  function openInspector(bookId, mode) {
     if (!graph || !graph.byId.has(bookId)) return;
     closeCardMiniMenu();
     state.selectedId = bookId;
     state.inspectorOpen = true;
-    state.inspectorCompact = Boolean(compact);
+    state.inspectorMode = mode || "popup";
     updateHighlights();
     renderInspector();
     focusInspector();
@@ -2000,18 +2000,20 @@
       if (e.target.closest("button")) return;
       e.preventDefault();
       var container = els.inspector;
-      if (!state.inspectorCompact) {
+      if (state.inspectorMode !== "compact") {
         var w = Math.min(400, Math.round(window.innerWidth * 0.92));
-        state.inspectorCompact = true;
+        state.inspectorMode = "compact";
         state.inspectorPos = {
           left: Math.max(8, Math.min(e.clientX - w / 2, window.innerWidth - w - 8)),
           top: Math.max(8, e.clientY - 18),
         };
+        container.classList.remove("is-docked");
         container.classList.add("is-compact");
         if (els.inspectorBackdrop) els.inspectorBackdrop.hidden = true;
         applyInspectorWindowPosition();
-        var sizeBtn = container.querySelector(".inspector-size-btn");
-        if (sizeBtn) sizeBtn.textContent = "⤢ Expand 90%";
+        renderInspectorWinbarActions(container.querySelector(".inspector-winbar-actions"));
+        var lbl = container.querySelector(".inspector-win-label");
+        if (lbl) lbl.textContent = "Compact Window (drag to move · corner to resize)";
       }
       var rect = container.getBoundingClientRect();
       var offsetX = e.clientX - rect.left;
@@ -2254,13 +2256,50 @@
     return sec;
   }
 
+  function renderInspectorWinbarActions(winActions) {
+    if (!winActions) return;
+    winActions.innerHTML = "";
+
+    function makeModeBtn(label, title, targetMode) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn-secondary inspector-size-btn";
+      b.textContent = label;
+      b.title = title;
+      b.addEventListener("click", function () {
+        setInspectorMode(targetMode);
+      });
+      winActions.appendChild(b);
+    }
+
+    if (state.inspectorMode !== "compact") {
+      makeModeBtn("⤡ Compact", "Shrink into a small draggable window", "compact");
+    }
+    if (state.inspectorMode !== "docked") {
+      makeModeBtn("◫ Dock Right", "Dock as a right-hand side panel", "docked");
+    }
+    if (state.inspectorMode !== "popup") {
+      makeModeBtn("⤢ 90% Popup", "Expand to 90% floating popup", "popup");
+    }
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "inspector-close";
+    closeBtn.setAttribute("aria-label", "Close details panel");
+    closeBtn.textContent = "✕";
+    closeBtn.addEventListener("click", function () {
+      closeInspector(false);
+    });
+    winActions.appendChild(closeBtn);
+  }
+
   function renderInspector() {
     var container = els.inspector;
     container.innerHTML = "";
 
     var book = state.inspectorOpen && state.selectedId ? graph.byId.get(state.selectedId) : null;
     if (!book) {
-      container.classList.remove("is-open", "is-compact");
+      container.classList.remove("is-open", "is-compact", "is-docked");
       container.setAttribute("aria-hidden", "true");
       if (els.inspectorBackdrop) els.inspectorBackdrop.hidden = true;
       if (els.workspace) els.workspace.classList.remove("has-inspector");
@@ -2270,10 +2309,11 @@
     syncHashToState();
 
     container.classList.add("is-open");
-    container.classList.toggle("is-compact", state.inspectorCompact);
+    container.classList.toggle("is-compact", state.inspectorMode === "compact");
+    container.classList.toggle("is-docked", state.inspectorMode === "docked");
     container.setAttribute("aria-hidden", "false");
     if (els.inspectorBackdrop) {
-      els.inspectorBackdrop.hidden = state.inspectorCompact;
+      els.inspectorBackdrop.hidden = state.inspectorMode !== "popup";
     }
     applyInspectorWindowPosition();
 
@@ -2287,37 +2327,19 @@
     grip.textContent = "⋮⋮";
     var winLabel = document.createElement("span");
     winLabel.className = "inspector-win-label";
-    winLabel.textContent = state.inspectorCompact
-      ? "Compact Window (drag to move · corner to resize)"
-      : book.title + " · Drag bar to pop out small";
+    winLabel.textContent =
+      state.inspectorMode === "compact"
+        ? "Compact Window (drag to move · corner to resize)"
+        : state.inspectorMode === "docked"
+        ? "Docked Right · Drag bar to float"
+        : book.title + " · Drag bar to pop out small";
     winLeft.appendChild(grip);
     winLeft.appendChild(winLabel);
 
     var winActions = document.createElement("div");
     winActions.className = "inspector-winbar-actions";
+    renderInspectorWinbarActions(winActions);
 
-    var sizeBtn = document.createElement("button");
-    sizeBtn.type = "button";
-    sizeBtn.className = "btn-secondary inspector-size-btn";
-    sizeBtn.textContent = state.inspectorCompact ? "⤢ Expand 90%" : "⤡ Compact";
-    sizeBtn.title = state.inspectorCompact
-      ? "Expand back to 90% popup"
-      : "Shrink into a small draggable window";
-    sizeBtn.addEventListener("click", function () {
-      setInspectorCompact(!state.inspectorCompact);
-    });
-
-    var closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "inspector-close";
-    closeBtn.setAttribute("aria-label", "Close details panel");
-    closeBtn.textContent = "✕";
-    closeBtn.addEventListener("click", function () {
-      closeInspector(false);
-    });
-
-    winActions.appendChild(sizeBtn);
-    winActions.appendChild(closeBtn);
     winbar.appendChild(winLeft);
     winbar.appendChild(winActions);
     attachInspectorDrag(winbar);

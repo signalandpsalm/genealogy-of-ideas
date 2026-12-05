@@ -1147,6 +1147,25 @@ body {
   transform: none;
 }
 
+.inspector.is-docked {
+  top: 0;
+  right: 0;
+  left: auto;
+  width: min(390px, 94vw);
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  resize: none;
+  transform: translateX(100%);
+}
+
+.inspector.is-docked.is-open {
+  transform: translateX(0);
+}
+
 .inspector.is-dragging {
   transition: none !important;
   user-select: none;
@@ -1218,7 +1237,7 @@ body {
 }
 
 @media (min-width: 860px) {
-  .inspector:not(.is-compact) .inspector-grid {
+  .inspector:not(.is-compact):not(.is-docked) .inspector-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: 28px;
