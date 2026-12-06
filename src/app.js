@@ -52,10 +52,10 @@
 
   var SUBJECT_GROUPS = [
     {
-      id: "philosophy-logic",
-      label: "Philosophy & Logic",
+      id: "philosophy-language",
+      label: "Philosophy, Language & Thought",
       shortLabel: "Philosophy",
-      items: ["all-philosophy", "philosophy", "world-philosophy", "logic"],
+      items: ["all-philosophy", "philosophy", "world-philosophy", "logic", "linguistics", "rhetoric-propaganda", "education"],
     },
     {
       id: "religion-myth",
@@ -64,22 +64,28 @@
       items: ["bible", "christian-theology", "comparative-religion", "mythology", "occultism", "antichrist"],
     },
     {
-      id: "politics-law-econ",
-      label: "Politics, Law & Economy",
-      shortLabel: "Politics & Law",
-      items: ["political-science", "historiography", "economics", "libertarianism", "law", "sociology-anthropology"],
+      id: "politics-history-society",
+      label: "Politics, History & Society",
+      shortLabel: "Politics & History",
+      items: ["political-science", "historiography", "economics", "libertarianism", "law", "sociology-anthropology", "geography-cartography"],
     },
     {
-      id: "science-tech-media",
-      label: "Science, Tech & Media",
+      id: "science-nature-tech",
+      label: "Science, Nature & Tech",
       shortLabel: "Science & Tech",
-      items: ["science-mathematics", "engineering", "information-economics", "accelerationism", "media-theory"],
+      items: ["science-mathematics", "biology-medicine", "computer-science", "engineering", "information-economics", "accelerationism", "food-agriculture"],
+    },
+    {
+      id: "arts-media-culture",
+      label: "Arts, Media & Play",
+      shortLabel: "Arts & Media",
+      items: ["visual-art-architecture", "music", "cinema", "anime", "comics", "game-design", "media-theory"],
     },
     {
       id: "literature-mind",
-      label: "Literature, Mind & Culture",
-      shortLabel: "Arts & Mind",
-      items: ["literature-aesthetics", "cinema", "anime", "game-design", "science-fiction", "romanticism-alienation", "psychology", "warrior-philosophy"],
+      label: "Literature, Mythopoeia & Mind",
+      shortLabel: "Lit & Mind",
+      items: ["literature-aesthetics", "science-fiction", "fantasy", "horror-weird", "romanticism-alienation", "psychology", "warrior-philosophy"],
     },
   ];
 
