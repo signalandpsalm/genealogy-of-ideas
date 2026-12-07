@@ -1,11 +1,21 @@
 (function () {
   "use strict";
 
-  var DISCIPLINES = window.GenealogyDisciplines || [];
-  if (!Array.isArray(DISCIPLINES) || DISCIPLINES.length === 0) return;
+  var ALL_DISCIPLINES = window.GenealogyDisciplines || [];
+  if (!Array.isArray(ALL_DISCIPLINES) || ALL_DISCIPLINES.length === 0) return;
 
   var UNIVERSAL_ERAS = window.GenealogyUniversalEras || [];
-  var CROSS_LINKS = window.GenealogyCrossLinks || [];
+  var ALL_CROSS_LINKS = window.GenealogyCrossLinks || [];
+  var HIDDEN_POP_DISCIPLINES = {
+    fantasy: true,
+    "horror-weird": true,
+    comics: true,
+    anime: true,
+  };
+  var SHOW_POP_STORAGE_KEY = "ptree_show_pop_culture_v1";
+
+  var DISCIPLINES = [];
+  var CROSS_LINKS = [];
   var ACTIVE_DISCIPLINE_KEY = "ptree_active_discipline_v1";
   var SIDEBAR_KEY = "ptree_sidebar_collapsed_v1";
   var THEME_KEY = "ptree_theme_v1";
@@ -102,6 +112,7 @@
     showCross: false,
     showBridges: true,
     showCore: false,
+    showPopCulture: false,
     pathIds: null, // a chain from the Path Finder, highlighted in ALL
     dashboardOpen: false,
     inspectorOpen: false,
@@ -159,6 +170,7 @@
     toggleBridges: document.getElementById("toggle-bridges"),
     toggleCross: document.getElementById("toggle-cross"),
     toggleCore: document.getElementById("toggle-core"),
+    togglePopCulture: document.getElementById("toggle-pop-culture"),
     lineageHint: document.getElementById("lineage-hint"),
     lineageHintBridge: document.getElementById("lineage-hint-bridge"),
     lineageHintParallel: document.getElementById("lineage-hint-parallel"),
@@ -224,6 +236,24 @@
       localStorage.setItem(key, JSON.stringify(value));
     } catch (_) {
       // Ignore storage quota errors cleanly
+    }
+  }
+
+  function syncVisibleCatalog() {
+    DISCIPLINES = ALL_DISCIPLINES.filter(function (d) {
+      return state.showPopCulture || !HIDDEN_POP_DISCIPLINES[d.id];
+    });
+    var visibleEntryIds = new Set();
+    DISCIPLINES.forEach(function (d) {
+      (d.books || []).forEach(function (b) {
+        visibleEntryIds.add(b.id);
+      });
+    });
+    CROSS_LINKS = ALL_CROSS_LINKS.filter(function (link) {
+      return visibleEntryIds.has(link.from) && visibleEntryIds.has(link.to);
+    });
+    if (els.togglePopCulture) {
+      els.togglePopCulture.setAttribute("aria-pressed", String(state.showPopCulture));
     }
   }
 
@@ -4656,6 +4686,32 @@
       updateHighlights();
     });
 
+    if (els.togglePopCulture) {
+      els.togglePopCulture.addEventListener("click", function () {
+        state.showPopCulture = !state.showPopCulture;
+        try {
+          localStorage.setItem(SHOW_POP_STORAGE_KEY, String(state.showPopCulture));
+        } catch (_) {
+          // Ignore storage write errors
+        }
+        syncVisibleCatalog();
+        refreshStorageCaches();
+        var wasDash = state.dashboardOpen;
+        var nextDisc =
+          !state.showPopCulture && HIDDEN_POP_DISCIPLINES[state.disciplineId]
+            ? "all"
+            : state.disciplineId || "all";
+        var nextSel =
+          nextDisc !== state.disciplineId
+            ? null
+            : state.selectedId;
+        switchDiscipline(nextDisc, nextSel);
+        if (wasDash) {
+          setDashboardOpen(true);
+        }
+      });
+    }
+
     els.viewMenuBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       setViewMenuOpen(els.viewMenuPopover.hidden);
@@ -4978,6 +5034,12 @@
   function init() {
     initTheme();
     initSidebar();
+    try {
+      state.showPopCulture = localStorage.getItem(SHOW_POP_STORAGE_KEY) === "true";
+    } catch (_) {
+      state.showPopCulture = false;
+    }
+    syncVisibleCatalog();
     refreshStorageCaches();
     bindEvents();
     var start = parseHash();
