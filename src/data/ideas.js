@@ -5251,6 +5251,59 @@
             "note": "Omissions and conventions reveal political choices inside apparently neutral maps."
           }
         ]
+      },
+      {
+        "id": "reliance",
+        "label": "Self-reliance",
+        "summary": "How far can a person or household live without depending on others, and should they?",
+        "group": "markets",
+        "related": [
+          "labor",
+          "utopia",
+          "ecology"
+        ],
+        "works": [
+          {
+            "id": "sv-defoe",
+            "role": "origin",
+            "note": "One man rebuilds the comforts of a household alone, with tools saved from a wreck."
+          },
+          {
+            "id": "sv-emerson",
+            "role": "develops",
+            "note": "Independence is first of all a matter of thinking for oneself."
+          },
+          {
+            "id": "eco-walden",
+            "role": "applies",
+            "note": "Thoreau tests how little a person needs by living beside a pond."
+          },
+          {
+            "id": "sv-kropotkin",
+            "role": "challenges",
+            "note": "Species and societies last by helping each other, not by standing alone."
+          },
+          {
+            "id": "sv-borsodi",
+            "role": "applies",
+            "note": "A family can produce at home much of what it used to buy."
+          },
+          {
+            "id": "sv-seymour",
+            "role": "revives",
+            "note": "A few acres and many skills make a household less of a mere consumer."
+          },
+          {
+            "id": "sv-tappan",
+            "role": "develops",
+            "note": "Independence comes to include the defence of a home when order fails."
+          },
+          {
+            "id": "sv-hopkins",
+            "role": "challenges",
+            "note": "The unit that must become resilient is the town, not the household."
+          }
+        ]
       }
     ]
   };

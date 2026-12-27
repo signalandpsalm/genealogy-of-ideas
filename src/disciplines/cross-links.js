@@ -9683,5 +9683,98 @@
       note: "The same author's stage and prose works.",
       cross: false
     },
+    {
+      from: "bib-genesis",
+      to: "sv-joseph",
+      kind: "same-work",
+      note: "The story of Joseph closes the book of Genesis.",
+      cross: false
+    },
+    {
+      from: "eco-walden",
+      to: "sv-nearing",
+      kind: "parallel",
+      note: "The Nearings, like Thoreau, wrote a guide to living deliberately on little.",
+      cross: false
+    },
+    {
+      from: "eco-walden",
+      to: "sv-krakauer",
+      note: "McCandless read Thoreau closely, and Krakauer uses Walden to frame his search.",
+      cross: true
+    },
+    {
+      from: "hobbes-leviathan",
+      to: "sv-lucifer",
+      kind: "parallel",
+      note: "The comet returns a modern country to something like Hobbes’s state of nature.",
+      cross: true
+    },
+    {
+      from: "bio-darwin-wallace",
+      to: "sv-kropotkin",
+      note: "Accepts natural selection but argues that cooperation is as important as competition.",
+      cross: false
+    },
+    {
+      from: "econ-malthus",
+      to: "sv-kropotkin",
+      note: "Denies that scarcity must set members of a species against each other.",
+      cross: true
+    },
+    {
+      from: "eco-limits",
+      to: "sv-hopkins",
+      note: "Takes a finite supply of oil as the reason for towns to plan for using less.",
+      cross: false
+    },
+    {
+      from: "psy-frankl",
+      to: "sv-gonzales",
+      kind: "parallel",
+      note: "Shares Frankl’s point that a purpose helps people endure what they cannot change.",
+      cross: false
+    },
+    {
+      from: "sv-stewart",
+      to: "hw-matheson-legend",
+      kind: "parallel",
+      note: "Matheson too leaves a man in an emptied California, but gives the world to its new inhabitants.",
+      cross: false
+    },
+    {
+      from: "sv-frank",
+      to: "sf-miller-leibowitz",
+      kind: "parallel",
+      note: "Published in the same year: one novel follows a town for a year after the war, the other follows a monastery for centuries.",
+      cross: false
+    },
+    {
+      from: "sv-defoe",
+      to: "gd-minecraft",
+      kind: "parallel",
+      note: "Crusoe’s cycle of gathering, making and building a shelter, as a game.",
+      cross: true
+    },
+    {
+      from: "sv-tappan",
+      to: "lib-seasteading",
+      kind: "parallel",
+      note: "Both look for safety in leaving, one for the country town and the other for the sea.",
+      cross: false
+    },
+    {
+      from: "sv-kahn",
+      to: "war-schelling",
+      kind: "parallel",
+      note: "Both worked on nuclear strategy around RAND; Schelling looked at bargaining before war, Kahn at what follows it.",
+      cross: false
+    },
+    {
+      from: "sf-octavia-butler",
+      to: "sv-parable",
+      note: "The same author moves from time travel and aliens to a collapse close to home.",
+      cross: false
+    },
   ];
 })();

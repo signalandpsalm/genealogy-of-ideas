@@ -18,7 +18,7 @@
     var byId = new Map(data.nodes.map(function (n) { return [n.id, n]; }));
     return (window.GenealogyDebates || []).map(function (d) {
       return {
-        id: d.id, topic: d.topic, question: d.question, when: d.when,
+        id: d.id, group: d.group, topic: d.topic, question: d.question, when: d.when,
         sides: d.sides.map(function (s) {
           return { name: s.name, claim: s.claim, works: s.works.map(function (id) { return byId.get(id); }).filter(Boolean) };
         }).filter(function (s) { return s.works.length; }),
@@ -97,8 +97,13 @@
     var page = el("div", "debates-page");
     page.appendChild(el("h2", "debates-title", "Debates"));
     page.appendChild(el("p", "debates-intro", "Famous disagreements, side by side. The claims are short paraphrases; open the works for more."));
-    var list = el("div", "debates-list");
+    var lists = new Map();
     usable().forEach(function (d) {
+      var group = d.group || "Across the centuries";
+      if (!lists.has(group)) {
+        page.appendChild(el("h3", "debates-group", group));
+        lists.set(group, page.appendChild(el("div", "debates-list")));
+      }
       var btn = el("button", "debate-card");
       btn.type = "button";
       btn.dataset.id = d.id;
@@ -106,9 +111,8 @@
       btn.appendChild(el("span", "debate-question", d.question));
       btn.appendChild(el("span", "debate-names", d.sides.map(function (s) { return s.name; }).join("  /  ")));
       btn.addEventListener("click", function () { openId = d.id; render(); });
-      list.appendChild(btn);
+      lists.get(group).appendChild(btn);
     });
-    page.appendChild(list);
     root.replaceChildren(page);
   }
 

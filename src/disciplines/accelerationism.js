@@ -698,6 +698,22 @@
         r("acc-good", "Extends Good's ultraintelligent machine to uploading and robotic descendants.")],
       },
       {
+        id: "acc-kurzweil-intelligent",
+        title: "The Age of Intelligent Machines",
+        author: "Ray Kurzweil",
+        year: "1990",
+        era: "acceleration",
+        universalEra: "later",
+        tradition: "singularity",
+        tagline: "Computers will match one human skill after another, on a schedule that can be forecast.",
+        summary:
+          "Already known for machines that read print aloud to blind people, Kurzweil gathered a history of artificial intelligence with essays by other researchers and added his own predictions. He expected a computer to beat the world chess champion around the end of the decade; Deep Blue beat Garry Kasparov in 1997. The habit of putting dates on progress begins here.",
+        repliesTo: [
+          r("acc-turing", "Takes Turing's test as the goal and tries to say when machines will reach it."),
+          r("acc-lovelace", "Answers the claim that machines can originate nothing with a history of what they had learned to do."),
+        ],
+      },
+      {
         id: "acc-vinge",
         title: "The Coming Technological Singularity",
         author: "Vernor Vinge",
@@ -828,6 +844,22 @@
         ],
       },
       {
+        id: "acc-kurzweil-returns",
+        title: "The Law of Accelerating Returns",
+        author: "Ray Kurzweil",
+        year: "2001",
+        era: "acceleration",
+        universalEra: "later",
+        tradition: "singularity",
+        tagline: "Progress feeds on itself, so its pace keeps growing exponentially.",
+        summary:
+          "In this online essay Kurzweil argued that evolution and technology use each stage to build the next, so the rate of change itself rises. Moore's law was only the latest of several computing trends to grow exponentially, and when chips reach their limit another method should take over. On that reckoning the twenty-first century would bring about 20,000 years of progress at the pace of the year 2000.",
+        repliesTo: [
+          r("acc-kurzweil", "States in full the law behind the forecasts of The Age of Spiritual Machines."),
+          r("acc-adams", "Repeats, with data on computing, Adams's attempt to find a law of acceleration in history."),
+        ],
+      },
+      {
         id: "acc-negri",
         title: "Marx beyond Marx & Empire",
         author: "Antonio Negri (with Michael Hardt)",
@@ -930,6 +962,38 @@
         summary:
           "In the climax of the manga, the villains' 'Eye of the Moon Plan' casts an illusion from the moon that traps every human in an endless dream where each lives out their own wishes, a world without loss, war or suffering, while their bodies are bound in a giant tree. The heroes fight to wake everyone. The Vanyic Manifesto takes its 'Tsukuyomi' event from it.",
         repliesTo: [r("acc-matrix", "Another plan to plug humanity into an illusion, this time to end suffering by fulfilling each person's desires.")],
+      },
+      {
+        id: "acc-allen-greaves",
+        title: "The Singularity Isn't Near",
+        author: "Paul Allen & Mark Greaves",
+        year: "2011",
+        era: "acceleration",
+        universalEra: "later",
+        tradition: "critique",
+        tagline: "Understanding the mind gets harder as we go: a complexity brake on the Singularity.",
+        summary:
+          "Microsoft's co-founder and a computer scientist answered Kurzweil in MIT Technology Review. Faster hardware is not enough, they argued: software must capture how intelligence works, and each advance in brain science uncovers further complexity that slows the next. Laws of accelerating returns are observed trends, not laws of nature. Kurzweil replied in the same magazine that they underestimated exponential progress.",
+        repliesTo: [
+          r("acc-kurzweil", "Rejects the 2045 date: insight into the mind does not grow exponentially."),
+          r("acc-kurzweil-returns", "Calls the law of accelerating returns a past trend that may stop, not a law."),
+        ],
+      },
+      {
+        id: "acc-kurzweil-mind",
+        title: "How to Create a Mind",
+        author: "Ray Kurzweil",
+        year: "2012",
+        era: "acceleration",
+        universalEra: "later",
+        tradition: "singularity",
+        tagline: "The neocortex is a hierarchy of pattern recognizers, and one could be built.",
+        summary:
+          "Kurzweil proposed that the neocortex repeats one basic circuit, a pattern recognizer, some 300 million times in layers that run from simple shapes to abstract ideas. If so, a digital neocortex could be built and extended without the limits of the skull. Critics found the theory too simple to explain the brain. He joined Google soon after the book appeared.",
+        repliesTo: [
+          r("acc-allen-greaves", "Answers the complexity brake: the brain repeats a simple design many times over."),
+          r("acc-turing", "Offers a design for the thinking machine whose test Turing described."),
+        ],
       },
       {
         id: "acc-dark-enlightenment",

@@ -83,7 +83,7 @@
       id: "politics-history-society",
       label: "Politics, History & Society",
       shortLabel: "Politics & History",
-      items: ["political-science", "historiography", "economics", "libertarianism", "law", "sociology-anthropology", "gender-feminism", "geography-cartography"],
+      items: ["political-science", "historiography", "economics", "libertarianism", "survivalism", "law", "sociology-anthropology", "gender-feminism", "geography-cartography"],
     },
     {
       id: "science-nature-tech",
