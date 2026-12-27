@@ -136,7 +136,7 @@
         id: "lib-cantillon",
         title: "Essay on the Nature of Trade in General",
         author: "Richard Cantillon",
-        year: "c. 1730",
+        year: "c. 1730 (published 1755)",
         era: "roots",
         tradition: "econ",
         tagline: "The entrepreneur as risk-taker, and the first theory of the market process.",

@@ -139,5 +139,6 @@
     },
     unmount: function () { root = data = null; },
     back: back,
+    show: function (id) { openId = id; render(); },
   });
 })(window.GenealogyApp);

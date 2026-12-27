@@ -397,7 +397,7 @@
       <div class="modal-body">
         <div class="form-grid">
           <label class="field" id="add-book-discipline-field" hidden>
-            <span>Science / Discipline *</span>
+            <span>Subject *</span>
             <select name="discipline" id="add-book-discipline"></select>
           </label>
           <label class="field">
@@ -477,17 +477,19 @@
           id="index-search"
           type="search"
           class="index-search-input"
-          placeholder="Filter by author, title, year, tagline, or science..."
+          placeholder="Search people, works, ideas, debates, years…"
+          aria-label="Search everything"
           autocomplete="off"
         />
         <select id="index-group-by" class="select-control" aria-label="Group index by">
+          <option value="best">Best match</option>
           <option value="thinker" selected>By Thinker</option>
           <option value="author">A–Z by Author</option>
           <option value="title">A–Z by Title</option>
-          <option value="discipline">By Science</option>
+          <option value="discipline">By Subject</option>
           <option value="era">By Chronological Era</option>
         </select>
-        <select id="index-discipline-filter" class="select-control" aria-label="Filter by science"></select>
+        <select id="index-discipline-filter" class="select-control" aria-label="Filter by subject"></select>
         <select id="index-status-filter" class="select-control" aria-label="Filter by reading status">
           <option value="all">All statuses</option>
           <option value="unread">Unread</option>

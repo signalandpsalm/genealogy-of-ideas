@@ -806,12 +806,12 @@
         id: "theo-erasmus",
         title: "Novum Instrumentum (Greek New Testament) & Praise of Folly",
         author: "Desiderius Erasmus",
-        year: "1516",
+        year: "1511 / 1516",
         era: "reformation",
         tradition: "catholic",
         tagline: "Ad fontes ('back to the sources'): critical Greek New Testament and satire of clerical corruption.",
         summary:
-          "Publishes the first printed Greek New Testament alongside a fresh Latin translation—exposing Vulgate errors like 'do penance' vs. 'repent'—and mocks Scholastic hair-splitting and corrupt friars, while remaining loyal to Catholic unity.",
+          "Brings out the first Greek New Testament to be published in print, alongside a fresh Latin translation—exposing Vulgate errors like 'do penance' vs. 'repent'—and mocks Scholastic hair-splitting and corrupt friars, while remaining loyal to Catholic unity.",
         repliesTo: [
           {
             id: "theo-lombard",

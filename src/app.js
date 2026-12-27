@@ -624,7 +624,11 @@
   // Keep the address bar on what is open, without adding a history step per click.
   function syncHashToState() {
     if (!state.disciplineId) return;
-    var want = state.extraView ? "#view=" + state.extraView : hashFor(state.disciplineId, state.selectedId);
+    var want = state.extraView
+      ? "#view=" + state.extraView
+      : state.dashboardOpen
+        ? "#view=overview"
+        : hashFor(state.disciplineId, state.selectedId);
     if (window.location.hash === want) return;
     try {
       window.history.replaceState(null, "", want);
@@ -4187,11 +4191,55 @@
       if (state.selectedId) closeInspector();
       renderDashboard();
       window.scrollTo({ top: 0, behavior: "auto" });
+      syncHashToState();
     } else {
       renderActiveFilterBar();
       scheduleEdgeRedraw();
     }
     renderSidebar();
+  }
+
+  // The Overview's way in: trails first, then each view and what it answers.
+  var VIEW_GUIDE = [
+    ["trails", "Trails", "Follow one question from work to work."],
+    ["debates", "Debates", "Famous disagreements, side by side."],
+    ["rivers", "Ideas", "One idea across the centuries."],
+    ["world", "World", "Where each work was written, and when."],
+    ["wheel", "Wheel", "Which subjects answer each other most."],
+    ["influence", "Influence", "Which works drew the most replies."],
+    ["map", "Idea Map", "Every work and every reply at once."],
+    [null, "Path Finder", "How one work leads to another."],
+  ];
+
+  function buildExplorePanel() {
+    var panel = document.createElement("section");
+    panel.className = "dash-explore";
+    var title = document.createElement("h2");
+    title.className = "dash-panel-title";
+    title.textContent = "Ways to explore";
+    panel.appendChild(title);
+    var grid = document.createElement("div");
+    grid.className = "dash-explore-grid";
+    VIEW_GUIDE.forEach(function (v) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dash-explore-btn";
+      var name = document.createElement("span");
+      name.className = "dash-entry-title";
+      name.textContent = v[1];
+      var what = document.createElement("span");
+      what.className = "dash-entry-meta";
+      what.textContent = v[2];
+      btn.appendChild(name);
+      btn.appendChild(what);
+      btn.addEventListener("click", function () {
+        if (v[0]) openExtraView(v[0]);
+        else openPathFinder(null);
+      });
+      grid.appendChild(btn);
+    });
+    panel.appendChild(grid);
+    return panel;
   }
 
   function renderDashboard() {
@@ -4235,17 +4283,16 @@
     var hText = document.createElement("div");
     var h1 = document.createElement("h1");
     h1.className = "dash-title";
-    h1.textContent = "Reading Overview";
+    var started = totalRead + totalReading + totalNotes > 0;
+    h1.textContent = started ? "Your reading" : "Who answered whom";
     var sub = document.createElement("p");
     sub.className = "dash-subtitle";
     sub.textContent =
-      "Progress across " +
+      (started ? "" : "A map of how ideas answered earlier ideas: ") +
+      totalEntries.toLocaleString("en") +
+      " works in " +
       DISCIPLINES.length +
-      " subjects, " +
-      totalEntries +
-      " works, and " +
-      CROSS_LINKS.length +
-      " cross-science bridges.";
+      " subjects, joined by the replies between them.";
     hText.appendChild(h1);
     hText.appendChild(sub);
 
@@ -4254,25 +4301,17 @@
     var btnAll = document.createElement("button");
     btnAll.type = "button";
     btnAll.className = "btn-primary";
-    btnAll.textContent = "Explore ALL Tree";
+    btnAll.textContent = "Open the whole tree";
     btnAll.addEventListener("click", function () {
       switchDiscipline("all");
     });
     var btnIndex = document.createElement("button");
     btnIndex.type = "button";
     btnIndex.className = "btn-secondary";
-    btnIndex.textContent = isPhone() ? "Master Index" : "Master Index (Ctrl+K)";
+    btnIndex.textContent = isPhone() ? "Search everything" : "Search everything (Ctrl+K)";
     btnIndex.addEventListener("click", openIndexModal);
-    var btnPath = document.createElement("button");
-    btnPath.type = "button";
-    btnPath.className = "btn-secondary";
-    btnPath.textContent = "Path Finder…";
-    btnPath.addEventListener("click", function () {
-      openPathFinder(null);
-    });
     actions.appendChild(btnAll);
     actions.appendChild(btnIndex);
-    actions.appendChild(btnPath);
     header.appendChild(hText);
     header.appendChild(actions);
     frag.appendChild(header);
@@ -4301,8 +4340,8 @@
       },
       {
         value: String(CROSS_LINKS.length),
-        label: "Cross-Science Bridges",
-        sub: "Across " + DISCIPLINES.length + " disciplines",
+        label: "Links Between Subjects",
+        sub: "Across " + DISCIPLINES.length + " subjects",
         pct: 100,
       },
     ];
@@ -4330,7 +4369,8 @@
       card.appendChild(track);
       kpis.appendChild(card);
     });
-    frag.appendChild(kpis);
+    if (started) frag.appendChild(kpis);
+    frag.appendChild(buildExplorePanel());
 
     // Two-column body
     var twoCol = document.createElement("div");
@@ -4389,7 +4429,7 @@
     rightPanel.className = "dash-panel";
     var rightTitle = document.createElement("h2");
     rightTitle.className = "dash-panel-title";
-    rightTitle.textContent = "Progress by Domain & Science";
+    rightTitle.textContent = started ? "Progress by subject" : "Subjects";
     rightPanel.appendChild(rightTitle);
 
     var domList = document.createElement("div");
@@ -4713,6 +4753,27 @@
     return people;
   }
 
+  // How many replies touch each entry, either way.
+  function getReplyCounts() {
+    var counts = new Map();
+    function bump(id) {
+      counts.set(id, (counts.get(id) || 0) + 1);
+    }
+    DISCIPLINES.forEach(function (disc) {
+      getAllBooksForDiscipline(disc).forEach(function (book) {
+        (book.repliesTo || []).forEach(function (ref) {
+          bump(ref.id);
+          bump(book.id);
+        });
+      });
+    });
+    CROSS_LINKS.forEach(function (l) {
+      bump(l.from);
+      bump(l.to);
+    });
+    return counts;
+  }
+
   function collectAllIndexEntries() {
     var universalRank = new Map();
     UNIVERSAL_ERAS.forEach(function (era, idx) {
@@ -4803,6 +4864,188 @@
   var indexObserver = null;
   var fillIndexBlock = null;
 
+  // ---------- Search ----------
+  // Words match from their start ("war" finds "warfare", not "Toyota"), accents and
+  // apostrophes don't matter, and a misspelt name falls back to the nearest one.
+  function searchWords(text) {
+    var s = normalizeForSort(text).replace(/[\u02b0-\u02ff]/g, "");
+    var plain = s.replace(/['’‘]/g, "");
+    if (plain !== s) s = plain + " " + s;
+    return " " + s.replace(/[\s\-‐-―'’‘"“”.,:;!?()[\]{}<>\/&·…«»『』「」=+*|]+/g, " ").trim() + " ";
+  }
+
+  function hasWord(words, token) {
+    // Chinese and Japanese are written without spaces, so there any position counts.
+    return words.indexOf(/[^\u0000-\u024f]/.test(token) ? token : " " + token) !== -1;
+  }
+
+  function hasAllWords(words, tokens) {
+    return tokens.every(function (t) {
+      return hasWord(words, t);
+    });
+  }
+
+  var searchFields = new Map();
+
+  function fieldsFor(entry) {
+    var f = searchFields.get(entry.id);
+    if (!f || f.source !== entry.searchBlob) {
+      f = {
+        source: entry.searchBlob,
+        title: searchWords(entry.title),
+        author: searchWords(entry.author),
+        tagline: searchWords(entry.tagline),
+        all: searchWords(entry.searchBlob),
+      };
+      searchFields.set(entry.id, f);
+    }
+    return f;
+  }
+
+  // How well an entry answers the search; 0 means not at all.
+  function scoreEntry(entry, tokens) {
+    var f = fieldsFor(entry);
+    if (!hasAllWords(f.all, tokens)) return 0;
+    var phrase = " " + tokens.join(" ");
+    if (f.title === phrase + " ") return 100;
+    if (f.author.indexOf(phrase + " ") !== -1) return 80;
+    if (f.title.indexOf(phrase + " ") !== -1) return 70;
+    if (f.title.indexOf(phrase) !== -1 || f.author.indexOf(phrase) !== -1) return 60;
+    if (hasAllWords(f.title, tokens)) return 50;
+    if (hasAllWords(f.author + f.title, tokens)) return 45;
+    if (f.tagline.indexOf(phrase + " ") !== -1) return 30;
+    if (hasAllWords(f.tagline, tokens)) return 20;
+    return 10;
+  }
+
+  // Edits needed to turn one word into another, swaps included; gives up past the limit.
+  function editDistance(a, b, limit) {
+    if (Math.abs(a.length - b.length) > limit) return limit + 1;
+    var before = null;
+    var prev = [];
+    for (var j = 0; j <= b.length; j++) prev.push(j);
+    for (var i = 1; i <= a.length; i++) {
+      var row = [i];
+      var best = i;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        var v = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, before[j - 2] + 1);
+        row.push(v);
+        if (v < best) best = v;
+      }
+      if (best > limit) return limit + 1;
+      before = prev;
+      prev = row;
+    }
+    return prev[b.length];
+  }
+
+  // The nearest real words for a search that found nothing, or null.
+  function correctTokens(tokens, entries) {
+    var counts = new Map();
+    entries.forEach(function (e) {
+      var f = fieldsFor(e);
+      (f.author + f.title).split(" ").forEach(function (w) {
+        if (w.length > 3) counts.set(w, (counts.get(w) || 0) + 1);
+      });
+    });
+    var changed = false;
+    var fixed = tokens.map(function (t) {
+      if (t.length < 4 || entries.some(function (e) { return hasWord(fieldsFor(e).all, t); })) return t;
+      var limit = t.length > 6 ? 2 : 1;
+      var best = null;
+      counts.forEach(function (n, w) {
+        var d = editDistance(t, w, limit);
+        if (d <= limit && (!best || d < best.d || (d === best.d && n > best.n))) best = { w: w, d: d, n: n };
+      });
+      if (!best) return t;
+      changed = true;
+      return best.w;
+    });
+    return changed ? fixed : null;
+  }
+
+  // Ideas, debates, trails and subjects that answer the search, best first.
+  function findTopics(tokens) {
+    var seen = new Set();
+    var found = [];
+    function add(kind, name, more, open) {
+      var label = searchWords(name);
+      var phrase = " " + tokens.join(" ");
+      var score = label === phrase + " " ? 4 : label.indexOf(phrase) !== -1 ? 3 : hasAllWords(label, tokens) ? 2 :
+        tokens.every(function (t) { return (label + searchWords(more)).indexOf(" " + t + " ") !== -1; }) ? 1 : 0;
+      if (score) found.push({ kind: kind, name: name, more: more, score: score, open: open });
+    }
+    function inView(view, id) {
+      return function () {
+        openExtraView(view);
+        var v = extraViews.get(view);
+        if (v && v.show) v.show(id);
+      };
+    }
+    DISCIPLINES.forEach(function (d) {
+      getAllBooksForDiscipline(d).forEach(function (b) { seen.add(b.id); });
+      add("Subject", d.name, d.shortName || "", function () { switchDiscipline(d.id); });
+    });
+    function visible(ids, least) {
+      return ids.filter(function (id) { return seen.has(id); }).length >= least;
+    }
+    ((window.GenealogyIdeas || {}).ideas || []).forEach(function (i) {
+      if (visible(i.works.map(function (w) { return w.id; }), 1)) add("Idea", i.label, i.summary, inView("rivers", i.id));
+    });
+    (window.GenealogyDebates || []).forEach(function (d) {
+      var sides = d.sides.filter(function (s) { return visible(s.works, 1); });
+      if (sides.length > 1) add("Debate", d.question, d.topic + ": " + sides.map(function (s) { return s.name; }).join(" / "), inView("debates", d.id));
+    });
+    (window.GenealogyTrails || []).forEach(function (t) {
+      if (visible(t.stops.map(function (s) { return s[0]; }), 3)) add("Trail", t.title, t.intro, inView("trails", t.id));
+    });
+    return found.sort(function (a, b) { return b.score - a.score; }).slice(0, 6);
+  }
+
+  function buildTopics(topics) {
+    var section = document.createElement("section");
+    section.className = "index-topics";
+    section.setAttribute("aria-label", "Ideas, debates, trails and subjects");
+    topics.forEach(function (t) {
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "index-row index-topic";
+      var kind = document.createElement("span");
+      kind.className = "index-topic-kind";
+      kind.textContent = t.kind;
+      var main = document.createElement("span");
+      main.className = "index-row-main";
+      var name = document.createElement("span");
+      name.className = "index-row-title";
+      name.textContent = t.name;
+      main.appendChild(name);
+      if (t.kind !== "Subject") {
+        var more = document.createElement("span");
+        more.className = "index-row-tagline";
+        more.textContent = t.more;
+        main.appendChild(more);
+      }
+      row.appendChild(kind);
+      row.appendChild(main);
+      row.addEventListener("click", function () {
+        els.indexDialog.close();
+        t.open();
+      });
+      section.appendChild(row);
+    });
+    return section;
+  }
+
+  // Typing sorts by best match; clearing the box goes back to the list by thinker.
+  function onIndexSearchInput() {
+    var typed = Boolean(els.indexSearch.value.trim());
+    if (typed && els.indexGroupBy.value === "thinker") els.indexGroupBy.value = "best";
+    else if (!typed && els.indexGroupBy.value === "best") els.indexGroupBy.value = "thinker";
+    renderIndexModal();
+  }
+
   function renderIndexModal() {
     if (!els.indexResults) return;
     if (indexObserver) indexObserver.disconnect();
@@ -4810,20 +5053,37 @@
     indexBlocks = [];
     indexLetterBlocks = new Map();
     var allEntries = collectAllIndexEntries();
-    var queryTokens = normalizeForSort(els.indexSearch.value).split(/\s+/).filter(Boolean);
+    var queryTokens = searchWords(els.indexSearch.value.replace(/['’‘]/g, "")).split(" ").filter(Boolean);
     var discFilter = els.indexDisciplineFilter.value || "all";
     var statusFilter = els.indexStatusFilter.value || "all";
     var groupBy = els.indexGroupBy.value || "thinker";
+    if (groupBy === "best" && !queryTokens.length) groupBy = "thinker";
     var multiOnly = Boolean(els.indexMultiOnly && els.indexMultiOnly.checked);
 
-    var filtered = allEntries.filter(function (entry) {
+    var inFilters = allEntries.filter(function (entry) {
       if (discFilter !== "all" && entry.disciplineId !== discFilter) return false;
-      if (statusFilter !== "all" && entry.status !== statusFilter) return false;
-      for (var i = 0; i < queryTokens.length; i++) {
-        if (entry.searchBlob.indexOf(queryTokens[i]) === -1) return false;
-      }
-      return true;
+      return statusFilter === "all" || entry.status === statusFilter;
     });
+    var scores = new Map();
+    function matches(tokens) {
+      if (!tokens.length) return inFilters.slice();
+      return inFilters.filter(function (entry) {
+        var score = scoreEntry(entry, tokens);
+        if (score) scores.set(entry, score);
+        return score > 0;
+      });
+    }
+    var filtered = matches(queryTokens);
+    var topics = queryTokens.length ? findTopics(queryTokens) : [];
+    var corrected = null;
+    if (queryTokens.length && !filtered.length && !topics.length) {
+      corrected = correctTokens(queryTokens, allEntries);
+      if (corrected) {
+        filtered = matches(corrected);
+        topics = findTopics(corrected);
+        if (!filtered.length && !topics.length) corrected = null;
+      }
+    }
 
     var thinkers = buildThinkers(allEntries);
     var multiCount = thinkers.filter(function (p) {
@@ -4872,6 +5132,16 @@
         items.forEach(function (e) {
           shown.add(e);
         });
+      });
+    } else if (groupBy === "best") {
+      // Equal matches: the work with more replies comes first.
+      var degree = getReplyCounts();
+      filtered.sort(function (a, b) {
+        return scores.get(b) - scores.get(a) || (degree.get(b.id) || 0) - (degree.get(a.id) || 0);
+      });
+      if (filtered.length) groups.push({ key: "best", label: topics.length ? "Works" : "Best matches", letter: "", items: filtered });
+      filtered.forEach(function (entry) {
+        shown.add(entry);
       });
     } else {
       filtered.sort(function (a, b) {
@@ -4961,6 +5231,14 @@
     }
 
     els.indexResults.innerHTML = "";
+    if (corrected) {
+      var note = document.createElement("p");
+      note.className = "index-corrected";
+      note.textContent = "Nothing found for “" + els.indexSearch.value.trim() + "”. Showing “" + corrected.join(" ") + "” instead.";
+      els.indexResults.appendChild(note);
+    }
+    if (topics.length) els.indexResults.appendChild(buildTopics(topics));
+    if (!groups.length && topics.length) return;
     if (!groups.length) {
       var empty = document.createElement("div");
       empty.className = "index-empty";
@@ -5789,7 +6067,7 @@
           els.indexDialog.close();
         }
       });
-      els.indexSearch.addEventListener("input", renderIndexModal);
+      els.indexSearch.addEventListener("input", onIndexSearchInput);
       els.indexGroupBy.addEventListener("change", renderIndexModal);
       els.indexDisciplineFilter.addEventListener("change", renderIndexModal);
       els.indexStatusFilter.addEventListener("change", renderIndexModal);
@@ -5870,6 +6148,7 @@
 
     // Back/forward, or a pasted entry link: open the view and entry it names.
     window.addEventListener("hashchange", function () {
+      if (viewFromHash() === "overview") return state.dashboardOpen ? undefined : setDashboardOpen(true);
       if (viewFromHash()) return openExtraView(viewFromHash());
       var target = parseHash();
       if (!target.view) return;
@@ -5930,7 +6209,16 @@
     bindEvents();
     var start = parseHash();
     linkedView = viewFromHash();
+    // A first visit opens on the Overview, and keeps doing so until a subject is chosen.
+    var firstVisit = false;
+    try {
+      firstVisit = !start.view && !linkedView && !localStorage.getItem(ACTIVE_DISCIPLINE_KEY);
+    } catch (_) {
+      // Without storage every visit looks like the first; open the tree as before.
+    }
     switchDiscipline(start.view || resolveInitialDisciplineId(), start.entry);
+    if (firstVisit) localStorage.removeItem(ACTIVE_DISCIPLINE_KEY);
+    if (firstVisit || linkedView === "overview") setDashboardOpen(true);
     watchTopbarHeight();
   }
 

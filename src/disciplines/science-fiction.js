@@ -340,7 +340,7 @@
       },
       {
         id: "sf-orwell",
-        title: "Nineteen Eighty-Four",
+        title: "Nineteen Eighty-Four (1984)",
         author: "George Orwell",
         year: "1949",
         era: "sf-golden",
