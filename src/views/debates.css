@@ -203,3 +203,52 @@
     min-height: 44px;
   }
 }
+
+/* Trails: numbered stops down one line */
+.trail-stops {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stop;
+}
+.trail-stop {
+  position: relative;
+  padding: 0 0 26px 46px;
+  counter-increment: stop;
+}
+.trail-stop::before {
+  content: counter(stop);
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--subject);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+.trail-stop.is-read::before {
+  content: "✓";
+}
+.trail-stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-strong);
+}
+.trail-why {
+  margin: 3px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.45;
+}

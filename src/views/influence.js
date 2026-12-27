@@ -38,6 +38,27 @@
     });
   }
 
+  // Weighted: a link from a work that itself shaped a lot counts for more, and each later work
+  // shares its weight among everything it replies to (the idea behind PageRank). Top work = 100.
+  function weigh(data, rows) {
+    var at = new Map(), parents = data.nodes.map(function () { return []; });
+    data.nodes.forEach(function (n, i) { at.set(n.id, i); });
+    data.links.forEach(function (l) {
+      var a = at.get(l.from), b = at.get(l.to);
+      if (a !== undefined && b !== undefined && parents[b].indexOf(a) < 0) parents[b].push(a);
+    });
+    var score = parents.map(function () { return 1; });
+    for (var pass = 0; pass < 60; pass++) {
+      var next = parents.map(function () { return 0.15; });
+      parents.forEach(function (list, i) {
+        list.forEach(function (p) { next[p] += 0.85 * score[i] / list.length; });
+      });
+      score = next;
+    }
+    var top = Math.max.apply(null, score);
+    rows.forEach(function (row, i) { row.weight = 100 * score[i] / top; });
+  }
+
   function authors(rows) {
     var groups = new Map();
     rows.forEach(function (row) {
@@ -54,7 +75,7 @@
         });
         ends.push(reached.size);
       }
-      return { title: entry[0], works: entry[1], ends: ends, reached: Array.from(reached) };
+      return { title: entry[0], works: entry[1], ends: ends, weight: entry[1].reduce(function (t, row) { return t + row.weight; }, 0), reached: Array.from(reached) };
     });
   }
 
@@ -68,6 +89,8 @@
 
   function mount(el) {
     var data = app.getGraphData(), rows = measure(data), subjects = new Map();
+    weigh(data, rows);
+    function worth(row) { return metric < 0 ? Math.round(row.weight * 10) / 10 : row.ends[metric]; }
     data.subjects.forEach(function (s) { subjects.set(s.id, s); });
     var page = add(el, "section", "page"), open, ranked, shown, metric;
     add(page, "h2", "", "Influence");
@@ -82,7 +105,7 @@
       return select;
     }
     var mode = filter("Rank", ["Works", "Authors"]);
-    var count = filter("Measure", ["Direct", "Reach"]);
+    var count = filter("Measure", ["Direct", "Reach", "Weighted"]);
     var era = filter("Starting era", data.eras, "All eras");
     var subject = filter("Starting subject", data.subjects, "All subjects");
     var caption = add(page, "p", "caption");
@@ -115,10 +138,10 @@
     };
 
     function append() {
-      var start = shown, max = ranked.length && ranked[0].ends[metric];
+      var start = shown, max = ranked.length && worth(ranked[0]);
       shown = Math.min(start + 50, ranked.length);
       for (var i = start; i < shown; i++) {
-        var row = ranked[i], value = row.ends[metric];
+        var row = ranked[i], value = worth(row);
         var button = add(add(list, "li"), "button", "row");
         button.dataset.index = i;
         button.setAttribute("aria-expanded", "false");
@@ -143,10 +166,11 @@
         return (!era.value || row.book.eraId === era.value) && (!subject.value || row.book.subjectId === subject.value);
       });
       if (mode.value === "Authors") ranked = authors(ranked);
-      metric = count.value === "Direct" ? 0 : 3;
-      ranked.sort(function (a, b) { return b.ends[metric] - a.ends[metric] || a.title.localeCompare(b.title); });
+      metric = count.value === "Direct" ? 0 : count.value === "Reach" ? 3 : -1;
+      ranked.sort(function (a, b) { return worth(b) - worth(a) || a.title.localeCompare(b.title); });
       caption.textContent = ranked.length ? ranked.length + " " + mode.value.toLowerCase() +
-        " ranked by distinct later works " + (metric ? "reached in one or more steps." : "linked in one step.") +
+        " ranked by " + (metric < 0 ? "weight: a link from an influential work counts for more. The top work scores 100. Early works gain most, having had more time to be answered." :
+          "distinct later works " + (metric ? "reached in one or more steps." : "linked in one step.")) +
         " Filters apply only to starting works." : "No starting works match these filters.";
       list.textContent = "";
       shown = 0;

@@ -96,7 +96,13 @@ All of these open from the sidebar:
 - **Your reading**: what you have read, what is next, and where the gaps are.
 - **Idea Map**: every entry as a network. **Related Projects**: similar work by other people.
 
-An entry's panel also lists its core ideas and pages to read about it.
+- **Trails**: guided walks that follow one question from work to work.
+
+Any view can be linked to directly, for example `#view=world`.
+
+An entry's panel also lists its core ideas, free full texts on Project Gutenberg ("Read it free"), pages to read about it, and what was being written far away in the same years ("Meanwhile, elsewhere"). Red dashed arrows mark works that argue against an earlier one.
+
+Several of these follow ideas seen in other projects, rebuilt here without their code or text: dispute lines and contemporaries from Dialectica and The Philosophy Web (MIT), weighted ranking from The School of Athens (MIT), view links from OpenGrail (MIT), and guided trails from Philosophy Atlas & Philosophy Museum. Gutenberg numbers and titles come from Project Gutenberg's own catalogue. The **Related Projects** page has links to all of them.
 
 ### How the same thinker appears in several subjects
 
@@ -128,7 +134,7 @@ Each file in `src/disciplines/` pushes one object onto `window.GenealogyDiscipli
 - **Link types (optional)**: a reply or link can carry `kind`: `borrowing` (taken over through documented contact), `inheritance` (from a common ancestor, reconstructed by comparison), `parallel` (similar, with no demonstrated connection), `development` (within the same tradition) `reception` (a later retelling) or `same-work` (two subjects list the same work, or one entry includes the other; only between subjects). The detail panel labels each one, and parallels are drawn dotted. Mythology uses them on every arrow.
 - **Links between subjects** go in `cross-links.js` as `{ from, to, note, cross }` (plus an optional `kind`), from the earlier entry to the later one. `cross` is `true` only when the two ends are more than one shared era apart. A thinker gets one entry per subject, joined to their entries elsewhere by these links.
 
-Extra data lives in `src/data/`, keyed by entry id: `places.js` (latitude, longitude, city), `sources.js` (pages to read), `ideas.js` (core ideas and their works), `debates.js` (the sides of each debate) and `moved.js` (old entry and subject ids, so saved progress and old links still work after a move).
+Extra data lives in `src/data/`, keyed by entry id: `places.js` (latitude, longitude, city), `sources.js` (pages to read), `ideas.js` (core ideas and their works), `debates.js` (the sides of each debate), `trails.js` (guided walks), `texts.js` (Project Gutenberg numbers), `disputes.js` (links that are disagreements) and `moved.js` (old entry and subject ids, so saved progress and old links still work after a move).
 
 Check your changes before publishing:
 

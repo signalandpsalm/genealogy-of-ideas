@@ -175,6 +175,20 @@ for (const [id, list] of Object.entries(SOURCES)) {
   if (!allBooks.has(id)) err("source for unknown entry '" + id + "'");
   if (!Array.isArray(list) || !list.length || list.some((x) => !x.t || !/^https:\/\/\S+$/.test(x.u))) err("sources for " + id + " must be a list of {t: title, u: https address}");
 }
+const TEXTS = window.GenealogyTexts || {};
+for (const [id, list] of Object.entries(TEXTS)) {
+  if (!allBooks.has(id)) err("free text for unknown entry '" + id + "'");
+  if (!list.length || list.some((x) => !Number.isInteger(x[0]) || !x[1])) err("free texts for " + id + " must be a list of [Gutenberg number, title]");
+}
+const linked = new Set(L.map((l) => l.from + " " + l.to));
+for (const d of D) for (const b of d.books) for (const r of b.repliesTo || []) linked.add(r.id + " " + b.id);
+const DISPUTES = window.GenealogyDisputes || [];
+for (const p of DISPUTES) if (!linked.has(p)) err("disputes.js: '" + p + "' is not a reply or a link");
+const TRAILS = window.GenealogyTrails || [];
+for (const t of TRAILS) for (const s of t.stops) {
+  if (!allBooks.has(s[0])) err("trail " + t.id + ": unknown entry '" + s[0] + "'");
+  if (!s[1]) warn("trail " + t.id + ": " + s[0] + " has no text");
+}
 const MOVED = window.GenealogyMoved || { subjects: {}, entries: {} };
 const subjectIds = new Set(D.map((d) => d.id));
 for (const [a, b] of Object.entries(MOVED.subjects)) if (subjectIds.has(a) || !subjectIds.has(b)) err("moved subject " + a + " > " + b + " is wrong");
@@ -182,7 +196,7 @@ for (const [a, b] of Object.entries(MOVED.entries)) if (allBooks.has(a) || !allB
 
 // 5. Report.
 console.log(D.length + " subjects, " + allBooks.size + " entries, " + L.length + " links between subjects, " + ideaById.size + " ideas, " +
-  Object.keys(PLACES).length + " places, " + Object.keys(SOURCES).length + " entries with sources");
+  Object.keys(PLACES).length + " places, " + Object.keys(SOURCES).length + " entries with sources, " + Object.keys(TEXTS).length + " with free texts, " + DISPUTES.length + " disputes, " + TRAILS.length + " trails");
 // On GitHub, print each problem as an annotation so it shows on the commit's check page.
 const onGitHub = process.env.GITHUB_ACTIONS === "true";
 const escapeAnnotation = (m) => m.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");

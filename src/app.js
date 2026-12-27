@@ -183,6 +183,7 @@
     togglePopCulture: document.getElementById("toggle-pop-culture"),
     lineageHint: document.getElementById("lineage-hint"),
     lineageHintBridge: document.getElementById("lineage-hint-bridge"),
+    lineageHintAgainst: document.getElementById("lineage-hint-against"),
     lineageHintParallel: document.getElementById("lineage-hint-parallel"),
     clearSelection: document.getElementById("clear-selection"),
     progressSummary: document.getElementById("progress-summary"),
@@ -345,6 +346,12 @@
   }
 
   // Entries and subjects that were merged or split (src/data/moved.js).
+  // Links where the later work argues against the earlier one, as "earlier later".
+  var DISPUTES = new Set(window.GenealogyDisputes || []);
+  function isAgainst(fromId, toId) {
+    return DISPUTES.has(fromId + " " + toId);
+  }
+
   var MOVED = window.GenealogyMoved || { subjects: {}, entries: {} };
 
   function currentEntryId(id) {
@@ -617,7 +624,7 @@
   // Keep the address bar on what is open, without adding a history step per click.
   function syncHashToState() {
     if (!state.disciplineId) return;
-    var want = hashFor(state.disciplineId, state.selectedId);
+    var want = state.extraView ? "#view=" + state.extraView : hashFor(state.disciplineId, state.selectedId);
     if (window.location.hash === want) return;
     try {
       window.history.replaceState(null, "", want);
@@ -752,6 +759,7 @@
           cross: isCross,
           bridge: Boolean(ref.bridge),
           kind: ref.kind || "",
+          against: isAgainst(ref.id, book.id),
         };
         var childEdge = {
           id: book.id,
@@ -759,6 +767,7 @@
           cross: isCross,
           bridge: Boolean(ref.bridge),
           kind: ref.kind || "",
+          against: isAgainst(ref.id, book.id),
         };
         parents.get(book.id).push(parentEdge);
         children.get(ref.id).push(childEdge);
@@ -1505,6 +1514,13 @@
     els.toggleBridges.textContent = discipline.bridgeLabel || "Cross-Science Bridges";
     els.toggleBridges.setAttribute("aria-pressed", String(state.showBridges));
     els.lineageHintBridge.hidden = !isComposite;
+    if (els.lineageHintAgainst) {
+      var hasAgainst = false;
+      graph.parents.forEach(function (list) {
+        if (list.some(function (e) { return e.against; })) hasAgainst = true;
+      });
+      els.lineageHintAgainst.hidden = !hasAgainst;
+    }
     if (els.lineageHintParallel) {
       var hasParallel = false;
       graph.parents.forEach(function (list) {
@@ -1826,6 +1842,7 @@
     var defs = document.createElementNS(SVG_NS, "defs");
     createArrowMarker(defs, "arrow-default", "#b8b0a2");
     createArrowMarker(defs, "arrow-bridge", "#7c3aed");
+    createArrowMarker(defs, "arrow-against", "#dc2626");
     createArrowMarker(defs, "arrow-ancestor", "#d97706");
     createArrowMarker(defs, "arrow-descendant", "#0d9488");
     createArrowMarker(defs, "arrow-core", "#7c3aed");
@@ -1902,11 +1919,11 @@
           : "edge--primary";
         path.setAttribute(
           "class",
-          "edge " + edgeTypeClass + (edge.kind === "parallel" ? " edge--parallel" : "")
+          "edge " + edgeTypeClass + (edge.kind === "parallel" ? " edge--parallel" : "") + (edge.against ? " edge--against" : "")
         );
         path.setAttribute(
           "marker-end",
-          edge.bridge ? "url(#arrow-bridge)" : "url(#arrow-default)"
+          edge.against ? "url(#arrow-against)" : edge.bridge ? "url(#arrow-bridge)" : "url(#arrow-default)"
         );
         paths.appendChild(path);
 
@@ -1915,6 +1932,7 @@
           to: child.id,
           cross: edge.cross,
           bridge: edge.bridge,
+          against: edge.against,
           el: path,
           baseClass: path.getAttribute("class"),
           classes: null,
@@ -2033,6 +2051,7 @@
       else if (isAncestorEdge) marker = "ancestor";
       else if (isDescendantEdge) marker = "descendant";
       else if (isCoreEdge) marker = "core";
+      else if (entry.against) marker = "against";
       else if (entry.bridge) marker = "bridge";
       if (entry.marker !== marker) {
         entry.marker = marker;
@@ -2438,7 +2457,7 @@
 
       li.appendChild(btn);
 
-      if (rel.note || rel.bridge || rel.kind) {
+      if (rel.note || rel.bridge || rel.kind || rel.against) {
         var note = document.createElement("p");
         note.className = "relation-note";
         if (rel.bridge) {
@@ -2447,6 +2466,7 @@
           tag.textContent = target._sourceDisciplineShortName || "Cross-Tradition";
           note.appendChild(tag);
         }
+        if (rel.against) note.appendChild(makeAgainstTag());
         if (rel.kind && LINK_KIND_LABELS[rel.kind]) {
           var kindTag = document.createElement("span");
           kindTag.className = "link-kind-tag link-kind-tag--" + rel.kind;
@@ -2465,6 +2485,14 @@
 
     sec.appendChild(list);
     return sec;
+  }
+
+  function makeAgainstTag() {
+    var tag = document.createElement("span");
+    tag.className = "link-kind-tag link-kind-tag--against";
+    tag.textContent = "Argues against";
+    tag.title = "The later work argues against the earlier one";
+    return tag;
   }
 
   function findExternalScienceConnections(bookId) {
@@ -2551,6 +2579,7 @@
       tag.className = "cross-science-tag";
       tag.textContent = item.direction + " · " + item.discipline.name;
       note.appendChild(tag);
+      if (isAgainst(book.id, item.target.id) || isAgainst(item.target.id, book.id)) note.appendChild(makeAgainstTag());
       if (item.note) {
         note.appendChild(document.createTextNode(item.note));
       }
@@ -2611,6 +2640,109 @@
       chips.appendChild(btn);
     });
     sec.appendChild(chips);
+    return sec;
+  }
+
+  // Free full texts on Project Gutenberg: { entryId: [[number, title]] }.
+  var TEXTS = window.GenealogyTexts || {};
+
+  function renderTextsSection(book) {
+    var list = Object.prototype.hasOwnProperty.call(TEXTS, book.id) ? TEXTS[book.id] : null;
+    if (!list) return null;
+    var sec = makeSection("Read it free");
+    var ul = document.createElement("ul");
+    ul.className = "source-list";
+    list.forEach(function (item) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "https://www.gutenberg.org/ebooks/" + item[0];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = item[1];
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    var hint = document.createElement("p");
+    hint.className = "source-hint";
+    hint.textContent = "Full text on Project Gutenberg, often in an older translation. Outside the US, check your local copyright rules.";
+    sec.appendChild(hint);
+    return sec;
+  }
+
+  // First year in a date such as "c. 380 – 347 BC", "5th c. BC" or "1813"; null if there is none.
+  function firstYear(text) {
+    var m = /(\d+)(?:st|nd|rd|th)\b/.exec(text) || /\d+/.exec(text);
+    if (!m) return null;
+    var bc = /BC/.test(text) && !/AD|CE\b/.test(text.slice(0, m.index).replace(/BCE/g, ""));
+    if (m[1]) return bc ? -(m[1] * 100 - 50) : m[1] * 100 - 50;
+    var year = Number(m[0]);
+    if (year < 100 && !bc && !/AD/.test(text)) return null;
+    return bc ? -year : year;
+  }
+
+  function distanceKm(a, b) {
+    var r = Math.PI / 180;
+    var h = Math.pow(Math.sin((b[0] - a[0]) * r / 2), 2) +
+      Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.pow(Math.sin((b[1] - a[1]) * r / 2), 2);
+    return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+
+  // What was being written far away in the same years. Being contemporary proves no contact.
+  function renderMeanwhileSection(book) {
+    var here = PLACES[book.id];
+    var year = firstYear(book.year || "");
+    if (!here || year === null) return null;
+    var span = year < 0 ? 60 : year < 1500 ? 40 : year < 1900 ? 12 : 4;
+    var found = [];
+    DISCIPLINES.forEach(function (disc) {
+      getAllBooksForDiscipline(disc).forEach(function (other) {
+        var there = PLACES[other.id];
+        var when = there && firstYear(other.year || "");
+        if (!there || when === null || Math.abs(when - year) > span || distanceKm(here, there) < 3000) return;
+        found.push({ book: other, disc: disc, place: there, // An exact year beats "17th century"
+          gap: Math.abs(when - year) + (/\d(st|nd|rd|th)\b/.test(other.year) ? span : 0) });
+      });
+    });
+    found.sort(function (a, b) { return a.gap - b.gap; });
+    var picked = [];
+    found.forEach(function (f) {
+      if (picked.length < 3 && picked.every(function (p) {
+        return p.disc !== f.disc && p.book.author !== f.book.author && distanceKm(p.place, f.place) > 1500;
+      })) picked.push(f);
+    });
+    if (!picked.length) return null;
+    var sec = makeSection("Meanwhile, elsewhere");
+    var list = document.createElement("ul");
+    list.className = "relation-list";
+    picked.forEach(function (f) {
+      var li = document.createElement("li");
+      li.className = "relation-item";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "relation-link";
+      var name = document.createElement("span");
+      name.textContent = f.book.author + " — " + f.book.title;
+      var when = document.createElement("span");
+      when.className = "relation-year";
+      when.textContent = f.book.year;
+      btn.appendChild(name);
+      btn.appendChild(when);
+      btn.addEventListener("click", function () {
+        switchDiscipline(f.disc.id, f.book.id);
+      });
+      li.appendChild(btn);
+      var note = document.createElement("p");
+      note.className = "relation-note";
+      note.textContent = f.place[2] + " · " + f.disc.name;
+      li.appendChild(note);
+      list.appendChild(li);
+    });
+    sec.appendChild(list);
+    var hint = document.createElement("p");
+    hint.className = "source-hint";
+    hint.textContent = "Written at about the same time, far away. That alone does not mean they knew of each other.";
+    sec.appendChild(hint);
     return sec;
   }
 
@@ -2921,8 +3053,12 @@
 
     var ideasSec = renderIdeasSection(book);
     if (ideasSec) rightCol.appendChild(ideasSec);
+    var textsSec = renderTextsSection(book);
+    if (textsSec) rightCol.appendChild(textsSec);
     var sourcesSec = renderSourcesSection(book);
     if (sourcesSec) rightCol.appendChild(sourcesSec);
+    var meanwhileSec = renderMeanwhileSection(book);
+    if (meanwhileSec) rightCol.appendChild(meanwhileSec);
 
     if (book.isCustom) {
       var delBtn = document.createElement("button");
@@ -3864,6 +4000,13 @@
     renderActiveFilterBar();
     scheduleEdgeRedraw();
     renderSidebar();
+    syncHashToState();
+  }
+
+  // A link such as "#view=world" opens that view; views register after this file has run.
+  function viewFromHash() {
+    var m = /^#view=([a-z]+)$/.exec(window.location.hash || "");
+    return m ? m[1] : null;
   }
 
   function openExtraView(id) {
@@ -3879,7 +4022,10 @@
     window.scrollTo({ top: 0, behavior: "auto" });
     extraViews.get(id).mount(els.extraView);
     renderSidebar();
+    syncHashToState();
   }
+
+  var linkedView = null;
 
   function registerView(view) {
     extraViews.set(view.id, view);
@@ -3900,6 +4046,10 @@
       openExtraView(view.id);
     });
     document.querySelector(".sidebar-primary").appendChild(btn);
+    if (linkedView === view.id) {
+      linkedView = null;
+      openExtraView(view.id);
+    }
   }
 
   // Every visible entry and every reply between them, for views that draw their own graph.
@@ -5720,6 +5870,7 @@
 
     // Back/forward, or a pasted entry link: open the view and entry it names.
     window.addEventListener("hashchange", function () {
+      if (viewFromHash()) return openExtraView(viewFromHash());
       var target = parseHash();
       if (!target.view) return;
       if (target.view === state.disciplineId) showTree();
@@ -5778,6 +5929,7 @@
     refreshStorageCaches();
     bindEvents();
     var start = parseHash();
+    linkedView = viewFromHash();
     switchDiscipline(start.view || resolveInitialDisciplineId(), start.entry);
     watchTopbarHeight();
   }

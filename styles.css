@@ -30,6 +30,7 @@
   --edge: #b8b0a2;
   --edge-cross: #c7bfb1;
   --bridge: #7c3aed;
+  --against: #c81e1e;
   --topbar-bg: rgba(248, 246, 241, 0.96);
   --hint-bg: rgba(255, 255, 255, 0.94);
   --on-ink: #ffffff;
@@ -73,6 +74,7 @@ html[data-theme="dark"] {
   --edge: #5f574d;
   --edge-cross: #4f483f;
   --bridge: #a78bfa;
+  --against: #f87171;
   --topbar-bg: rgba(20, 18, 16, 0.94);
   --hint-bg: rgba(29, 27, 24, 0.94);
   --on-ink: #141210;
@@ -959,6 +961,22 @@ body {
   stroke-width: 1.75;
   stroke-dasharray: 6 3;
   opacity: 0.72;
+}
+
+/* The later work argues against the earlier one */
+.edge--against {
+  stroke: var(--against);
+  stroke-width: 1.9;
+  stroke-dasharray: 7 4;
+}
+
+.line-sample--against {
+  border-top: 2px dashed var(--against) !important;
+}
+
+.link-kind-tag--against {
+  border-color: var(--against);
+  color: var(--against);
 }
 
 .tree-canvas.hide-bridges .edge--bridge {
@@ -2204,6 +2222,10 @@ html[data-theme="dark"] {
   #arrow-bridge path,
   #arrow-core path {
     fill: var(--bridge);
+  }
+
+  #arrow-against path {
+    fill: var(--against);
   }
 
   #arrow-ancestor path {
