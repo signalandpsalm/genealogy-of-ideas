@@ -1338,6 +1338,10 @@
           "Combining evolutionary sequence alignments with geometric equivariant attention, AlphaFold predicted structures for virtually all known proteins.",
         repliesTo: [
           {
+            id: "cs-alexnet",
+            note: "AlexNet's 2012 result, from Hinton's group, is the breakthrough from which Science dates the deep-learning era that led to AlphaFold.",
+          },
+          {
             id: "cs-alphago",
             note: "Redirects DeepMind's geometric deep learning from board games to structural biology.",
           },

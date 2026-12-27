@@ -468,6 +468,11 @@
           "Breaking away from static four-panel gags, Tezuka decomposed single actions across multiple dynamic frames, inventing modern manga's visual pacing, big-eyed empathy, and sprawling arcs.",
         repliesTo: [
           {
+            id: "com-uncle-scrooge",
+            kind: "parallel",
+            note: "Tezuka admired Disney's drawing and adapted its rounded style."
+          },
+          {
             id: "com-hokusai-manga",
             note: "Reinvigorates Japanese graphic caricature with modern multi-page cinematic continuity.",
           },
@@ -542,6 +547,28 @@
             note: "Weaponizes comic-strip linguistic parody in MAD to dismantle postwar pop culture and advertising.",
           },
         ],
+      },
+      {
+        id: "com-gobau",
+        title: "Gobau Yeonggam (Old Man Gobau)",
+        author: "Kim Seong-hwan",
+        year: "1950 – 2000",
+        era: "com-golden-code",
+        universalEra: "twentieth-century",
+        tradition: "strip-newspaper",
+        tagline: "A bald man with one hair, which stands up when he is angry, comments on fifty years of Korean politics.",
+        summary: "The four-panel strip ran more than 14,000 times. In 1958 its author was arrested and fined for a joke about the power of the president's house.",
+        repliesTo: [
+          {
+            id: "com-yellow-kid",
+            kind: "inheritance",
+            note: "Works in the daily newspaper strip that had come to Korea through Japan and the United States.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Korean newspaper cartoons under Japanese rule, such as Meongteonguri"
+        ]
       },
       {
         id: "com-comics-code",
@@ -1074,6 +1101,14 @@
           "Expanding on Will Eisner's Comics and Sequential Art, McCloud gave creators, scholars, and web designers a shared vocabulary for how readers connect static panels into living motion.",
         repliesTo: [
           {
+            id: "com-bayeux",
+            note: "McCloud uses the tapestry as an early example of sequential art."
+          },
+          {
+            id: "com-topffer",
+            note: "McCloud presents Töpffer as the father of the modern comic."
+          },
+          {
             id: "com-contract-god",
             note: "Systematizes Eisner's craft insights into a formal theory of sequential art.",
           },
@@ -1216,6 +1251,11 @@
           "Starting on Daum and Naver with Kang Full's Love Story (2003), South Korean webtoons reinvented sequential art natively for mobile screens—birthing global hits like Tower of God and Lore Olympus.",
         repliesTo: [
           {
+            id: "com-gobau",
+            kind: "parallel",
+            note: "A long newspaper tradition of Korean satire precedes the web strip."
+          },
+          {
             id: "com-one-piece",
             note: "Adapts serialized weekly East Asian cliffhanger pacing to full-color digital studio pipelines.",
           },
@@ -1330,6 +1370,33 @@
         ],
       },
       {
+        id: "com-tower-of-god",
+        title: "Tower of God",
+        author: "SIU (Lee Jong-hui)",
+        year: "2010 – present",
+        era: "com-memoir-digital",
+        universalEra: "later",
+        tradition: "manga-webtoon",
+        tagline: "A boy climbs a tower, floor by floor and test by test, to find the only person he knows.",
+        summary: "Running weekly on Naver, it was among the first webtoons with an official English edition (2014) and was made into an anime in 2020. Its levels and tests set a pattern for later action webtoons.",
+        repliesTo: [
+          {
+            id: "com-webtoon-korea",
+            note: "Uses the vertical scroll and weekly platform of the first Korean webtoons for a long fantasy adventure.",
+            cross: false
+          },
+          {
+            id: "com-dragon-ball",
+            kind: "inheritance",
+            note: "Belongs to the battle-and-tournament adventure that Dragon Ball made standard in Asian comics.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Role-playing and online games with floors and classes"
+        ]
+      },
+      {
         id: "com-saga",
         title: "Saga",
         author: "Brian K. Vaughan & Fiona Staples",
@@ -1354,6 +1421,33 @@
             note: "Cements Image's creator-owned serial model with vibrant color fantasy and relentless character stakes.",
           },
         ],
+      },
+      {
+        id: "com-grass",
+        title: "Grass (Pul)",
+        author: "Keum Suk Gendry-Kim",
+        year: "2017",
+        era: "com-memoir-digital",
+        universalEra: "later",
+        tradition: "theory-digital",
+        tagline: "An old woman tells how she was sold as a child and forced into a Japanese military brothel.",
+        summary: "The graphic novel is built from interviews with Lee Ok-sun and shows the artist's own difficulty in asking. Brush drawings of land and trees stand in for what is not shown.",
+        repliesTo: [
+          {
+            id: "com-maus",
+            note: "Uses the frame of interviews with a survivor and an artist who doubts, the form that Maus made well known.",
+            cross: false
+          },
+          {
+            id: "com-persepolis",
+            kind: "parallel",
+            note: "Tells national history through one girl's life in black-and-white drawing.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The testimony of 'comfort women' survivors since 1991"
+        ]
       },
       {
         id: "com-solo-leveling",

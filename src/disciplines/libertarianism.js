@@ -531,6 +531,10 @@
           "Read, a former Chamber of Commerce manager, founded FEE in Irvington, New York, to teach free-market ideas, republishing Bastiat and publishing Mises and Henry Hazlitt, and later the magazine The Freeman. Mises lectured there and the young Rothbard wrote for it. Read's essay I, Pencil (1958), in which no single person knows how to make a pencil, is still the movement's best-known parable.",
         repliesTo: [
           {
+            id: "lib-bastiat",
+            note: "Read's foundation published and distributed Bastiat's The Law widely."
+          },
+          {
             id: "lib-mises",
             note: "Gives Mises an American platform and audience.",
           },
@@ -642,6 +646,11 @@
         summary:
           "Milton Friedman's son made the case for a stateless society on economic grounds: private protection agencies and arbitration courts would have incentives to settle disputes peacefully, and law would emerge from bargaining among them. He pointed to medieval Iceland as a historical example. Against Rothbard, he declined to rest the case on natural rights, judging institutions by their results.",
         repliesTo: [
+          {
+            id: "lib-molinari",
+            kind: "parallel",
+            note: "Both propose that competing firms could supply protection; Friedman argued from economics rather than from Molinari."
+          },
           {
             id: "lib-rothbard",
             note: "Reaches Rothbard's anarchism without his natural-rights foundation.",

@@ -342,6 +342,32 @@
 
       // === ERA 3: IMPERIAL EXAMINATIONS, MADRASAS & MEDIEVAL UNIVERSITIES (7) ===
       {
+        id: "edu-cassiodorus",
+        title: "Institutions of Divine and Secular Learning",
+        author: "Cassiodorus",
+        year: "c. 562",
+        era: "edu-imperial-classical",
+        universalEra: "early-medieval",
+        tradition: "classical-liberal",
+        tagline: "A retired statesman teaches monks to copy books and tells them which ones to read.",
+        summary: "At his monastery of Vivarium in Calabria, Cassiodorus paired a guide to the Bible with a short course in the seven liberal arts. He called copying a way of fighting the devil with pen and ink.",
+        repliesTo: [
+          {
+            id: "edu-martianus-capella",
+            note: "Uses the same seven arts and makes them a preparation for reading Scripture.",
+            cross: false
+          },
+          {
+            id: "edu-augustine-magistro",
+            note: "Puts into a reading list Augustine's view that Christians may take what is useful from pagan learning.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Christian school at Nisibis"
+        ]
+      },
+      {
         id: "edu-keju-exams",
         title: "The Imperial Civil Service Examination System (Keju)",
         author: "Sui, Tang & Song Dynasty Courts",
@@ -376,6 +402,10 @@
           "Summoned to Aachen, Alcuin crafted dialogical textbooks and promoted local parish schools to rescue Latin literacy, forming the network from which later cathedral universities emerged.",
         repliesTo: [
           {
+            id: "edu-cassiodorus",
+            note: "Carolingian schools used Cassiodorus's outline of the liberal arts."
+          },
+          {
             id: "edu-martianus-capella",
             note: "Deploys the Trivium and Quadrivium as the core syllabus for monastic and cathedral classrooms.",
           },
@@ -384,6 +414,29 @@
             note: "Frames liberal-arts literacy as essential preparation for sacred reading.",
           },
         ],
+      },
+      {
+        id: "edu-dhuoda",
+        title: "Liber manualis (Handbook for William)",
+        author: "Dhuoda",
+        year: "841 – 843",
+        era: "edu-medieval-madrasa",
+        universalEra: "early-medieval",
+        tradition: "classical-liberal",
+        tagline: "A mother separated from her son writes him a book on how to live at court and before God.",
+        summary: "Written at Uzès during the civil wars of Charlemagne's grandsons, it is the only long work by a laywoman known from the Carolingian age. She mixes prayer, number puzzles, family duty and advice on serving one's lord.",
+        repliesTo: [
+          {
+            id: "edu-augustine-magistro",
+            kind: "inheritance",
+            note: "Applies Augustine's programme of Christian reading and moral self-examination to the lay life of a young nobleman.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Alcuin's Carolingian court schools and On the Virtues and Vices",
+          "The Psalms, Isidore of Seville and the Christian poets"
+        ]
       },
       {
         id: "edu-madrasas-qarawiyyin",
@@ -406,6 +459,27 @@
             note: "Transforms state-bound scribal training into autonomous, charitably endowed (waqf) scholarly institutions.",
           },
         ],
+      },
+      {
+        id: "edu-farabi-sciences",
+        title: "The Enumeration of the Sciences (Iḥṣāʾ al-ʿulūm)",
+        author: "al-Fārābī",
+        year: "c. 900 – 950",
+        era: "edu-medieval-madrasa",
+        universalEra: "medieval",
+        tradition: "asian-global",
+        tagline: "What are the sciences, what does each one contain, and in which order should they be learned?",
+        summary: "The short survey puts language and logic first, then mathematics, natural science and metaphysics, then politics, law and theology. Its Latin versions of the twelfth century shaped how European teachers divided knowledge.",
+        repliesTo: [
+          {
+            id: "edu-aristotle-lyceum",
+            note: "Orders the curriculum by Aristotle's divisions of knowledge, and finds a place in it for Islamic law and theology.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The Alexandrian teaching tradition carried on in Baghdad"
+        ]
       },
       {
         id: "edu-zhu-xi-academies",
@@ -441,6 +515,10 @@
         summary:
           "Whether organized by fee-paying law students in Bologna or theology masters in Paris, medieval universities won papal and royal charters granting legal autonomy and the license to teach anywhere.",
         repliesTo: [
+          {
+            id: "edu-farabi-sciences",
+            note: "Latin translations of the Enumeration helped medieval scholars classify the sciences."
+          },
           {
             id: "edu-martianus-capella",
             note: "Places the seven liberal arts in the preparatory Faculty of Arts beneath law, medicine, and theology.",
@@ -548,6 +626,50 @@
             note: "Expands medieval parish literacy into compulsory town-funded schooling.",
           },
         ],
+      },
+      {
+        id: "edu-yi-hwang",
+        title: "Ten Diagrams on Sage Learning (聖學十圖)",
+        author: "Yi Hwang (Toegye)",
+        year: "1568",
+        era: "edu-renaissance-early-modern",
+        universalEra: "renaissance-reformation",
+        tradition: "asian-global",
+        tagline: "Ten pictures on a screen should teach a sixteen-year-old king to keep his mind attentive.",
+        summary: "Yi Hwang arranged diagrams by Zhou Dunyi, Zhu Xi and others, two of them wholly or partly his own, as a course from the cosmos to daily conduct. It is the best-known summary of Korean Neo-Confucianism, and he was later much read in Tokugawa Japan.",
+        repliesTo: [
+          {
+            id: "edu-zhu-xi-academies",
+            note: "Follows Zhu Xi's programme of study; Yi Hwang also won royal support for private academies on the model of the White Deer Grotto.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Four-Seven debate on principle and feeling with Gi Dae-seung"
+        ]
+      },
+      {
+        id: "edu-yi-i",
+        title: "Essentials of the Learning of the Sages & Gyeongmong yogyeol (擊蒙要訣)",
+        author: "Yi I (Yulgok)",
+        year: "1575 – 1577",
+        era: "edu-renaissance-early-modern",
+        universalEra: "renaissance-reformation",
+        tradition: "asian-global",
+        tagline: "A primer for beginners and an anthology for the king share one message: set your will first.",
+        summary: "Yi I wrote the anthology for King Seonjo and the short primer for pupils in the country. He asks scholars to deal with practical affairs, and in theory he keeps principle and material force together where Yi Hwang separated them.",
+        repliesTo: [
+          {
+            id: "edu-yi-hwang",
+            note: "Had met Yi Hwang in 1558 and later argued against his view that principle can issue on its own.",
+            cross: false
+          },
+          {
+            id: "edu-zhu-xi-academies",
+            note: "Builds his reading order on Zhu Xi's Four Books and Elementary Learning.",
+            cross: false
+          }
+        ]
       },
       {
         id: "edu-montaigne-pedantry",
@@ -1207,6 +1329,10 @@
         summary:
           "Drawing on brain research and cross-cultural talent, Gardner urged schools to move beyond uniform linguistic-logical testing toward plural entry points and authentic project portfolios.",
         repliesTo: [
+          {
+            id: "edu-bruner-spiral",
+            note: "Gardner worked with Bruner as a student and credits him with turning him to psychology."
+          },
           {
             id: "edu-piaget-constructivism",
             note: "Broadens Piaget's single logical-scientific endpoint into multiple distinct cognitive profiles.",

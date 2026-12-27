@@ -675,6 +675,14 @@
           "The French New Wave turned film criticism into filmmaking, blending Bazin's realism and Hitchcock's mastery with youthful, rule-breaking energy.",
         repliesTo: [
           {
+            id: "cin-mizoguchi",
+            note: "Godard and Rivette championed Mizoguchi's long takes in Cahiers du cinéma."
+          },
+          {
+            id: "cin-vigo-carne",
+            note: "Truffaut revered Vigo and quoted Zéro de conduite in The 400 Blows."
+          },
+          {
             id: "cin-bazin",
             note: "Cahiers critics put Bazin's theories into practice while honoring studio auteurs.",
           },
@@ -734,6 +742,29 @@
           },
     
     ],
+      },
+      {
+        id: "cin-kim-ki-young",
+        title: "The Housemaid (Hanyeo)",
+        author: "Kim Ki-young",
+        year: "1960",
+        era: "cin-auteur",
+        universalEra: "twentieth-century",
+        tradition: "world-anime",
+        tagline: "A maid hired for a new two-storey house takes the family apart, stair by stair.",
+        summary: "Kim turned a news item into a feverish drama of class fear and desire. The film was restored in 2008 with the help of the World Cinema Foundation, after some reels had been lost.",
+        repliesTo: [
+          {
+            id: "cin-murnau-lang",
+            kind: "parallel",
+            note: "Critics compare its staircases, shadows and exaggerated acting with German Expressionist film; direct influence is not documented here.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "A newspaper report from Gimcheon",
+          "The new middle class of post-war Seoul"
+        ]
       },
       {
         id: "cin-kubrick",
@@ -1070,6 +1101,11 @@
           "Using uncanny soundscapes and split identities, Lynch proved mainstream-adjacent narrative could run on subconscious dream logic rather than plot resolution.",
         repliesTo: [
           {
+            id: "cin-bunuel-dali",
+            kind: "parallel",
+            note: "Lynch's dream logic is often compared with the Surrealist film."
+          },
+          {
             id: "cin-hitchcock",
             note: "Pushes Vertigo's doubled-identity obsession into full surrealist nightmare.",
           },
@@ -1270,6 +1306,28 @@
           },
     
     ],
+      },
+      {
+        id: "cin-im-kwon-taek",
+        title: "Sopyonje (Seopyeonje)",
+        author: "Im Kwon-taek",
+        year: "1993",
+        era: "cin-anime-global",
+        universalEra: "later",
+        tradition: "world-anime",
+        tagline: "A pansori singer blinds his daughter so that sorrow will deepen her voice.",
+        summary: "Based on stories by Yi Cheong-jun, the film was the first Korean film to draw more than a million viewers in Seoul and revived interest in pansori. Critics debate its idea of han, a sorrow taken as national character.",
+        repliesTo: [
+          {
+            id: "cin-ozu",
+            kind: "parallel",
+            note: "Its long takes and framing of landscape are often set beside classical Asian cinema; no direct debt is claimed here.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The pansori tradition and Yi Cheong-jun's stories"
+        ]
       },
       {
         id: "cin-wong-kar-wai",
@@ -1475,6 +1533,10 @@
           "Parasite's staircase geometry and Oldboy's corridor tracking shot showed South Korean cinema could master genre thrills while indicting late-capitalist inequality.",
         repliesTo: [
           {
+            id: "cin-kim-ki-young",
+            note: "Bong has named The Housemaid as an inspiration for the vertical house of Parasite."
+          },
+          {
             id: "cin-hitchcock",
             note: "Bong explicitly channels Hitchcock's spatial suspense and dark irony.",
           },
@@ -1559,6 +1621,29 @@
     ],
       },
       {
+        id: "cin-lee-chang-dong",
+        title: "Poetry & Burning",
+        author: "Lee Chang-dong",
+        year: "2010 / 2018",
+        era: "cin-contemporary",
+        universalEra: "later",
+        tradition: "world-anime",
+        tagline: "An old woman learns to write a poem while hiding a crime; a young man suspects a murder he cannot prove.",
+        summary: "Lee, a novelist and former minister of culture, builds slow moral puzzles about class, guilt and what can be known. Poetry won the prize for best screenplay at Cannes.",
+        repliesTo: [
+          {
+            id: "cin-hitchcock",
+            kind: "parallel",
+            note: "Burning follows a man who shadows a suspect, as in Vertigo, and refuses the solution that the thriller promises.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Murakami Haruki's story 'Barn Burning', the source of Burning",
+          "William Faulkner"
+        ]
+      },
+      {
         id: "cin-gerwig-peele",
         title: "Get Out & Barbie",
         author: "Jordan Peele & Greta Gerwig",
@@ -1616,6 +1701,10 @@
         summary:
           "Slow cinema—from Thailand's animist jungles to Wenders's Tokyo tribute to Ozu—treats patient looking as an antidote to algorithmic speed.",
         repliesTo: [
+          {
+            id: "cin-kiarostami",
+            note: "Kiarostami's patient long takes became a reference for slow cinema."
+          },
           {
             id: "cin-ozu",
             note: "Wenders's Perfect Days directly honors Ozu's Tokyo rhythm and quiet dignity.",
@@ -1741,6 +1830,11 @@
           "Answering decades of objectifying framing, Sciamma staged egalitarian desire while Hamaguchi turned multilingual theater rehearsal into luminous emotional catharsis.",
         repliesTo: [
           {
+            id: "cin-varda-demy",
+            kind: "inheritance",
+            note: "Sciamma has often acknowledged Varda."
+          },
+          {
             id: "cin-mulvey",
             note: "Portrait of a Lady on Fire answers Mulvey's 'male gaze' with a reciprocal female gaze.",
           },
@@ -1753,6 +1847,27 @@
             note: "Shares Ozu's quiet emotional restraint and everyday ritual.",
           },
         ],
+      },
+      {
+        id: "cin-squid-game",
+        title: "Squid Game",
+        author: "Hwang Dong-hyuk",
+        year: "2021",
+        era: "cin-contemporary",
+        universalEra: "later",
+        tradition: "hollywood-genre",
+        tagline: "People in debt play children's games for money, and the losers are shot.",
+        summary: "Hwang wrote the first script around 2008, when he was in debt himself. The series became Netflix's most watched at the time and set off a debate on whether it criticised or sold the spectacle.",
+        repliesTo: [
+          {
+            id: "cin-park-bong",
+            note: "Continues the Korean screen satire of class and debt known from Parasite, in the form of a serial.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Japanese survival-game stories such as Battle Royale, Liar Game and Kaiji"
+        ]
       },
     ],
   });

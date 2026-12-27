@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The site's favicon, scaled into the adaptive icon's safe area. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.2" android:scaleY="1.2" android:translateX="15.6" android:translateY="17.4">
+        <path android:pathData="M32 15v13M32 28L18 45M32 28l14 17"
+            android:strokeColor="#e8d9b5" android:strokeWidth="4" android:strokeLineCap="round" />
+        <path android:fillColor="#d97706" android:pathData="M25 14a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z" />
+        <path android:fillColor="#4338ca" android:pathData="M11 47a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z" />
+        <path android:fillColor="#0f766e" android:pathData="M39 47a7 7 0 1 0 14 0a7 7 0 1 0 -14 0z" />
+    </group>
+</vector>

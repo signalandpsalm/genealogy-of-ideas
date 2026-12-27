@@ -1,0 +1,60 @@
+.infl-page {
+  max-width: 1080px;
+  margin: auto;
+  padding: 24px clamp(14px, 3vw, 36px) 64px;
+  color: var(--ink);
+  font: 14px/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.infl-page h2 { margin: 0; font: 600 30px/1.15 var(--font-serif); }
+.infl-page p { margin: 6px 0 14px; color: var(--ink-muted); }
+.infl-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+  padding-block: 12px;
+}
+.infl-tools label, .infl-caption, .infl-meta { color: var(--ink-muted); font-size: 13px; }
+.infl-tools select, .infl-page button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.infl-tools label { min-width: 0; }
+.infl-tools select { margin-top: 4px; text-overflow: ellipsis; }
+.infl-page :is(select, button):focus-visible { outline: 2px solid var(--accent-primary); outline-offset: -2px; }
+.infl-page button:is(:hover, [aria-expanded="true"]) { background: var(--surface-muted); }
+.infl-list { margin: 0 0 16px; padding: 0; list-style: none; }
+.infl-list li { border-top: 1px solid var(--border); }
+.infl-page .infl-row {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) 4em;
+  align-items: center;
+  padding: 14px 0;
+  text-align: left;
+  border: none;
+  background: transparent;
+}
+.infl-rank, .infl-value { text-align: center; font-size: 13px; color: var(--ink-muted); }
+.infl-value { font: 600 19px var(--font-serif); color: var(--ink); }
+.infl-body strong { font: 600 19px/1.25 var(--font-serif); }
+.infl-meta, .infl-track, .infl-bar { display: block; }
+.infl-track { margin-top: 7px; height: 6px; background: var(--border); border-radius: 4px; }
+.infl-bar { height: 100%; border-radius: inherit; background: var(--accent-secondary); }
+html[data-theme="dark"] .infl-bar { filter: brightness(1.45); }
+.infl-details { padding: 16px 4%; background: var(--surface); }
+.infl-steps { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 8px 0; }
+.infl-page .infl-entry { width: fit-content; max-width: 100%; margin-top: 4px; text-align: left; }
+.infl-page .infl-more[hidden] { display: none; }
+@media (max-width: 480px) {
+  .infl-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .infl-page .infl-row { grid-template-columns: 2.3em minmax(0, 1fr) 3.4em; }
+}

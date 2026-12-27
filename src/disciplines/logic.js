@@ -256,6 +256,32 @@
 
       // ── Arabic, Scholastic and Navya-Nyāya ──
       {
+        id: "logic-farabi",
+        title: "Commentaries on Aristotle's Organon",
+        author: "al-Fārābī",
+        year: "c. 900 – 950",
+        era: "logic-medieval",
+        universalEra: "medieval",
+        tradition: "greek",
+        tagline: "Logic is to thought what grammar is to language, but it holds for all nations.",
+        summary: "Al-Fārābī explained the whole Organon in Arabic, including the Posterior Analytics that late antique schools had passed over. He defended logic against grammarians who said that Greek logic was only Greek grammar.",
+        repliesTo: [
+          {
+            id: "logic-aristotle",
+            note: "Comments on the Organon book by book and puts demonstration, not the syllogism alone, at its centre.",
+            cross: true
+          },
+          {
+            id: "logic-porphyry",
+            note: "Follows the Alexandrian course of study that begins with Porphyry's Isagoge.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The Baghdad Aristotelian school of Abū Bishr Mattā"
+        ]
+      },
+      {
         id: "logic-avicenna",
         title: "The Logic of The Healing and Pointers and Reminders",
         author: "Avicenna (Ibn Sīnā)",
@@ -266,6 +292,10 @@
         summary:
           "Building on al-Fārābī's commentaries, Avicenna reworked syllogistic around temporal and modal readings ('every A is B as long as it exists', 'as long as it is A') and treated hypothetical syllogisms systematically. From the 12th century Arabic logicians commented on Avicenna rather than Aristotle, and his logic stayed in the madrasa curriculum into modern times.",
         repliesTo: [
+          {
+            id: "logic-farabi",
+            note: "Avicenna wrote in a tradition al-Fārābī had established, and departed from him freely."
+          },
           { id: "logic-aristotle", note: "Comments on Aristotle's syllogistic, then departs from it." },
         ],
         repliesToExternal: ["al-Fārābī's commentaries on the Organon (10th c.)"],

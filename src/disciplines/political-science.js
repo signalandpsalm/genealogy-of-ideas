@@ -279,6 +279,33 @@
         ],
       },
       {
+        id: "shotoku-constitution",
+        title: "The Seventeen-Article Constitution (十七条憲法)",
+        author: "attributed to Prince Shōtoku",
+        year: "604",
+        era: "merge",
+        universalEra: "early-medieval",
+        tradition: "beyond",
+        tagline: "Harmony is to be valued, and important matters should be decided after discussion with many.",
+        summary: "The text is a list of moral rules for officials, not a constitution in the modern sense. It survives only in the Nihon shoki of 720, and many historians doubt that it was written in 604.",
+        repliesTo: [
+          {
+            id: "confucius-analects",
+            note: "Opens with a phrase on harmony that is close to a line in the Analects, and asks officials for ritual and good faith.",
+            cross: true
+          },
+          {
+            id: "han-feizi",
+            kind: "inheritance",
+            note: "Some articles on reward, punishment and one ruler are close to Legalist teaching.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Buddhism, which the second article calls the final refuge of all beings"
+        ]
+      },
+      {
         id: "farabi-virtuous-city",
         title: "The Virtuous City (Ārāʾ ahl al-madīna al-fāḍila)",
         author: "Al-Fārābī",
@@ -799,6 +826,28 @@
             note: "Shares Burke's reverence for tradition but gives it a darker, providential and theocratic turn.",
           },
         ],
+      },
+      {
+        id: "jeong-yak-yong-mongmin",
+        title: "Mongmin simseo (Admonitions on Governing the People, 牧民心書)",
+        author: "Jeong Yak-yong (Dasan)",
+        year: "1818",
+        era: "revolution",
+        universalEra: "revolution-idealism",
+        tradition: "beyond",
+        tagline: "The magistrate exists for the people, not the people for the magistrate.",
+        summary: "Written during eighteen years of exile, the handbook takes a county governor from his appointment to his departure and shows how taxes, grain loans and clerks were used to cheat villagers. Dasan was the leading mind of Korean practical learning (silhak).",
+        repliesTo: [
+          {
+            id: "mencius-mandate",
+            note: "Rests on Mencius's teaching that the people come first, and carries it into the details of local office.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Chinese and Korean handbooks for magistrates",
+          "Yi Ik's reform proposals"
+        ]
       },
       {
         id: "constant-liberty",
@@ -1718,6 +1767,11 @@
         summary:
           "Deneen argued that liberalism, in both its market and its state forms, set out to liberate individuals from family, place, religion and tradition, and in succeeding produced atomized citizens, a technocratic state and an entitled meritocracy. Praised by Barack Obama and read widely on the post-liberal right, it became a manifesto of the 'postliberal' turn; Regime Change (2023) proposed a 'common good' alternative.",
         repliesTo: [
+          {
+            id: "oakeshott-rationalism",
+            kind: "parallel",
+            note: "Both distrust politics built from abstract design; the link is one of family resemblance."
+          },
           { id: "macintyre-after-virtue", note: "Extends MacIntyre's critique of the liberal self." },
           { id: "tocqueville-democracy", note: "Takes up Tocqueville's fear of individualism and a soft despotism." },
           { id: "rawls-justice", note: "Rejects the liberal neutrality Rawls theorized." },

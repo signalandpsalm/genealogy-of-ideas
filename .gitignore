@@ -16,3 +16,7 @@ AGENT_HANDOFF.md
 desktop/bin/
 desktop/obj/
 desktop/dist/
+
+# Android app build output
+android/obj/
+android/dist/

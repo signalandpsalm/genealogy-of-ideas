@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Genealogy of Ideas — Interactive Tracker</title>
   <meta
     name="description"
@@ -14,6 +14,7 @@
     rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1b16'/%3E%3Cpath d='M32 15v13M32 28L18 45M32 28l14 17' stroke='%23e8d9b5' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='7' fill='%23d97706'/%3E%3Ccircle cx='18' cy='47' r='7' fill='%234338ca'/%3E%3Ccircle cx='46' cy='47' r='7' fill='%230f766e'/%3E%3C/svg%3E"
   />
+  <script src="src/storage.js"></script>
   <script>
     // Settle the theme before first paint: the saved choice, else the system setting.
     (function () {
@@ -28,6 +29,11 @@
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="src/views/map.css" />
+  <link rel="stylesheet" href="src/views/rivers.css" />
+  <link rel="stylesheet" href="src/views/world.css" />
+  <link rel="stylesheet" href="src/views/wheel.css" />
+  <link rel="stylesheet" href="src/views/influence.css" />
+  <link rel="stylesheet" href="src/views/debates.css" />
   <link rel="stylesheet" href="src/views/related.css" />
 </head>
 <body>
@@ -63,15 +69,15 @@
       <div class="sidebar-primary">
         <button type="button" id="open-dashboard-btn" class="sidebar-nav-btn">
           <span class="sidebar-nav-icon" aria-hidden="true">◈</span>
-          <span>Overview Dashboard</span>
+          <span>Overview</span>
         </button>
         <button type="button" id="sidebar-all-btn" class="sidebar-nav-btn">
           <span class="sidebar-nav-icon" aria-hidden="true">◎</span>
-          <span>ALL Unified Tree</span>
+          <span>ALL tree</span>
         </button>
         <button type="button" id="sidebar-path-btn" class="sidebar-nav-btn">
           <span class="sidebar-nav-icon" aria-hidden="true">⇢</span>
-          <span>Path Finder…</span>
+          <span>Path Finder</span>
         </button>
       </div>
 
@@ -98,7 +104,7 @@
             <p id="page-subtitle" class="subtitle"></p>
           </div>
           <div class="subject-nav-wrap">
-        <nav id="discipline-tabs" class="discipline-tabs" aria-label="Sciences &amp; disciplines"></nav>
+        <nav id="discipline-tabs" class="discipline-tabs" aria-label="Subjects"></nav>
         <div id="subject-menu-popover" class="subject-menu-popover" hidden>
           <div class="subject-menu-search-wrap">
             <input
@@ -164,7 +170,7 @@
                 id="toggle-bridges"
                 class="toggle-btn"
                 aria-pressed="true"
-                title="Links between sciences or traditions. When off they are hidden and left out of lineage highlighting."
+                title="Links between subjects or traditions. When off they are hidden and left out of lineage highlighting."
                 hidden
               >
                 Cross-Tradition Bridges
@@ -242,7 +248,7 @@
           type="button"
           id="open-index-modal"
           class="btn-secondary btn-index-trigger"
-          title="Browse &amp; search the full index across all sciences (Ctrl+K)"
+          title="Browse &amp; search the full index across all subjects (Ctrl+K)"
         >
           <span>Index</span>
           <kbd class="kbd-hint">Ctrl K</kbd>
@@ -258,8 +264,8 @@
           ☾
         </button>
 
-        <button type="button" id="open-add-modal" class="btn-primary">
-          + Add
+        <button type="button" id="open-add-modal" class="btn-primary" aria-label="Add an entry">
+          +<span class="add-word"> Add</span>
         </button>
       </div>
     </div>
@@ -353,6 +359,29 @@
     <div id="card-mini-menu" class="card-mini-menu" role="menu" hidden></div>
   </main>
     </div>
+
+    <nav id="phone-nav" class="phone-nav" aria-label="Main">
+      <button type="button" data-go="tree">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V12M12 12l-5 4.8M12 12l5 4.8"/></svg>
+        <span>Tree</span>
+      </button>
+      <button type="button" data-go="map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="7" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6.6 8.2l4.8 3.6M17.9 6.7l-3.8 4.6M11.5 14.4l-4 3.3M14.9 13.9l3.3 3"/></svg>
+        <span>Map</span>
+      </button>
+      <button type="button" data-go="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <span>Search</span>
+      </button>
+      <button type="button" data-go="overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" data-go="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Subjects</span>
+      </button>
+    </nav>
   </div>
 
   <dialog id="add-book-dialog" class="modal">
@@ -466,7 +495,7 @@
 
       <label id="index-multi-wrap" class="index-multi">
         <input type="checkbox" id="index-multi-only" />
-        Only thinkers with entries in two or more sciences
+        Only thinkers with entries in two or more subjects
       </label>
 
       <div id="index-alpha-bar" class="index-alpha-bar" aria-label="Jump to letter"></div>
@@ -550,7 +579,10 @@
   <script src="src/disciplines/antichrist.js"></script>
   <script src="src/disciplines/sociology-anthropology.js"></script>
   <script src="src/disciplines/mythology.js"></script>
-  <script src="src/disciplines/science-mathematics.js"></script>
+  <script src="src/disciplines/mathematics.js"></script>
+  <script src="src/disciplines/physics-astronomy.js"></script>
+  <script src="src/disciplines/chemistry-earth.js"></script>
+  <script src="src/disciplines/public-health.js"></script>
   <script src="src/disciplines/logic.js"></script>
   <script src="src/disciplines/media-theory.js"></script>
   <script src="src/disciplines/comparative-religion.js"></script>
@@ -573,9 +605,27 @@
   <script src="src/disciplines/comics.js"></script>
   <script src="src/disciplines/food-agriculture.js"></script>
   <script src="src/disciplines/geography-cartography.js"></script>
+  <script src="src/disciplines/ethics.js"></script>
+  <script src="src/disciplines/african-thought.js"></script>
+  <script src="src/disciplines/latin-american-thought.js"></script>
+  <script src="src/disciplines/ecology-climate.js"></script>
+  <script src="src/disciplines/gender-feminism.js"></script>
+  <script src="src/disciplines/theatre-dance.js"></script>
   <script src="src/disciplines/cross-links.js"></script>
+  <script src="src/data/moved.js"></script>
+  <script src="src/data/places.js"></script>
+  <script src="src/data/sources.js"></script>
+  <script src="src/data/ideas.js"></script>
+  <script src="src/data/debates.js"></script>
+  <script src="src/data/world-outline.js"></script>
   <script src="src/app.js"></script>
   <script src="src/views/map.js"></script>
+  <script src="src/views/rivers.js"></script>
+  <script src="src/views/world.js"></script>
+  <script src="src/views/wheel.js"></script>
+  <script src="src/views/influence.js"></script>
+  <script src="src/views/debates.js"></script>
+  <script src="src/views/reading.js"></script>
   <script src="src/views/related.js"></script>
   <script src="src/desktop.js"></script>
 </body>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Genealogy of Ideas</string>
+    <color name="page">#f8f6f1</color>
+    <color name="icon_background">#1f1b16</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:colorAccent">#b45309</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

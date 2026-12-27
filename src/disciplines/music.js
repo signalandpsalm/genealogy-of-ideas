@@ -139,6 +139,21 @@
         ],
       },
       {
+        id: "mus-ziryab",
+        title: "The Music School of Córdoba",
+        author: "Ziryab (ʿAlī ibn Nāfiʿ)",
+        year: "822 – 857",
+        era: "mus-medieval-polyphony",
+        universalEra: "early-medieval",
+        tradition: "sacred-world-traditions",
+        tagline: "A singer from Baghdad brings the music and manners of the East to al-Andalus.",
+        summary: "Ziryab taught at the court of ʿAbd al-Raḥmān II. Later writers credit him with a fifth lute string, a singing method, and even with toothpaste and the order of courses at dinner; historians think much of this grew in the retelling.",
+        repliesTo: [],
+        repliesToExternal: [
+          "The Baghdad court music of Isḥāq al-Mawṣilī"
+        ]
+      },
+      {
         id: "mus-al-kindi-farabi",
         title: "Kitāb al-Mūsīqā al-Kabīr (The Great Book of Music)",
         author: "Al-Kindī & Al-Fārābī",
@@ -237,6 +252,27 @@
             note: "Replaces medieval stratified voice layers with smooth, egalitarian four-voice imitation.",
           },
         ],
+      },
+      {
+        id: "mus-akhak-gwebeom",
+        title: "Akhak gwebeom (Canon of Music, 樂學軌範)",
+        author: "Seong Hyeon and others",
+        year: "1493",
+        era: "mus-renaissance-baroque",
+        universalEra: "renaissance-reformation",
+        tradition: "acoustics-notation",
+        tagline: "The Joseon court writes down its instruments, tunings, dances and costumes, with pictures.",
+        summary: "The nine-volume guide covers Chinese ritual music, Chinese banquet music and native Korean music. After the wars of the 1590s it made it possible to rebuild the court instruments.",
+        repliesTo: [
+          {
+            id: "mus-bianzhong-guqin",
+            note: "Builds on the Chinese system of twelve pitches and tuned bells, revised under King Sejong by Park Yeon.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Chen Yang's Book of Music (Yueshu, 1101)"
+        ]
       },
       {
         id: "mus-palestrina",
@@ -1045,6 +1081,32 @@
         ],
       },
       {
+        id: "mus-isang-yun",
+        title: "Réak (Ritual Music) for Large Orchestra",
+        author: "Isang Yun",
+        year: "1966",
+        era: "mus-electric-studio",
+        universalEra: "twentieth-century",
+        tradition: "classical-symphonic",
+        tagline: "A Western orchestra learns to move like Korean court music, around single long, living tones.",
+        summary: "Yun, a Korean composer in Germany, used clusters and sliding tones to recall the mouth organ and court rites. In 1967 the South Korean secret service abducted him from West Berlin; international protest helped to free him.",
+        repliesTo: [
+          {
+            id: "mus-akhak-gwebeom",
+            note: "Reimagines the court ritual music described in the old Korean canon, down to the clapper that opens it.",
+            cross: true
+          },
+          {
+            id: "mus-schoenberg",
+            note: "Studied twelve-tone writing with Josef Rufer, a pupil of Schoenberg, and changed it around central tones.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Darmstadt summer courses for new music"
+        ]
+      },
+      {
         id: "mus-aretha-franklin",
         title: "I Never Loved a Man the Way I Love You",
         author: "Mahalia Jackson, Sam Cooke & Aretha Franklin",
@@ -1527,6 +1589,34 @@
             note: "Chops classic gospel and soul vocal phrases into aching new instrumental melodies.",
           },
         ],
+      },
+      {
+        id: "mus-bts",
+        title: "Love Yourself & Map of the Soul",
+        author: "BTS & Bang Si-hyuk",
+        year: "2013 – 2020",
+        era: "mus-digital-global-ai",
+        universalEra: "later",
+        tradition: "rock-pop-hiphop",
+        tagline: "A Korean group tops the American charts in Korean, with fans who organise like a movement.",
+        summary: "BTS joined rap, dance pop and songs about school pressure and self-doubt. Map of the Soul borrows its title and scheme from an introduction to Jung. Critics of the industry point to long training, contracts and intense fan labour.",
+        repliesTo: [
+          {
+            id: "mus-public-enemy",
+            kind: "inheritance",
+            note: "Began in the hip-hop line, whose use of rap for social complaint had reached Korea through groups such as Seo Taiji and Boys.",
+            cross: false
+          },
+          {
+            id: "mus-max-martin",
+            kind: "parallel",
+            note: "Works inside the same international system of songwriting teams and hook-centred production.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Seo Taiji and Boys (1992) and the Korean idol training system"
+        ]
       },
       {
         id: "mus-kendrick-lamar",

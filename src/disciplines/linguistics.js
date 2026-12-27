@@ -289,6 +289,33 @@
 
       // === ERA 3: ARABIC GRAMMAR, MODISTAE & FEATURAL SCRIPTS (6) ===
       {
+        id: "ling-isidore-etymologiae",
+        title: "Etymologiae (The Etymologies)",
+        author: "Isidore of Seville",
+        year: "c. 625 – 636",
+        era: "ling-medieval",
+        universalEra: "early-medieval",
+        tradition: "scripts-grammars",
+        tagline: "An encyclopedia that explains things by explaining where their names come from.",
+        summary: "Isidore, bishop of Seville, packed late Roman learning into twenty books, from grammar and law to animals, ships and tools. Many etymologies are fanciful, but the work was copied in almost every medieval library.",
+        repliesTo: [
+          {
+            id: "ling-augustine-signs",
+            note: "Takes the study of words as a help to reading Scripture, a programme Augustine had set out in On Christian Doctrine.",
+            cross: false
+          },
+          {
+            id: "ling-dionysius-thrax",
+            kind: "inheritance",
+            note: "Repeats, through Latin grammarians such as Donatus, the parts of speech first listed in the Greek handbook tradition.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Servius, Cassiodorus and the Latin grammarian Donatus"
+        ]
+      },
+      {
         id: "ling-sibawayh-kitab",
         title: "Al-Kitāb (The Book of Arabic Grammar)",
         author: "Sībawayh",
@@ -665,6 +692,27 @@
             note: "Exorcises private psychological 'ideas' from meaning in favor of objective, shareable Sense (Sinn).",
           },
         ],
+      },
+      {
+        id: "ling-ju-sigyeong",
+        title: "Gugeo munbeop (A Grammar of the National Language) & Mal-ui sori",
+        author: "Ju Si-gyeong",
+        year: "1910 – 1914",
+        era: "ling-radical-19c",
+        universalEra: "twentieth-century",
+        tradition: "scripts-grammars",
+        tagline: "When a language rises, the nation rises: a teacher gives the old 'vulgar script' a grammar and a new name.",
+        summary: "Ju analysed Korean sounds and sentences with terms coined from native Korean words and asked for a spelling that shows word roots. His pupils founded the society that fixed the spelling rules of 1933; the name Hangul is usually credited to him.",
+        repliesTo: [
+          {
+            id: "ling-hangul-hunminjeongeum",
+            note: "Goes back to King Sejong's script and its explanation of sounds to build a modern grammar and spelling.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The nationalist newspaper Tongnip Sinmun, for which he worked on spelling"
+        ]
       },
       {
         id: "ling-saussure-course",

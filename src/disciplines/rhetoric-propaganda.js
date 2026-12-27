@@ -295,6 +295,33 @@
 
       // === ERA 3: ARS DICTAMINIS, SCHOLASTIC DISPUTATION & PREACHING (5) ===
       {
+        id: "rhet-alcuin-charlemagne",
+        title: "Dialogue on Rhetoric and the Virtues",
+        author: "Alcuin of York",
+        year: "c. 794",
+        era: "rhet-medieval",
+        universalEra: "early-medieval",
+        tradition: "classical-rhetoric",
+        tagline: "Charlemagne asks, Alcuin answers: Roman court oratory is repackaged for a Frankish king.",
+        summary: "The dialogue teaches the parts of rhetoric as tools for settling disputes and ends with the four cardinal virtues. It is one of the first medieval textbooks to recover Cicero's rhetoric as an art of government.",
+        repliesTo: [
+          {
+            id: "rhet-cicero-de-oratore",
+            note: "Restates Ciceronian rhetoric, mainly from the youthful On Invention, for use at a royal court.",
+            cross: false
+          },
+          {
+            id: "rhet-augustine-doctrina",
+            kind: "inheritance",
+            note: "Joins pagan eloquence to Christian virtue, as Augustine had allowed.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Cicero's De inventione and the Ars rhetorica of Julius Victor"
+        ]
+      },
+      {
         id: "rhet-ars-dictaminis",
         title: "Flowers of Rhetoric (Flores Rhetorici) & Ars Dictaminis",
         author: "Alberic of Monte Cassino & Lawrence of Aquileia",

@@ -16,7 +16,7 @@ const vm = require("vm");
 
 const root = path.resolve(__dirname, "..");
 // Optional `kind` on a reply or link; the app labels each one in the detail panel.
-const LINK_KINDS = ["borrowing", "inheritance", "parallel", "development", "reception"];
+const LINK_KINDS = ["borrowing", "inheritance", "parallel", "development", "reception", "same-work"];
 const errors = [];
 const warnings = [];
 const err = (m) => errors.push(m);
@@ -128,8 +128,61 @@ for (const l of L) {
   else if (l.cross !== diff > 1) warn("link " + k + ": cross should be " + (diff > 1) + " (eras apart: " + diff + ")");
 }
 
-// 4. Report.
-console.log(D.length + " subjects, " + allBooks.size + " entries, " + L.length + " links between subjects");
+// 4. Ideas, places, sources and moved entries (src/data).
+for (const m of html.matchAll(/src="(src\/data\/[^"]+)"/g)) {
+  try {
+    vm.runInContext(fs.readFileSync(path.join(root, m[1]), "utf8"), ctx, { filename: m[1] });
+  } catch (e) {
+    err(m[1] + ": " + e.message);
+  }
+}
+const IDEA_ROLES = ["origin", "develops", "challenges", "revives", "applies"];
+const IDEAS = window.GenealogyIdeas || { groups: [], ideas: [] };
+const ideaGroups = new Set(IDEAS.groups.map((g) => g.id));
+const ideaById = new Map();
+for (const i of IDEAS.ideas) {
+  if (ideaById.has(i.id)) err("idea " + i.id + ": duplicate id");
+  ideaById.set(i.id, i);
+}
+for (const i of IDEAS.ideas) {
+  const w = "idea " + i.id;
+  for (const k of ["id", "label", "summary", "group"]) if (!i[k]) err(w + ": missing '" + k + "'");
+  if (!ideaGroups.has(i.group)) err(w + ": unknown group '" + i.group + "'");
+  if (!Array.isArray(i.works) || i.works.length < 3) err(w + ": needs at least 3 works");
+  const used = new Set();
+  let last = -1;
+  for (const x of i.works || []) {
+    const b = allBooks.get(x.id);
+    if (!b) { err(w + ": unknown entry '" + x.id + "'"); continue; }
+    if (used.has(x.id)) err(w + ": lists " + x.id + " twice");
+    used.add(x.id);
+    if (!IDEA_ROLES.includes(x.role)) err(w + ": " + x.id + " has unknown role '" + x.role + "'");
+    if (!x.note) warn(w + ": " + x.id + " has no note");
+    if (uRank.get(b.ue) < last) err(w + ": " + x.id + " is out of time order");
+    last = uRank.get(b.ue);
+  }
+  for (const r of [].concat(i.related || [], i.splitsFrom || [])) {
+    if (!ideaById.has(r) || r === i.id) err(w + ": unknown idea '" + r + "'");
+  }
+}
+const PLACES = window.GenealogyPlaces || {};
+for (const [id, p] of Object.entries(PLACES)) {
+  if (!allBooks.has(id)) err("place for unknown entry '" + id + "'");
+  if (!Array.isArray(p) || !(Math.abs(p[0]) <= 90) || !(Math.abs(p[1]) <= 180) || !p[2]) err("place for " + id + " must be [latitude, longitude, name]");
+}
+const SOURCES = window.GenealogySources || {};
+for (const [id, list] of Object.entries(SOURCES)) {
+  if (!allBooks.has(id)) err("source for unknown entry '" + id + "'");
+  if (!Array.isArray(list) || !list.length || list.some((x) => !x.t || !/^https:\/\/\S+$/.test(x.u))) err("sources for " + id + " must be a list of {t: title, u: https address}");
+}
+const MOVED = window.GenealogyMoved || { subjects: {}, entries: {} };
+const subjectIds = new Set(D.map((d) => d.id));
+for (const [a, b] of Object.entries(MOVED.subjects)) if (subjectIds.has(a) || !subjectIds.has(b)) err("moved subject " + a + " > " + b + " is wrong");
+for (const [a, b] of Object.entries(MOVED.entries)) if (allBooks.has(a) || !allBooks.has(b)) err("moved entry " + a + " > " + b + " is wrong");
+
+// 5. Report.
+console.log(D.length + " subjects, " + allBooks.size + " entries, " + L.length + " links between subjects, " + ideaById.size + " ideas, " +
+  Object.keys(PLACES).length + " places, " + Object.keys(SOURCES).length + " entries with sources");
 // On GitHub, print each problem as an annotation so it shows on the commit's check page.
 const onGitHub = process.env.GITHUB_ACTIONS === "true";
 const escapeAnnotation = (m) => m.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");

@@ -99,6 +99,21 @@
 
       // ── Woodblock and Movable Type ──
       {
+        id: "media-dharani",
+        title: "The Great Dharani Sutra of Bulguksa & the Hyakumantō Darani",
+        author: "Buddhist printers of Silla and Nara",
+        year: "c. 704 – 770",
+        era: "media-woodblock",
+        universalEra: "early-medieval",
+        tradition: "print",
+        tagline: "The oldest surviving prints were sealed inside pagodas, made to be effective and not to be read.",
+        summary: "A small scroll found in a Bulguksa pagoda in 1966 is usually dated before 751; whether it was printed in Korea or China is disputed. Around 770 Empress Shōtoku of Japan had printed charms put into a million little pagodas.",
+        repliesTo: [],
+        repliesToExternal: [
+          "Seal carving, stone rubbings and the Buddhist teaching that copying holy words earns merit"
+        ]
+      },
+      {
         id: "media-diamond-sutra",
         title: "The Dunhuang Diamond Sutra",
         author: "Wang Jie (patron) and Tang woodblock printers",
@@ -108,7 +123,13 @@
         tagline: "The oldest printed book with a date: made 'for universal free distribution'.",
         summary:
           "A printed scroll of the Diamond Sutra, sealed in Cave 17 at Dunhuang and taken to London by Aurel Stein in 1907, ends with a colophon dated to 868: a man named Wang Jie had it made for free distribution on behalf of his parents. Woodblock printing had spread in Tang China with Buddhism, which valued copying scripture as merit, and was used for calendars, charms and dictionaries long before Europe printed.",
-        repliesTo: [],
+        repliesTo: [
+          {
+            id: "media-dharani",
+            kind: "parallel",
+            note: "Two early witnesses to Buddhist woodblock printing, from Silla and Tang."
+          },
+        ],
         repliesToExternal: ["Buddhist devotional copying of scripture; Tang and Silla woodblock prints (8th c.)"],
       },
       {
@@ -709,6 +730,29 @@
 
       // ── Networks, Platforms and Machines That Write ──
       {
+        id: "media-ohmynews",
+        title: "OhmyNews: 'Every Citizen Is a Reporter'",
+        author: "Oh Yeon-ho",
+        year: "2000",
+        era: "media-network",
+        universalEra: "later",
+        tradition: "network",
+        tagline: "A Korean news site opens with 727 citizen reporters and no paper.",
+        summary: "Editors checked and ranked stories sent in by thousands of ordinary people. The site was credited with a part in the presidential election of 2002. Its English and Japanese editions did not last.",
+        repliesTo: [
+          {
+            id: "media-enzensberger",
+            kind: "parallel",
+            note: "Realises the kind of two-way medium that Enzensberger had asked for in 1970; no direct debt is documented.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Oh's work for the opposition magazine Mal",
+          "The wide spread of broadband in South Korea"
+        ]
+      },
+      {
         id: "media-manovich",
         title: "The Language of New Media",
         author: "Lev Manovich",
@@ -766,6 +810,10 @@
         summary:
           "Jenkins, who had studied fans as 'textual poachers' (1992), argued that convergence is a cultural process: audiences take part in making and circulating media, and franchises like The Matrix tell 'transmedia' stories across film, games and comics. Fans, gamers and bloggers form knowledge communities that companies must court. The book shaped the optimistic view of Web 2.0.",
         repliesTo: [
+          {
+            id: "media-williams",
+            note: "Jenkins argues, as Williams did, against treating technology as the sole cause of cultural change."
+          },
           { id: "media-hall", note: "Extends active audiences from decoding to producing." },
           { id: "media-adorno", note: "Rejects the passive consumer of the culture industry." },
         ],

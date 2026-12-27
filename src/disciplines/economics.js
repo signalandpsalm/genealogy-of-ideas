@@ -255,6 +255,10 @@
         repliesToExternal: ["The influx of American silver into Spain"],
         repliesTo: [
           {
+            id: "econ-oresme",
+            note: "Later scholastics continued the argument that debasing the coinage robs the community."
+          },
+          {
             id: "econ-aquinas",
             note: "Comments on Aquinas, but moves the just price to the common market price.",
           },
@@ -963,6 +967,33 @@
 
       // 7. After 2008
       {
+        id: "econ-amsden",
+        title: "Asia's Next Giant: South Korea and Late Industrialization",
+        author: "Alice H. Amsden",
+        year: "1989",
+        era: "japan",
+        universalEra: "twentieth-century",
+        tradition: "developmental",
+        tagline: "Korea grew by getting prices 'wrong' on purpose and making firms earn their subsidies.",
+        summary: "Amsden argues that late industrial countries learn by borrowing technology, and that the Korean state disciplined big business with export targets. Supporters of the free market disputed how much the state deserved the credit.",
+        repliesTo: [
+          {
+            id: "econ-johnson",
+            note: "Extends to Korea the study of the developmental state that Johnson had begun with Japan.",
+            cross: false
+          },
+          {
+            id: "econ-hamilton-list",
+            kind: "inheritance",
+            note: "Revives the case for protected learning industries associated with Hamilton and List.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The World Bank's market-based explanation of East Asian growth"
+        ]
+      },
+      {
         id: "econ-piketty",
         title: "Capital in the Twenty-First Century",
         author: "Thomas Piketty",
@@ -974,6 +1005,10 @@
           "Using two centuries of tax records, Piketty challenged Simon Kuznets's view that inequality falls as economies mature. The mid-20th-century compression was an exception caused by wars, depression and progressive taxes; when the return on capital exceeds the growth rate, wealth concentrates and 'patrimonial capitalism' returns. He proposed a global progressive tax on capital.",
         repliesToExternal: ["The Kuznets curve (1955)"],
         repliesTo: [
+          {
+            id: "econ-cambridge-capital",
+            note: "Piketty discusses the controversy when setting out his own use of capital."
+          },
           {
             id: "econ-marx",
             note: "Returns, with data instead of the labor theory, to Marx's question of capital's share.",

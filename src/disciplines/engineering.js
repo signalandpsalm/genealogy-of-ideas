@@ -201,6 +201,28 @@
 
       // ── Ingenious Devices, Clocks and Domes ──
       {
+        id: "eng-zhaozhou-bridge",
+        title: "The Anji Bridge at Zhaozhou",
+        author: "Li Chun",
+        year: "c. 595 – 605",
+        era: "eng-medieval",
+        universalEra: "early-medieval",
+        tradition: "civil",
+        tagline: "A flat stone arch with holes in its shoulders still stands after fourteen centuries.",
+        summary: "The bridge spans about 37 metres with a shallow segment of a circle. Its four small side arches save stone and let floods pass. Comparable open-spandrel bridges appear in Europe only much later.",
+        repliesTo: [
+          {
+            id: "eng-vitruvius",
+            kind: "parallel",
+            note: "Roman engineers normally built semicircular arches; Li Chun's flat segment solves the same problem without known contact.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Earlier Chinese stone arch bridges and tombs"
+        ]
+      },
+      {
         id: "eng-banu-musa",
         title: "The Book of Ingenious Devices (Kitāb al-Ḥiyal)",
         author: "The Banū Mūsā brothers",
@@ -399,6 +421,27 @@
           { id: "eng-smeaton", note: "Answers the British practical tradition with engineering as a theoretical science." },
           { id: "eng-galileo", note: "Grounds engineering in mathematics." },
         ],
+      },
+      {
+        id: "eng-hwaseong",
+        title: "Hwaseong Fortress and Its Building Record (華城城役儀軌)",
+        author: "Jeong Yak-yong, Chae Je-gong and royal builders",
+        year: "1794 – 1801",
+        era: "eng-industrial",
+        universalEra: "revolution-idealism",
+        tradition: "civil",
+        tagline: "A Korean king builds a walled town with cranes, paid labour and a full written account of every nail.",
+        summary: "King Jeongjo asked the young scholar Jeong Yak-yong for a plan. Jeong combined Chinese, Korean and European ideas and designed a pulley crane. The printed record allowed exact rebuilding after the Korean War.",
+        repliesTo: [
+          {
+            id: "eng-ramelli",
+            note: "Jeong studied European machines in Diagrams and Explanations of Wonderful Machines (1627), a Chinese book that took material from Ramelli and others.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Yu Seong-ryong's proposals on fortification after the Japanese invasions"
+        ]
       },
       {
         id: "eng-maudslay",

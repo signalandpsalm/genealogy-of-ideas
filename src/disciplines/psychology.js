@@ -1014,6 +1014,10 @@
         summary:
           "The Dutch-born psychiatrist, who had helped define post-traumatic stress disorder, argued that trauma reshapes the brain and body, leaving survivors in a state of threat that talk therapy alone cannot reach, and recommended body-based treatments such as yoga, EMDR and neurofeedback. The book spent years on best-seller lists and made 'trauma' a central concept of popular psychology; critics questioned some of its neuroscience and the broadening of the term.",
         repliesTo: [
+          {
+            id: "psy-bowlby",
+            note: "Van der Kolk places broken attachment at the centre of childhood trauma."
+          },
           { id: "psy-dsm-iii", note: "PTSD entered psychiatry's manual with DSM-III in 1980." },
           { id: "psy-freud", note: "Returns to the early question of trauma and memory that Freud and Janet raised." },
           { id: "psy-damasio", note: "Like Damasio, grounds emotion and selfhood in the body." },

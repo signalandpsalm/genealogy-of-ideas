@@ -449,6 +449,37 @@
 
       // === ERA 3: MEDIEVAL, ISLAMIC, ASIAN & EURASIAN CHRONICLES (11) ===
       {
+        id: "hist-liu-zhiji",
+        title: "Shitong (Generalities on History, 史通)",
+        author: "Liu Zhiji",
+        year: "710",
+        era: "hist-medieval-chronicles",
+        universalEra: "early-medieval",
+        tradition: "east-asian-record",
+        tagline: "The first full book in China on how history should be written, by an official historian who had resigned in anger.",
+        summary: "Liu sorts earlier histories by form, attacks flattery, borrowed style and committee writing, and even doubts passages of the Confucian classics. He asks for talent, learning and judgement in a historian.",
+        repliesTo: [
+          {
+            id: "hist-sima-qian",
+            note: "Criticises the composite form and some judgements of the Shiji, and prefers histories of a single dynasty.",
+            cross: true
+          },
+          {
+            id: "hist-ban-gu",
+            note: "Treats the Book of Han as the best model of the dynastic history.",
+            cross: false
+          },
+          {
+            id: "hist-spring-autumn",
+            note: "Praises the Zuo Commentary and points out omissions and cover-ups in the Spring and Autumn Annals.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "His own service in the Tang history office"
+        ]
+      },
+      {
         id: "hist-nihon-shoki",
         title: "Kojiki & Nihon Shoki (Six National Histories)",
         author: "Ō no Yasumaro & Prince Toneri",
@@ -465,6 +496,28 @@
             note: "Models Nihon Shoki's imperial annals on Chinese dynastic historiography.",
           },
         ],
+      },
+      {
+        id: "hist-bede-reckoning",
+        title: "The Reckoning of Time (De temporum ratione)",
+        author: "Bede",
+        year: "725",
+        era: "hist-medieval-chronicles",
+        universalEra: "early-medieval",
+        tradition: "sacred-medieval",
+        tagline: "A handbook of calendar science that taught Europe how to date Easter and count the years from Christ.",
+        summary: "Bede explains finger counting, the tides, the moon and the Easter cycle, and closes with a world chronicle. Through it and his Ecclesiastical History, dating by the year of the Lord became usual in the West.",
+        repliesTo: [
+          {
+            id: "hist-eusebius",
+            note: "Uses Jerome's Latin version of Eusebius's Chronicle but recalculates the age of the world from the Hebrew Bible.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Easter tables of Dionysius Exiguus",
+          "Irish computus manuals"
+        ]
       },
       {
         id: "hist-bede",
@@ -489,6 +542,31 @@
         ],
       },
       {
+        id: "hist-einhard",
+        title: "Life of Charlemagne (Vita Karoli Magni)",
+        author: "Einhard",
+        year: "c. 817 – 836",
+        era: "hist-medieval-chronicles",
+        universalEra: "early-medieval",
+        tradition: "sacred-medieval",
+        tagline: "A courtier describes his king's wars, daughters, swimming and failed attempts to learn writing.",
+        summary: "Einhard wrote the first medieval biography of a lay ruler on a classical plan. It idealises Charlemagne, passes over scandals, and was copied more than a hundred times.",
+        repliesTo: [
+          {
+            id: "hist-bede-reckoning",
+            note: "Carolingian scholars dated events by the years of the Incarnation that Bede's work had popularised."
+          },
+          {
+            id: "hist-plutarch-suetonius",
+            note: "Takes his plan and many phrases from Suetonius's Life of Augustus.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Royal Frankish Annals"
+        ]
+      },
+      {
         id: "hist-tabari",
         title: "History of the Prophets and Kings",
         author: "Muḥammad ibn Jarīr al-Ṭabarī",
@@ -505,6 +583,27 @@
             note: "Parallels universal sacred-to-imperial chronology while preserving multiple source chains.",
           },
         ],
+      },
+      {
+        id: "hist-masudi",
+        title: "The Meadows of Gold (Murūj al-dhahab)",
+        author: "al-Masʿūdī",
+        year: "947 – 956",
+        era: "hist-medieval-chronicles",
+        universalEra: "medieval",
+        tradition: "sacred-medieval",
+        tagline: "A traveller from Baghdad mixes world history with geography, customs, seas and good stories.",
+        summary: "Al-Masʿūdī travelled from Persia to India and East Africa and asked sailors, Jews, Christians and Zoroastrians for information. He gives as much room to peoples and climates as to rulers.",
+        repliesTo: [
+          {
+            id: "hist-tabari",
+            note: "Praises al-Ṭabarī's history, but drops his chains of transmitters for a readable narrative arranged by topic.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The geography of al-Jāḥiẓ and Ptolemy, which he criticises"
+        ]
       },
       {
         id: "hist-sima-guang",
@@ -527,6 +626,32 @@
             note: "Cross-examines official dynastic histories against private chronicles.",
           },
         ],
+      },
+      {
+        id: "hist-samguk-sagi",
+        title: "Samguk Sagi (History of the Three Kingdoms, 三國史記)",
+        author: "Kim Bu-sik",
+        year: "1145",
+        era: "hist-medieval-chronicles",
+        universalEra: "medieval",
+        tradition: "east-asian-record",
+        tagline: "The oldest surviving history of Korea, written because scholars knew China's past better than their own.",
+        summary: "Kim compiled annals, tables, treatises and biographies of Goguryeo, Baekje and Silla by order of King Injong. Later critics said that he favoured Silla and a Confucian, China-centred view.",
+        repliesTo: [
+          {
+            id: "hist-sima-qian",
+            note: "Uses the annals-and-biographies form created by Sima Qian for three Korean kingdoms at once.",
+            cross: true
+          },
+          {
+            id: "hist-sima-guang",
+            note: "Draws on the Comprehensive Mirror for dates and events and follows its style of moral comment.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The lost Old History of the Three Kingdoms"
+        ]
       },
       {
         id: "hist-kalhana",
@@ -639,6 +764,10 @@
           "Rejecting credulous copying of old chroniclers, Ibn Khaldūn argued historians must understand group solidarity (ʿaṣabiyyah), economics, and ecology.",
         repliesTo: [
           {
+            id: "hist-masudi",
+            note: "Ibn Khaldun calls al-Masʿūdī a model for historians, while correcting his credulity."
+          },
+          {
             id: "hist-tabari",
             note: "Critiques traditional isnād-only copying for neglecting social and material plausibility.",
           },
@@ -721,6 +850,10 @@
           "Babur's Chagatai memoir recorded flora, flaws, and battles with rare candor, while Akbarnama compiled Mughal revenue, castes, and calendars.",
         repliesTo: [
           {
+            id: "hist-kalhana",
+            note: "Akbar had the Kashmiri chronicle translated, and Abū'l-Fażl used it for Kashmir's history."
+          },
+          {
             id: "hist-rashid-al-din",
             note: "Continues Perso-Timurid court historiography into South Asian imperial administration.",
           },
@@ -743,6 +876,28 @@
             note: "Uses ethnographic interviews and bilingual recording to preserve conquered cultures.",
           },
         ],
+      },
+      {
+        id: "hist-jingbirok",
+        title: "Jingbirok (The Book of Corrections, 懲毖錄)",
+        author: "Yu Seong-ryong",
+        year: "c. 1604",
+        era: "hist-philology-enlightenment",
+        universalEra: "renaissance-reformation",
+        tradition: "east-asian-record",
+        tagline: "The minister who led Korea through the Japanese invasions writes down what went wrong.",
+        summary: "Yu describes the unready army, the flight of the court, Admiral Yi Sun-sin's victories and the hunger of the people, so that the mistakes would not be repeated. It was reprinted in Japan in 1695.",
+        repliesTo: [
+          {
+            id: "hist-joseon-sillok",
+            kind: "parallel",
+            note: "Gives a participant's private account of the events that the court historians recorded in the Veritable Records.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Book of Songs, the source of the title: 'I have been chastised, I will guard against later trouble'"
+        ]
       },
       {
         id: "hist-mabillon",
@@ -858,6 +1013,10 @@
         summary:
           "Gibbon married French archival erudition with British philosophical narrative—blaming Rome's fall on immoderate greatness and 'barbarism and religion.'",
         repliesTo: [
+          {
+            id: "hist-ammianus",
+            note: "Gibbon relied on Ammianus and called him an accurate and faithful guide."
+          },
           {
             id: "hist-tacitus",
             note: "Adopts Tacitean irony on imperial decadence across a thousand-year canvas.",
@@ -1041,6 +1200,28 @@
             note: "Applies geographic and social forces against purely constitutional history.",
           },
         ],
+      },
+      {
+        id: "hist-shin-chaeho",
+        title: "A New Reading of History (Doksa sillon) & Early History of Joseon",
+        author: "Shin Chae-ho",
+        year: "1908 – 1931",
+        era: "hist-scientific-19c",
+        universalEra: "twentieth-century",
+        tradition: "global-modern",
+        tagline: "History is the struggle of the 'I' with the 'not-I', and Korea's history belongs to its nation.",
+        summary: "Shin moved the centre of Korean history from kings to the minjok, the ethnic nation, and to Goguryeo and Manchuria. He is honoured as an anti-colonial thinker, and historians today question his idea of a pure bloodline.",
+        repliesTo: [
+          {
+            id: "hist-samguk-sagi",
+            note: "Attacks Kim Bu-sik for shrinking Korea to the peninsula and bowing to China.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Liang Qichao's New Historiography (1902)",
+          "Social Darwinism"
+        ]
       },
       {
         id: "hist-spengler-toynbee",

@@ -133,6 +133,10 @@
           "Writing against the Gnostics, Irenaeus fuses Daniel, Paul and Revelation into one figure: a single man, a tyrant, who will recapitulate all the apostasy and wickedness since the beginning, reign for three and a half years and sit in the temple. He tries out names that add up to 666 but warns against certainty. His Antichrist is a coming political ruler, not a heresy.",
         repliesToExternal: ["The Gnostics"],
         repliesTo: [
+          {
+            id: "anti-john-letters",
+            note: "Irenaeus joins John's antichrists to Paul's man of lawlessness in one figure."
+          },
           r("anti-revelation-13", "Reads the beast and its number 666 as one future tyrant."),
           r("anti-2-thessalonians", "Identifies the man of lawlessness with the beast of Revelation."),
           r("anti-daniel", "Takes the length of the tyrant's reign from Daniel's 'time, times and half a time'."),

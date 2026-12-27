@@ -298,6 +298,10 @@
         summary:
           "In notebooks unpublished until 1939, Marx argued that as production comes to rely on science embodied in machinery, the 'general intellect' of society, direct labor time stops being the measure of wealth. Capital needs labor to create value yet keeps replacing it, a contradiction that should blow its foundation sky-high. Post-workerists and accelerationists made it their favorite page of Marx.",
         repliesTo: [
+          {
+            id: "acc-luddites",
+            note: "Marx argued that workers had first to learn to separate the machine from its use by capital."
+          },
           r("acc-ure", "Takes Ure's factory automaton and turns it against capital."),
           r("acc-babbage", "Reads Babbage's mechanized knowledge as social knowledge captured by capital."),
         ],
@@ -599,6 +603,11 @@
           "Firestone extended historical materialism from economic class to 'sex class', rooted in the biology of childbearing. Feminist revolution would need technology: artificial reproduction and cybernetic automation would free women from pregnancy and everyone from forced labor. Dismissed at the time as science fiction, she became an ancestor of xenofeminism.",
         repliesToExternal: ["Freudian psychoanalysis", "The nuclear family"],
         repliesTo: [
+          {
+            id: "acc-marcuse",
+            kind: "parallel",
+            note: "Firestone imagines technology freeing people from necessary labour, a hope also found in Marcuse."
+          },
           r("acc-marx-machines", "Extends Marx's materialism, and his hopes for machines, to sex class."),
           r("acc-wiener", "Takes cybernetic automation as the means of liberation."),
         ],
@@ -680,7 +689,13 @@
         tagline: "Robots are our successors, and minds can be uploaded.",
         summary:
           "The Carnegie Mellon roboticist predicted that robots would match human intelligence within decades and become our 'mind children', inheritors of the Earth. He described gradually replacing a brain's neurons with circuits until the mind runs entirely in a machine, and observed that what is hard for humans (logic) is easy for computers, while what is easy (perception) is hard: Moravec's paradox.",
-        repliesTo: [r("acc-good", "Extends Good's ultraintelligent machine to uploading and robotic descendants.")],
+        repliesTo: [
+          {
+            id: "acc-la-mettrie",
+            kind: "parallel",
+            note: "Moravec's downloadable mind belongs to the line of thought that treats a person as a mechanism."
+          },
+        r("acc-good", "Extends Good's ultraintelligent machine to uploading and robotic descendants.")],
       },
       {
         id: "acc-vinge",
@@ -722,7 +737,13 @@
         tagline: "The technological system cannot be reformed, only overthrown.",
         summary:
           "Kaczynski, the 'Unabomber', killed three people and injured twenty-three with mail bombs between 1978 and 1995. His manifesto, published by The Washington Post and The New York Times under his threat, argued, following Ellul, that the industrial-technological system destroys human freedom and cannot be reformed. His brother recognized the writing, which led to his arrest in 1996.",
-        repliesTo: [r("acc-ellul", "Takes Ellul's autonomous technique to the conclusion that the system must fall.")],
+        repliesTo: [
+          {
+            id: "acc-luddites",
+            kind: "parallel",
+            note: "Kaczynski's attack on industrial technology is often called neo-Luddite, though his aims and violence differ."
+          },
+        r("acc-ellul", "Takes Ellul's autonomous technique to the conclusion that the system must fall.")],
       },
       {
         id: "acc-plant",

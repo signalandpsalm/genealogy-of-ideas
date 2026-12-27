@@ -192,3 +192,35 @@
   .im-guide { flex-wrap: wrap; }
   .im-card { width: min(312px, 65cqw); }
 }
+
+/* Phones: search gets its own room, and an open work spans the bottom of the map. */
+@container (max-width: 520px) {
+  .im-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .im-tools { display: contents; }
+  .im-title { grid-area: 1 / 1 / 2 / 3; padding-right: 90px; flex-wrap: wrap; gap: 2px 10px; }
+  .im-toggle { grid-area: 1 / 2; justify-self: end; min-height: 40px; }
+  .im-search { width: auto; }
+  .im-tools select { width: auto; }
+  .im-search input, .im-tools select { height: 42px; }
+  .im-search svg { top: 13px; }
+  #im-results [role="option"] { padding: 11px 10px; }
+  .im-zoom button { height: 42px; min-width: 42px; }
+
+  .im-card, .im-card.im-left {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    padding: 14px 16px;
+  }
+  .im-card h3 { margin: 8px 0 2px; }
+  .im-card p { margin: 8px 0; }
+  .im-card .im-close { top: 2px; right: 2px; width: 44px; height: 44px; }
+  .im-subject { padding-right: 36px; font-size: 12px; }
+  .im-card button.im-open { min-height: 42px; padding: 0 16px; }
+}

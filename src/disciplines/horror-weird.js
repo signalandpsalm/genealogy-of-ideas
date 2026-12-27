@@ -1369,6 +1369,33 @@
         ],
       },
       {
+        id: "hw-korean-horror",
+        title: "A Tale of Two Sisters & Train to Busan",
+        author: "Kim Jee-woon & Yeon Sang-ho",
+        year: "2003 / 2016",
+        era: "hw-new-weird-digital",
+        universalEra: "later",
+        tradition: "screen-digital",
+        tagline: "A folk tale of a wicked stepmother becomes a study of guilt, and a zombie outbreak becomes a test of who helps whom.",
+        summary: "Kim's film reworks the Joseon ghost story of Rose and Lotus and was remade in Hollywood. Yeon's train film was the first big Korean zombie success and was seen as an answer to the failures of the state in the Sewol ferry disaster.",
+        repliesTo: [
+          {
+            id: "hw-suzuki-ring",
+            kind: "parallel",
+            note: "Appeared in the wave of Asian ghost films opened by Ring and shares its long-haired female ghost.",
+            cross: false
+          },
+          {
+            id: "hw-romero-dead",
+            note: "Train to Busan keeps Romero's use of zombies to show how the living treat each other.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Korean folk tale Janghwa Hongryeon jeon"
+        ]
+      },
+      {
         id: "hw-vandermeer-southern-reach",
         title: "Annihilation & The Southern Reach Trilogy",
         author: "Jeff VanderMeer",

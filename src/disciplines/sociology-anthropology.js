@@ -657,6 +657,10 @@
           "Trained under Malinowski and Park, Fei modeled rural Chinese social structure as concentric ripples radiating from each ego rather than bounded Western voluntary groups.",
         repliesTo: [
           {
+            id: "soc-tonnies",
+            note: "Fei's contrast of rural and modern society uses Tönnies's community and society."
+          },
+          {
             id: "soc-malinowski",
             note: "Applies Malinowskian fieldwork to indigenous Chinese village ethnography.",
             cross: false,
@@ -906,6 +910,15 @@
         summary:
           "Bridging Kabyle ethnography and French class surveys, Bourdieu overcame objectivism versus subjectivism by showing embodied dispositions (habitus) navigate competitive fields.",
         repliesTo: [
+          {
+            id: "soc-elias",
+            note: "Bourdieu admired Elias and shares his use of habitus and field-like figurations."
+          },
+          {
+            id: "soc-veblen",
+            kind: "parallel",
+            note: "Bourdieu's study of taste as a mark of class is often read beside Veblen, though he disputed the likeness."
+          },
           {
             id: "soc-levi-strauss",
             note: "Replaces Lévi-Strauss's static rule-following with strategic, embodied improvisation (habitus).",

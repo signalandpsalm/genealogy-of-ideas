@@ -32,6 +32,7 @@
     parallel: "Parallel",
     development: "Builds on",
     reception: "Reception",
+    "same-work": "Same work",
   };
   var LINK_KIND_TITLES = {
     borrowing: "Borrowed through documented contact between cultures",
@@ -39,6 +40,7 @@
     parallel: "A similar story with no demonstrated connection",
     development: "Developed within the same tradition",
     reception: "A later retelling or adaptation",
+    "same-work": "The same work, or part of it, listed under another subject",
   };
 
   var COMPOSITE_VIEWS = [
@@ -47,7 +49,7 @@
       name: "ALL",
       tabClass: "discipline-tab--all",
       title: "ALL — Unified Genealogy",
-      subtitle: "All registered sciences combined on one shared chronological timeline",
+      subtitle: "All subjects combined on one shared chronological timeline",
       disciplineIds: null, // null = all registered disciplines
       preserveWorldTraditions: false,
       bridgeLabel: "Cross-Science Bridges",
@@ -69,7 +71,7 @@
       id: "philosophy-language",
       label: "Philosophy, Language & Thought",
       shortLabel: "Philosophy",
-      items: ["all-philosophy", "philosophy", "world-philosophy", "logic", "linguistics", "rhetoric-propaganda", "education"],
+      items: ["all-philosophy", "philosophy", "world-philosophy", "ethics", "african-thought", "latin-american-thought", "logic", "linguistics", "rhetoric-propaganda", "education"],
     },
     {
       id: "religion-myth",
@@ -81,19 +83,19 @@
       id: "politics-history-society",
       label: "Politics, History & Society",
       shortLabel: "Politics & History",
-      items: ["political-science", "historiography", "economics", "libertarianism", "law", "sociology-anthropology", "geography-cartography"],
+      items: ["political-science", "historiography", "economics", "libertarianism", "law", "sociology-anthropology", "gender-feminism", "geography-cartography"],
     },
     {
       id: "science-nature-tech",
       label: "Science, Nature & Tech",
       shortLabel: "Science & Tech",
-      items: ["science-mathematics", "biology-medicine", "computer-science", "engineering", "information-economics", "accelerationism", "food-agriculture"],
+      items: ["mathematics", "physics-astronomy", "chemistry-earth", "biology-medicine", "public-health", "ecology-climate", "computer-science", "engineering", "information-economics", "accelerationism", "food-agriculture"],
     },
     {
       id: "arts-media-culture",
       label: "Arts, Media & Play",
       shortLabel: "Arts & Media",
-      items: ["visual-art-architecture", "music", "cinema", "anime", "comics", "game-design", "media-theory"],
+      items: ["visual-art-architecture", "music", "theatre-dance", "cinema", "anime", "comics", "game-design", "media-theory"],
     },
     {
       id: "literature-mind",
@@ -342,6 +344,96 @@
     });
   }
 
+  // Entries and subjects that were merged or split (src/data/moved.js).
+  var MOVED = window.GenealogyMoved || { subjects: {}, entries: {} };
+
+  function currentEntryId(id) {
+    return Object.prototype.hasOwnProperty.call(MOVED.entries, id) ? MOVED.entries[id] : id;
+  }
+
+  function currentSubjectId(id) {
+    return Object.prototype.hasOwnProperty.call(MOVED.subjects, id) ? MOVED.subjects[id] : id;
+  }
+
+  // Two records for one work: keep the furthest status and both notes.
+  function mergeProgress(kept, moved) {
+    if (!kept) return moved;
+    var order = { unread: 0, reading: 1, read: 2 };
+    var a = kept.notes || "";
+    var b = moved.notes || "";
+    return {
+      status: (order[moved.status] || 0) > (order[kept.status] || 0) ? moved.status : kept.status || "unread",
+      notes: !b || a.indexOf(b) !== -1 ? a : !a ? b : a + "\n\n" + b,
+    };
+  }
+
+  // Progress is stored per subject. When an entry now lives in another subject, move its
+  // record there. The new place is saved before the old record is removed, so stopping
+  // halfway loses nothing, and running it again changes nothing.
+  function carryOverMoved() {
+    var owner = new Map();
+    ALL_DISCIPLINES.forEach(function (d) {
+      (d.books || []).forEach(function (b) {
+        owner.set(b.id, d.id);
+      });
+    });
+
+    function relocate(fromId, fromKeys, heir) {
+      var old = loadJson(fromKeys.progress, null);
+      var customs = heir ? loadJson(fromKeys.books, null) : null;
+      var customIds = new Set();
+      if (Array.isArray(customs) && customs.length) {
+        var heirKeys = getStorageKeys(heir);
+        var list = loadJson(heirKeys.books, []);
+        if (!Array.isArray(list)) list = [];
+        customs.forEach(function (raw) {
+          if (!raw || !raw.id) return;
+          customIds.add(raw.id);
+          var known = list.some(function (b) {
+            return b && b.id === raw.id;
+          });
+          if (known) return;
+          var clean = sanitizeImportedBook(raw, heir);
+          if (!clean) return;
+          clean.repliesTo.forEach(function (r) {
+            r.id = currentEntryId(r.id);
+          });
+          list.push(clean);
+        });
+        if (saveUserData(heirKeys.books, list)) saveUserData(fromKeys.books, []);
+      }
+
+      if (!old) return;
+      var bySubject = new Map();
+      Object.keys(old).forEach(function (id) {
+        var now = currentEntryId(id);
+        var home = owner.get(now) || (customIds.has(id) ? heir.id : null);
+        if (!home || (home === fromId && now === id)) return;
+        if (!bySubject.has(home)) bySubject.set(home, []);
+        bySubject.get(home).push({ old: id, now: now });
+      });
+      bySubject.forEach(function (moves, home) {
+        var key = getStorageKeys(getStoredDisciplineById(home)).progress;
+        var map = home === fromId ? old : loadJson(key, {});
+        moves.forEach(function (m) {
+          map[m.now] = mergeProgress(map[m.now], old[m.old]);
+        });
+        if (!saveUserData(key, map)) return;
+        moves.forEach(function (m) {
+          if (home !== fromId || m.old !== m.now) delete old[m.old];
+        });
+        saveUserData(fromKeys.progress, old);
+      });
+    }
+
+    ALL_DISCIPLINES.forEach(function (d) {
+      relocate(d.id, getStorageKeys(d), null);
+    });
+    Object.keys(MOVED.subjects).forEach(function (id) {
+      relocate(id, getStorageKeys({ id: id }), getStoredDisciplineById(MOVED.subjects[id]));
+    });
+  }
+
   function getAllBooksForDiscipline(discipline) {
     var baseBooks = discipline.books || [];
     var baseIds = new Set(
@@ -497,6 +589,14 @@
     var slash = raw.indexOf("/");
     var view = slash === -1 ? raw : raw.slice(0, slash);
     var entry = slash === -1 ? null : raw.slice(slash + 1) || null;
+    // Links made before a subject was split or an entry merged still open the right work.
+    entry = entry && currentEntryId(entry);
+    raw = currentEntryId(raw);
+    if (!isValidViewId(view) && currentSubjectId(view) !== view) {
+      view = (entry && findEntryOwnerId(entry)) || currentSubjectId(view);
+    } else if (entry && getDisciplineById(view) && findEntryOwnerId(entry)) {
+      view = findEntryOwnerId(entry);
+    }
     if (isValidViewId(view)) return { view: view, entry: entry };
     var owner = findEntryOwnerId(raw);
     return owner ? { view: owner, entry: raw } : { view: null, entry: null };
@@ -506,10 +606,10 @@
     return "#" + viewId + (entryId ? "/" + entryId : "");
   }
 
-  // Inside the Windows app the page address only exists on this computer, so
-  // copied links point at the public site instead.
+  // Inside the Windows and Android apps the page address only exists on this
+  // device, so copied links point at the public site instead.
   function entryUrl(viewId, entryId) {
-    var inApp = Boolean(window.chrome && window.chrome.webview);
+    var inApp = Boolean((window.chrome && window.chrome.webview) || window.GenealogyAndroid);
     var base = inApp ? PUBLIC_SITE_URL : window.location.href.split("#")[0];
     return base + hashFor(viewId, entryId);
   }
@@ -559,7 +659,7 @@
       return fromHash;
     }
     try {
-      var savedId = localStorage.getItem(ACTIVE_DISCIPLINE_KEY);
+      var savedId = currentSubjectId(localStorage.getItem(ACTIVE_DISCIPLINE_KEY));
       if (savedId && isValidViewId(savedId)) {
         return savedId;
       }
@@ -581,8 +681,8 @@
     if (graph && graph.byId.has(bookId)) {
       var b = graph.byId.get(bookId);
       if (b._sourceDisciplineId) return b._sourceDisciplineId;
+      if (!getCompositeViewById(state.disciplineId)) return state.disciplineId;
     }
-    if (!getCompositeViewById(state.disciplineId)) return state.disciplineId;
     for (var i = 0; i < DISCIPLINES.length; i += 1) {
       var dBooks = getAllBooksForDiscipline(DISCIPLINES[i]);
       if (
@@ -596,8 +696,8 @@
     return DISCIPLINES[0].id;
   }
 
-  function getBookProgress(bookId) {
-    var discId = getNativeDisciplineIdForBook(bookId);
+  function getBookProgress(bookId, ownerId) {
+    var discId = ownerId || getNativeDisciplineIdForBook(bookId);
     var map = state.progressByDiscipline[discId] || {};
     var entry = map[bookId];
     if (!entry || typeof entry !== "object") {
@@ -1045,12 +1145,13 @@
       openInspector(book.id, "popup");
     });
 
-    card.addEventListener("mouseenter", function () {
-      setHovered(book.id);
+    // A tap also "enters" the card but never leaves it, so touch is not a hover.
+    card.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "touch") setHovered(book.id);
     });
 
-    card.addEventListener("mouseleave", function () {
-      setHovered(null);
+    card.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "touch") setHovered(null);
     });
 
     cardElements.set(book.id, card);
@@ -1105,6 +1206,7 @@
       id: disc.id,
       label: disc.shortName || disc.name,
       fullName: disc.name,
+      badge: disc.badge || "",
       color: disc.color,
       isComposite: false,
       tabClass: "",
@@ -1142,7 +1244,7 @@
     if (extras.length) {
       catalog.push({
         id: "other",
-        label: "Other Sciences",
+        label: "Other Subjects",
         shortLabel: "Other",
         entries: extras,
       });
@@ -1174,7 +1276,8 @@
         if (!q || groupMatch) return true;
         return (
           normalizeForSort(entry.label).indexOf(q) !== -1 ||
-          normalizeForSort(entry.fullName).indexOf(q) !== -1
+          normalizeForSort(entry.fullName).indexOf(q) !== -1 ||
+          (entry.badge && normalizeForSort(entry.badge).indexOf(q) !== -1)
         );
       });
       if (!matched.length) return;
@@ -1200,6 +1303,12 @@
         nameSpan.className = "subject-menu-name";
         nameSpan.textContent = entry.label;
         nameSpan.title = entry.fullName;
+        if (entry.badge) {
+          var menuBadge = document.createElement("span");
+          menuBadge.className = "subject-badge";
+          menuBadge.textContent = entry.badge;
+          nameSpan.appendChild(menuBadge);
+        }
 
         var countSpan = document.createElement("span");
         countSpan.className = "subject-menu-count";
@@ -1225,7 +1334,7 @@
     if (!anyRendered) {
       var empty = document.createElement("div");
       empty.className = "subject-menu-empty";
-      empty.textContent = "No sciences match \"" + els.subjectMenuSearch.value + "\"";
+      empty.textContent = "No subjects match \"" + els.subjectMenuSearch.value + "\"";
       frag.appendChild(empty);
     }
     els.subjectMenuGrid.appendChild(frag);
@@ -1298,7 +1407,7 @@
     );
     switcherBtn.setAttribute("aria-controls", "subject-menu-popover");
     switcherBtn.textContent =
-      (activeGroup ? activeGroup.shortLabel : "All " + DISCIPLINES.length + " Sciences") + " ▾";
+      (activeGroup ? activeGroup.shortLabel : "All " + DISCIPLINES.length + " Subjects") + " ▾";
     switcherBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       setSubjectMenuOpen(els.subjectMenuPopover.hidden);
@@ -1383,6 +1492,12 @@
     var isComposite = Boolean(discipline.isComposite);
 
     els.pageTitle.textContent = discipline.title || discipline.name + " Genealogy";
+    if (discipline.badge) {
+      var titleBadge = document.createElement("span");
+      titleBadge.className = "subject-badge subject-badge--title";
+      titleBadge.textContent = discipline.badge;
+      els.pageTitle.appendChild(titleBadge);
+    }
     els.pageSubtitle.textContent = discipline.subtitle || "";
     document.title = discipline.name + " — Genealogy of Ideas";
 
@@ -1986,6 +2101,11 @@
     }
   }
 
+  // Same width as the phone rules in styles.css, where details fill the screen.
+  function isPhone() {
+    return window.matchMedia("(max-width: 720px)").matches;
+  }
+
   function closeCardMiniMenu() {
     if (!els.cardMiniMenu) return;
     els.cardMiniMenu.hidden = true;
@@ -2024,17 +2144,23 @@
       return btn;
     }
 
-    addMenuBtn("Open Details (90% popup)", "mini-menu-item--primary", function () {
-      openInspector(book.id, "popup");
-    });
+    if (isPhone()) {
+      addMenuBtn("Open details", "mini-menu-item--primary", function () {
+        openInspector(book.id, "docked");
+      });
+    } else {
+      addMenuBtn("Open Details (90% popup)", "mini-menu-item--primary", function () {
+        openInspector(book.id, "popup");
+      });
 
-    addMenuBtn("Open Compact Window", "", function () {
-      openInspector(book.id, "compact");
-    });
+      addMenuBtn("Open Compact Window", "", function () {
+        openInspector(book.id, "compact");
+      });
 
-    addMenuBtn("Open Docked Right Panel", "", function () {
-      openInspector(book.id, "docked");
-    });
+      addMenuBtn("Open Docked Right Panel", "", function () {
+        openInspector(book.id, "docked");
+      });
+    }
 
     addMenuBtn(
       state.lineageMode === "full" ? "Show Direct Replies Only" : "Show Full Lineage Path",
@@ -2183,7 +2309,7 @@
   function attachInspectorDrag(winbar) {
     if (!winbar) return;
     winbar.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || isPhone()) return;
       if (e.target.closest("button")) return;
       e.preventDefault();
       var container = els.inspector;
@@ -2390,7 +2516,7 @@
     sec.className = "inspector-section";
 
     var heading = document.createElement("h3");
-    heading.textContent = "Also Connected in Other Sciences (" + links.length + ")";
+    heading.textContent = "Also Connected in Other Subjects (" + links.length + ")";
     sec.appendChild(heading);
 
     var list = document.createElement("ul");
@@ -2445,6 +2571,71 @@
     });
     sec.appendChild(viewAllBtn);
 
+    return sec;
+  }
+
+  function makeSection(title) {
+    var sec = document.createElement("div");
+    sec.className = "inspector-section";
+    var heading = document.createElement("h3");
+    heading.textContent = title;
+    sec.appendChild(heading);
+    return sec;
+  }
+
+  // Core ideas (src/data/ideas.js) this work belongs to; each opens its river.
+  function renderIdeasSection(book) {
+    var ideas = ((window.GenealogyIdeas || {}).ideas || []).filter(function (idea) {
+      return idea.works.some(function (w) {
+        return w.id === book.id;
+      });
+    });
+    if (!ideas.length) return null;
+    var sec = makeSection("Core ideas");
+    var chips = document.createElement("div");
+    chips.className = "external-chips";
+    ideas.forEach(function (idea) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "external-chip idea-chip";
+      btn.textContent = idea.label;
+      btn.title = idea.works.find(function (w) {
+        return w.id === book.id;
+      }).note;
+      btn.addEventListener("click", function () {
+        var view = extraViews.get("rivers");
+        if (!view) return;
+        openExtraView("rivers");
+        if (view.show) view.show(idea.id);
+      });
+      chips.appendChild(btn);
+    });
+    sec.appendChild(chips);
+    return sec;
+  }
+
+  function renderSourcesSection(book) {
+    var list = Object.prototype.hasOwnProperty.call(SOURCES, book.id) ? SOURCES[book.id] : null;
+    if (!list) return null;
+    var sec = makeSection("Read about it");
+    var ul = document.createElement("ul");
+    ul.className = "source-list";
+    list.forEach(function (src) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = src.u;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = src.t;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    var hint = document.createElement("p");
+    hint.className = "source-hint";
+    hint.textContent =
+      "Background on the work or its author. The links between works are this collection's own reading.";
+    sec.appendChild(hint);
     return sec;
   }
 
@@ -2538,7 +2729,9 @@
     var winLabel = document.createElement("span");
     winLabel.className = "inspector-win-label";
     winLabel.textContent =
-      state.inspectorMode === "compact"
+      isPhone()
+        ? "Details"
+        : state.inspectorMode === "compact"
         ? "Compact"
         : state.inspectorMode === "docked"
         ? "Docked"
@@ -2725,6 +2918,11 @@
       var crossSec = renderCrossScienceInspectorSection(book);
       if (crossSec) rightCol.appendChild(crossSec);
     }
+
+    var ideasSec = renderIdeasSection(book);
+    if (ideasSec) rightCol.appendChild(ideasSec);
+    var sourcesSec = renderSourcesSection(book);
+    if (sourcesSec) rightCol.appendChild(sourcesSec);
 
     if (book.isCustom) {
       var delBtn = document.createElement("button");
@@ -3024,6 +3222,11 @@
   }
 
   function downloadFile(text, filename, type) {
+    if (window.GenealogyAndroid) {
+      // Android's web view cannot download; the app asks where to save instead.
+      window.GenealogyAndroid.saveFile(text, filename, type);
+      return;
+    }
     var blob = new Blob([text], { type: type });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -3210,11 +3413,13 @@
         builtInOwner.set(b.id, d.id);
       });
     });
-    var fallbackDiscId = getStoredDisciplineById(payload.disciplineId) ? payload.disciplineId : null;
+    var fallbackId = currentSubjectId(payload.disciplineId);
+    var fallbackDiscId = getStoredDisciplineById(fallbackId) ? fallbackId : null;
 
     var counts = { progress: 0, custom: 0, skipped: 0 };
     var touchedBooks = new Set();
     var touchedProgress = new Set();
+    var touchedEntries = new Set();
 
     payload.books.forEach(function (raw) {
       if (!raw || typeof raw !== "object" || typeof raw.id !== "string" || !raw.id) {
@@ -3222,9 +3427,11 @@
         return;
       }
 
+      // A backup from before entries were merged or subjects split.
+      var sourceId = currentSubjectId(raw._sourceDisciplineId);
+      if (currentEntryId(raw.id) !== raw.id) raw = Object.assign({}, raw, { id: currentEntryId(raw.id) });
       var discId =
-        builtInOwner.get(raw.id) ||
-        (getStoredDisciplineById(raw._sourceDisciplineId) ? raw._sourceDisciplineId : fallbackDiscId);
+        builtInOwner.get(raw.id) || (getStoredDisciplineById(sourceId) ? sourceId : fallbackDiscId);
       var disc = getStoredDisciplineById(discId);
       if (!disc) {
         counts.skipped += 1;
@@ -3257,7 +3464,9 @@
         var notes = typeof raw.progress.notes === "string" ? raw.progress.notes : "";
         if (status !== "unread" || notes) {
           if (!state.progressByDiscipline[disc.id]) state.progressByDiscipline[disc.id] = {};
-          state.progressByDiscipline[disc.id][raw.id] = { status: status, notes: notes };
+          var merged = touchedEntries.has(raw.id) ? state.progressByDiscipline[disc.id][raw.id] : null;
+          state.progressByDiscipline[disc.id][raw.id] = mergeProgress(merged, { status: status, notes: notes });
+          touchedEntries.add(raw.id);
           touchedProgress.add(disc.id);
           counts.progress += 1;
         }
@@ -3451,6 +3660,50 @@
     }
   }
 
+  // The bar along the bottom on phones (styles.css shows it at 720px and below).
+  function setupPhoneNav() {
+    var nav = document.getElementById("phone-nav");
+    nav.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      var go = btn.dataset.go;
+      if (go === "menu") {
+        toggleSidebar();
+        return;
+      }
+      closeMobileSidebar();
+      if (go === "search") {
+        openIndexModal();
+      } else if (go === "map") {
+        openExtraView("map");
+      } else if (go === "overview") {
+        if (state.extraView || !state.dashboardOpen) setDashboardOpen(true);
+      } else if (state.dashboardOpen || state.extraView) {
+        showTree();
+      } else {
+        // Already on the tree: go back to its start.
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    // The on-screen keyboard shrinks the page in the Android app; make room for typing.
+    var tallest = {};
+    window.addEventListener("resize", function () {
+      var width = window.innerWidth;
+      tallest[width] = Math.max(tallest[width] || 0, window.innerHeight);
+      els.appShell.classList.toggle("is-keyboard-open", window.innerHeight < tallest[width] - 150);
+    });
+    tallest[window.innerWidth] = window.innerHeight;
+  }
+
+  function updatePhoneNav() {
+    var here = state.extraView || (state.dashboardOpen ? "overview" : "tree");
+    document.querySelectorAll("#phone-nav button").forEach(function (btn) {
+      if (btn.dataset.go === here) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+  }
+
   function toggleSidebar() {
     if (!els.appShell) return;
     if (window.innerWidth <= 1024) {
@@ -3487,13 +3740,14 @@
   }
 
   function renderSidebar() {
+    updatePhoneNav();
     if (!els.sidebarGroups) return;
     var totalEntries = 0;
     DISCIPLINES.forEach(function (d) {
       totalEntries += getAllBooksForDiscipline(d).length;
     });
     if (els.sidebarMeta) {
-      els.sidebarMeta.textContent = DISCIPLINES.length + " sciences · " + totalEntries + " entries";
+      els.sidebarMeta.textContent = DISCIPLINES.length + " subjects · " + totalEntries + " entries";
     }
     if (els.openDashboardBtn) {
       els.openDashboardBtn.classList.toggle("is-active", state.dashboardOpen);
@@ -3547,6 +3801,12 @@
         nameSpan.className = "sidebar-item-name";
         nameSpan.textContent = entry.label;
         nameSpan.title = entry.fullName;
+        if (entry.badge) {
+          var sideBadge = document.createElement("span");
+          sideBadge.className = "subject-badge";
+          sideBadge.textContent = entry.badge;
+          nameSpan.appendChild(sideBadge);
+        }
 
         var countSpan = document.createElement("span");
         countSpan.className = "sidebar-item-count";
@@ -3583,7 +3843,8 @@
 
   // ---- Extra views (src/views/*.js) ----
   // A view fills the main area in place of the tree. It registers itself with
-  // window.GenealogyApp.registerView({ id, label, icon, mount(el), unmount(el) }).
+  // window.GenealogyApp.registerView({ id, label, icon, mount(el), unmount(el), back() }).
+  // back() is optional: close something inside the view and return true, or return false.
   var extraViews = new Map();
 
   function showTree() {
@@ -3642,6 +3903,11 @@
   }
 
   // Every visible entry and every reply between them, for views that draw their own graph.
+  // Where a work was written: { entryId: [latitude, longitude, "Place name"] }.
+  var PLACES = window.GenealogyPlaces || {};
+  // Pages about a work or its author: { entryId: [{ t: title, u: address }] }.
+  var SOURCES = window.GenealogySources || {};
+
   function getGraphData() {
     var nodes = [];
     var links = [];
@@ -3658,7 +3924,8 @@
           tagline: book.tagline,
           subjectId: disc.id,
           eraId: getUniversalEraId(disc, book),
-          status: getBookProgress(book.id).status,
+          place: PLACES[book.id] || null,
+          status: getBookProgress(book.id, disc.id).status,
           repliesTo: book.repliesTo || [],
         });
       });
@@ -3698,7 +3965,53 @@
     return book.universalEra || (era && era.universalEra) || null;
   }
 
+  // Android's Back button: close the topmost thing that is open.
+  // Returns false when nothing was, so the app can step into the background.
+  function goBack() {
+    var dialogs = document.querySelectorAll("dialog[open]");
+    if (dialogs.length) {
+      dialogs[dialogs.length - 1].close();
+      return true;
+    }
+    if (!els.viewMenuPopover.hidden) {
+      setViewMenuOpen(false);
+      return true;
+    }
+    if (els.subjectMenuPopover && !els.subjectMenuPopover.hidden) {
+      setSubjectMenuOpen(false);
+      return true;
+    }
+    if (els.cardMiniMenu && !els.cardMiniMenu.hidden) {
+      closeCardMiniMenu();
+      return true;
+    }
+    if (els.appShell.classList.contains("is-sidebar-mobile-open")) {
+      closeMobileSidebar();
+      return true;
+    }
+    if (state.inspectorOpen || state.selectedId) {
+      // First back to the tree with the replies lit up, then clear the selection.
+      closeInspector(!state.inspectorOpen);
+      return true;
+    }
+    if (state.extraView) {
+      var view = extraViews.get(state.extraView);
+      if (!(view.back && view.back())) showTree();
+      return true;
+    }
+    if (state.dashboardOpen) {
+      showTree();
+      return true;
+    }
+    if (state.pathIds) {
+      clearPath();
+      return true;
+    }
+    return false;
+  }
+
   window.GenealogyApp = {
+    goBack: goBack,
     registerView: registerView,
     openView: openExtraView,
     getGraphData: getGraphData,
@@ -3778,7 +4091,7 @@
     sub.textContent =
       "Progress across " +
       DISCIPLINES.length +
-      " sciences, " +
+      " subjects, " +
       totalEntries +
       " works, and " +
       CROSS_LINKS.length +
@@ -3798,7 +4111,7 @@
     var btnIndex = document.createElement("button");
     btnIndex.type = "button";
     btnIndex.className = "btn-secondary";
-    btnIndex.textContent = "Master Index (Ctrl+K)";
+    btnIndex.textContent = isPhone() ? "Master Index" : "Master Index (Ctrl+K)";
     btnIndex.addEventListener("click", openIndexModal);
     var btnPath = document.createElement("button");
     btnPath.type = "button";
@@ -3833,7 +4146,7 @@
       {
         value: String(totalNotes),
         label: "Personal Notes",
-        sub: "Saved on this computer",
+        sub: "Saved on this device",
         pct: totalEntries ? Math.min(100, Math.round((totalNotes / Math.max(1, totalRead + totalReading)) * 100)) : 0,
       },
       {
@@ -3968,6 +4281,12 @@
         var name = document.createElement("span");
         name.className = "sidebar-item-name";
         name.textContent = entry.fullName;
+        if (entry.badge) {
+          var dashBadge = document.createElement("span");
+          dashBadge.className = "subject-badge";
+          dashBadge.textContent = entry.badge;
+          name.appendChild(dashBadge);
+        }
         var bar = document.createElement("span");
         bar.className = "dash-science-bar";
         var fill = document.createElement("span");
@@ -4311,7 +4630,7 @@
     });
     var allOpt = document.createElement("option");
     allOpt.value = "all";
-    allOpt.textContent = "All sciences (" + total + ")";
+    allOpt.textContent = "All subjects (" + total + ")";
     els.indexDisciplineFilter.appendChild(allOpt);
     counts.forEach(function (item) {
       var opt = document.createElement("option");
@@ -4328,8 +4647,18 @@
     }
   }
 
+  var INDEX_BLOCK_ROWS = 25;
+  var indexBlocks = [];
+  var indexLetterBlocks = new Map();
+  var indexObserver = null;
+  var fillIndexBlock = null;
+
   function renderIndexModal() {
     if (!els.indexResults) return;
+    if (indexObserver) indexObserver.disconnect();
+    indexObserver = null;
+    indexBlocks = [];
+    indexLetterBlocks = new Map();
     var allEntries = collectAllIndexEntries();
     var queryTokens = normalizeForSort(els.indexSearch.value).split(/\s+/).filter(Boolean);
     var discFilter = els.indexDisciplineFilter.value || "all";
@@ -4355,9 +4684,9 @@
         allEntries.length +
         " entries · " +
         DISCIPLINES.length +
-        " sciences · " +
+        " subjects · " +
         multiCount +
-        " thinkers in 2+ sciences";
+        " thinkers in 2+ subjects";
     }
     if (els.indexMultiWrap) els.indexMultiWrap.hidden = groupBy !== "thinker";
 
@@ -4468,10 +4797,13 @@
         btn.textContent = letter;
         btn.disabled = !lettersPresent.has(letter);
         btn.addEventListener("click", function () {
+          fillIndexBlock(indexLetterBlocks.get(letter));
           var target = els.indexResults.querySelector('.index-group[data-letter="' + letter + '"]');
-          if (target) {
-            target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-          }
+          target.scrollIntoView({ block: "start" });
+          // The blocks around it are built now and change height, so settle once more.
+          setTimeout(function () {
+            target.scrollIntoView({ block: "start" });
+          }, 60);
         });
         alphaFrag.appendChild(btn);
       });
@@ -4487,8 +4819,7 @@
       return;
     }
 
-    var frag = document.createDocumentFragment();
-    groups.forEach(function (group) {
+    function buildGroup(group) {
       var section = document.createElement("section");
       section.className =
         "index-group" +
@@ -4504,9 +4835,9 @@
       var countSpan = document.createElement("span");
       countSpan.className = "index-group-count";
       countSpan.textContent =
-        group.scienceCount > 1 ? group.scienceCount + " sciences" : String(group.items.length);
+        group.scienceCount > 1 ? group.scienceCount + " subjects" : String(group.items.length);
       if (group.scienceCount > 1) {
-        countSpan.title = group.label + " has entries in " + group.scienceCount + " sciences";
+        countSpan.title = group.label + " has entries in " + group.scienceCount + " subjects";
       }
       header.appendChild(titleSpan);
       header.appendChild(countSpan);
@@ -4564,10 +4895,57 @@
         section.appendChild(row);
       });
 
-      frag.appendChild(section);
+      return section;
+    }
+
+    // Thousands of rows at once take seconds to lay out on a phone. Groups are put in
+    // blocks, and a block's rows are only built when it comes near the screen.
+    var frag = document.createDocumentFragment();
+    var block = null;
+    groups.forEach(function (group) {
+      if (!block || block.rows >= INDEX_BLOCK_ROWS) {
+        block = { el: document.createElement("div"), groups: [], rows: 0 };
+        indexBlocks.push(block);
+        frag.appendChild(block.el);
+      }
+      block.groups.push(group);
+      block.rows += group.items.length;
+      if (group.firstOfLetter) indexLetterBlocks.set(group.letter, block);
+    });
+    fillIndexBlock = function (b) {
+      if (!b.groups) return;
+      var content = document.createDocumentFragment();
+      b.groups.forEach(function (group) {
+        content.appendChild(buildGroup(group));
+      });
+      b.groups = null;
+      b.el.style.height = "";
+      b.el.appendChild(content);
+      if (indexObserver) indexObserver.unobserve(b.el);
+    };
+    indexBlocks.forEach(function (b) {
+      // A rough height keeps the scroll bar honest until the rows are there.
+      b.el.style.height = b.rows * 90 + b.groups.length * 45 + "px";
     });
     els.indexResults.appendChild(frag);
     els.indexResults.scrollTop = 0;
+    fillIndexBlock(indexBlocks[0]);
+    indexObserver = new IntersectionObserver(
+      function (seen) {
+        seen.forEach(function (one) {
+          if (!one.isIntersecting) return;
+          fillIndexBlock(
+            indexBlocks.find(function (b) {
+              return b.el === one.target;
+            })
+          );
+        });
+      },
+      { root: els.indexResults, rootMargin: "800px 0px" }
+    );
+    indexBlocks.forEach(function (b) {
+      if (b.groups) indexObserver.observe(b.el);
+    });
   }
 
   function openIndexModal() {
@@ -5149,6 +5527,7 @@
       }
     });
 
+    setupPhoneNav();
     if (els.sidebarToggleBtn) els.sidebarToggleBtn.addEventListener("click", toggleSidebar);
     if (els.sidebarCollapseBtn) els.sidebarCollapseBtn.addEventListener("click", toggleSidebar);
     if (els.sidebarBackdrop) els.sidebarBackdrop.addEventListener("click", closeMobileSidebar);
@@ -5395,6 +5774,7 @@
       state.showPopCulture = false;
     }
     syncVisibleCatalog();
+    carryOverMoved();
     refreshStorageCaches();
     bindEvents();
     var start = parseHash();

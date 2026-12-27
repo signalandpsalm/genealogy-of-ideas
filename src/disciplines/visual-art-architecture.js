@@ -86,7 +86,13 @@
         tagline: "Stacks stepped mud-brick artificial mountains and narrative stone reliefs to project cosmic kingship.",
         summary:
           "From the Ziggurat of Ur to Nineveh's lion-hunt friezes, Mesopotamian monuments organized architecture as a tiered bridge between earth and heaven.",
-        repliesTo: [],
+        repliesTo: [
+          {
+            id: "art-egypt-canon",
+            kind: "parallel",
+            note: "Raises stepped towers of mud brick that carried a temple on top, unlike the earlier Egyptian pyramids, which were tombs.",
+          },
+        ],
       },
       {
         id: "art-egypt-canon",
@@ -99,12 +105,7 @@
         tagline: "Codifies an 18-square anatomical grid and composite profile view built for eternity rather than fleeting optics.",
         summary:
           "Pairing Giza's geometric stone massing with strict proportional grids in tomb reliefs, Egyptian art subordinated individual likeness to changeless order.",
-        repliesTo: [
-          {
-            id: "art-mesopotamia-ziggurat",
-            note: "Replaces stepped mud-brick terraces with ashlar limestone geometry and codified figural grids.",
-          },
-        ],
+        repliesTo: [],
       },
       {
         id: "art-polykleitos",
@@ -245,6 +246,91 @@
             note: "Adapts late-antique mosaic and domed traditions into aniconic geometric pattern and rhythmic arcades.",
           },
         ],
+      },
+      {
+        id: "art-seokguram",
+        title: "Seokguram Grotto & Bulguksa Temple",
+        author: "Kim Dae-seong and Silla builders",
+        year: "c. 751 – 774",
+        era: "art-imperial-medieval",
+        universalEra: "early-medieval",
+        tradition: "global-traditions",
+        tagline: "A granite dome, covered with earth, shelters a calm Buddha who looks toward the eastern sea.",
+        summary: "The Silla minister's artificial cave was built from cut stones around a seated Buddha with carved guardians and disciples. Repairs with concrete in the 1910s, under Japanese rule, damaged its climate.",
+        repliesTo: [],
+        repliesToExternal: [
+          "Indian and Chinese cave temples, known to Silla pilgrims"
+        ]
+      },
+      {
+        id: "art-kailasa-ellora",
+        title: "The Kailāsa Temple at Ellora",
+        author: "Builders of Krishna I (Rāṣṭrakūṭa dynasty)",
+        year: "c. 756 – 773",
+        era: "art-imperial-medieval",
+        universalEra: "early-medieval",
+        tradition: "global-traditions",
+        tagline: "A whole temple cut downward out of one hill, with nothing added.",
+        summary: "Workers removed an enormous mass of basalt to leave a freestanding Śiva temple with towers, halls and elephants. It stands among Buddhist, Hindu and Jain caves at the same site.",
+        repliesTo: [],
+        repliesToExternal: [
+          "The Virūpākṣa temple at Pattadakal and other southern temples",
+          "The older Buddhist rock-cut halls at Ajanta and Ellora"
+        ]
+      },
+      {
+        id: "art-borobudur",
+        title: "Borobudur",
+        author: "Builders of the Śailendra dynasty",
+        year: "c. 780 – 833",
+        era: "art-imperial-medieval",
+        universalEra: "early-medieval",
+        tradition: "global-traditions",
+        tagline: "Pilgrims walk through more than two thousand carved panels and come out among open stupas and the sky.",
+        summary: "The Javanese monument stacks square terraces with reliefs of Buddhist stories under round terraces with seventy-two perforated stupas. Its exact religious meaning is still debated. It was cleared of ash and forest after 1814.",
+        repliesTo: [],
+        repliesToExternal: [
+          "Indian Gupta sculpture and stupa design",
+          "The Gaṇḍavyūha and Lalitavistara sūtras, shown in the reliefs"
+        ]
+      },
+      {
+        id: "art-book-of-kells",
+        title: "The Book of Kells",
+        author: "Columban monks (Iona and Kells)",
+        year: "c. 800",
+        era: "art-imperial-medieval",
+        universalEra: "early-medieval",
+        tradition: "global-traditions",
+        tagline: "The letters of the Gospel grow into knots, beasts and people until a single word fills a page.",
+        summary: "The Latin Gospel book joins Irish and Pictish metalwork patterns with Mediterranean figures. It was probably begun on Iona and taken to Kells after Viking raids.",
+        repliesTo: [
+          {
+            id: "art-islamic-arabesque",
+            kind: "parallel",
+            note: "Both cover sacred text and space with endless interlace in the same centuries; no contact is shown.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Lindisfarne Gospels and the Book of Durrow"
+        ]
+      },
+      {
+        id: "art-zhang-yanyuan",
+        title: "Record of Famous Painters of All the Dynasties (歷代名畫記)",
+        author: "Zhang Yanyuan",
+        year: "847",
+        era: "art-imperial-medieval",
+        universalEra: "early-medieval",
+        tradition: "global-traditions",
+        tagline: "The first general history of Chinese painting, by a collector whose family had lost its pictures.",
+        summary: "Zhang combines theory, notes on temples, mounting and prices, and lives of more than 370 painters. He preserves Xie He's six principles and holds that painting and writing have one origin.",
+        repliesTo: [],
+        repliesToExternal: [
+          "Xie He's Six Principles of Painting (c. 530)",
+          "Pei Xiaoyuan's catalogue of Tang collections"
+        ]
       },
       {
         id: "art-guo-xi",
@@ -685,6 +771,34 @@
             note: "Trades Rembrandt's dramatic gloom and heavy impasto for cool morning light and hushed stillness.",
           },
         ],
+      },
+      {
+        id: "art-jeong-seon",
+        title: "Complete View of Mount Geumgang & After Rain at Mount Inwang",
+        author: "Jeong Seon",
+        year: "1734 – 1751",
+        era: "art-baroque-edo",
+        universalEra: "early-modern",
+        tradition: "global-traditions",
+        tagline: "A Korean painter stops painting imagined Chinese mountains and looks at his own.",
+        summary: "Jeong's 'true-view' landscapes show real places from an ideal height, with needle-like peaks against soft wooded hills. They became a model for later Korean painting.",
+        repliesTo: [
+          {
+            id: "art-zhang-yanyuan",
+            kind: "inheritance",
+            note: "Jeong Seon worked in the literati tradition of judging and collecting painting that Zhang had recorded."
+          },
+          {
+            id: "art-guo-xi",
+            kind: "development",
+            note: "Transforms the Chinese landscape tradition represented by Guo Xi by applying its brush methods to scenery he had visited.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The Southern School of Dong Qichang",
+          "Printed Chinese painting manuals"
+        ]
       },
       {
         id: "art-david",
@@ -1381,6 +1495,27 @@
             note: "Strips away Rothko's tragic metaphysical aura in favor of literal industrial surfaces and light.",
           },
         ],
+      },
+      {
+        id: "art-nam-june-paik",
+        title: "Exposition of Music – Electronic Television & TV Buddha",
+        author: "Nam June Paik",
+        year: "1963 – 1974",
+        era: "art-postwar-parametric",
+        universalEra: "twentieth-century",
+        tradition: "avant-garde-modern",
+        tagline: "A stone Buddha watches itself on a screen, live and without end.",
+        summary: "Trained as a musician, Paik bent television signals with magnets in Wuppertal in 1963 and is widely called the founder of video art. In 1974 he wrote of an 'electronic superhighway'.",
+        repliesTo: [
+          {
+            id: "art-duchamp",
+            note: "Treats the television set as a ready-made object that the artist changes and shows.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "John Cage, whom he met in Darmstadt in 1958, and the Fluxus group"
+        ]
       },
       {
         id: "art-venturi-postmodern",

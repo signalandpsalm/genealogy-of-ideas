@@ -787,6 +787,11 @@
         summary:
           "A 19-year-old programmer proposed a blockchain with a built-in programming language, so that anyone could write smart contracts and decentralised applications, from tokens to organisations (DAOs), rather than only send coins. Launched in 2015, Ethereum became the platform for most of crypto-economics, including stablecoins and decentralised finance.",
         repliesTo: [
+          {
+            id: "info-zero-knowledge",
+            kind: "reception",
+            note: "Zero-knowledge proofs later became a leading way to scale and shield Ethereum transactions."
+          },
           r("info-szabo", "Builds Szabo's smart contracts into a general-purpose platform."),
           r("info-satoshi", "Generalises Bitcoin's ledger from money to arbitrary programs."),
         ],

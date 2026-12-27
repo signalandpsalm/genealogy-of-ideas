@@ -732,6 +732,28 @@
 
       // === ERA 5: AGRICULTURAL REVOLUTION, GASTRONOMY, CANNING & CHEMISTRY (9) ===
       {
+        id: "food-eumsik-dimibang",
+        title: "Eumsik dimibang (Understanding the Taste of Food)",
+        author: "Jang Gye-hyang",
+        year: "c. 1670",
+        era: "food-columbian-early-modern",
+        universalEra: "renaissance-reformation",
+        tradition: "gastronomy-cookery",
+        tagline: "A grandmother writes down 146 recipes in Korean script and tells her daughters to copy the book, not take it away.",
+        summary: "It is the oldest known cookbook in Hangul written by a woman in East Asia. Noodles, dumplings, fish and fifty-one kinds of alcohol appear, but no chilli, which had not yet become usual in Korean food.",
+        repliesTo: [
+          {
+            id: "food-soy-miso-koji",
+            kind: "inheritance",
+            note: "Records household brewing and sauces that belong to the East Asian tradition of grain ferments.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Older recipe books in Chinese such as Sanga yorok and Suun japbang"
+        ]
+      },
+      {
         id: "food-jethro-tull",
         title: "Horse-Hoeing Husbandry & Selective Breeding",
         author: "Jethro Tull & Robert Bakewell",
@@ -761,6 +783,11 @@
         summary:
           "Retired scholar-poet Yuan Mei spent decades interviewing chefs across Jiangnan to produce China's most celebrated culinary treatise, championing precision over extravagance.",
         repliesTo: [
+          {
+            id: "food-eumsik-dimibang",
+            kind: "parallel",
+            note: "Two household and gentry records of cooking kept in classical East Asian prose; no contact is documented."
+          },
           {
             id: "food-ni-zan",
             note: "Deepens Jiangnan literati taste into an explicit philosophy of culinary craft, timing, and restraint.",
@@ -1138,6 +1165,11 @@
           "Simultaneously in 1970s France and Berkeley, chefs rebelled against Escoffier orthodoxy and agribusiness uniformity, founding seasonal farm-to-table gastronomy.",
         repliesTo: [
           {
+            id: "food-yuan-mei",
+            kind: "parallel",
+            note: "Both put the quality of the ingredient before the skill of the cook; no contact is documented."
+          },
+          {
             id: "food-julia-child",
             note: "Builds on Child's reverence for French markets and fresh ingredients while abandoning fixed classic menus.",
           },
@@ -1287,6 +1319,15 @@
         summary:
           "At Copenhagen's Noma and through Sandor Katz's fermentation manifestos, chefs and home brewers fused ancient Asian fungal starters with Nordic seaweeds, roots, and wild berries.",
         repliesTo: [
+          {
+            id: "food-washoku-edo",
+            kind: "borrowing",
+            note: "Noma's kitchen took up Japanese fermentation and dashi techniques."
+          },
+          {
+            id: "food-alice-waters",
+            note: "The Nordic manifesto shares the insistence on local, seasonal ingredients that Chez Panisse had made famous."
+          },
           {
             id: "food-slow-food",
             note: "Takes Slow Food's hyper-local terroir ethos to sub-arctic foraging and seasonal preservation.",

@@ -130,6 +130,29 @@
         ],
       },
       {
+        id: "war-strategikon",
+        title: "Strategikon",
+        author: "attributed to Emperor Maurice",
+        year: "c. 600",
+        era: "medieval-chivalry",
+        universalEra: "early-medieval",
+        tradition: "medieval",
+        tagline: "A Byzantine manual on cavalry, ambush, bad weather and the customs of the enemy.",
+        summary: "The handbook drills combined units of lancers and archers, prefers cunning to pitched battle, and has a famous section on how Persians, Avars, Franks and Slavs fight.",
+        repliesTo: [
+          {
+            id: "war-vegetius",
+            kind: "parallel",
+            note: "Belongs to the same late Roman genre of military handbook but rebuilds the army around cavalry where Vegetius had praised the old legion.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The wars of the sixth century with Persians and Avars",
+          "Older Greek tactical manuals"
+        ]
+      },
+      {
         id: "war-36-stratagems",
         title: "The Thirty-Six Stratagems (三十六計)",
         author: "Ming Military Tradition",

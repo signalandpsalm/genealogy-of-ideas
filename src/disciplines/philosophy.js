@@ -592,6 +592,32 @@
 
       // 7. The Islamic and Jewish Link
       {
+        id: "phil-al-kindi",
+        title: "On First Philosophy (Fī al-Falsafa al-Ūlā)",
+        author: "al-Kindī",
+        year: "c. 833 – 842",
+        era: "islamic-jewish",
+        universalEra: "early-medieval",
+        tradition: "reason",
+        tagline: "We should not be ashamed to take the truth from wherever it comes, even from distant nations.",
+        summary: "Written for the caliph al-Muʿtaṣim, the treatise defends Greek philosophy in Arabic and argues, against Aristotle, that the world had a beginning and that God is the True One.",
+        repliesTo: [
+          {
+            id: "phil-aristotle",
+            note: "Takes metaphysics as knowledge of the first cause from Aristotle but rejects the eternity of the world.",
+            cross: true
+          },
+          {
+            id: "phil-plotinus",
+            note: "Its account of the One draws on Neoplatonic texts translated in his circle, among them the paraphrase of Plotinus known as the Theology of Aristotle.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "John Philoponus's arguments against an eternal world"
+        ]
+      },
+      {
         id: "phil-farabi-avicenna",
         title: "Book of Healing & Floating Man",
         author: "Al-Farabi & Avicenna (Ibn Sina)",
@@ -602,6 +628,10 @@
         summary:
           "Preserved and creatively transformed Aristotle and Neoplatonism in the Islamic world. Avicenna distinguishes a thing's essence (what it is) from its existence (that it is), proves a Necessary Existent, and uses the 'floating man' thought experiment to argue for self-awareness independent of the body.",
         repliesTo: [
+          {
+            id: "phil-al-kindi",
+            note: "Al-Farabi and Avicenna continued the project of Greek philosophy in Arabic that al-Kindī had begun."
+          },
           {
             id: "phil-aristotle",
             note: "Extends Aristotle's metaphysics by separating contingent essence from Necessary Existence.",
@@ -682,6 +712,32 @@
       },
 
       // 8. Catholic Scholasticism
+      {
+        id: "phil-eriugena",
+        title: "Periphyseon (On the Division of Nature)",
+        author: "John Scottus Eriugena",
+        year: "c. 862 – 866",
+        era: "scholasticism",
+        universalEra: "early-medieval",
+        tradition: "faith",
+        tagline: "Nature includes everything that is and is not: God goes out into creatures, and all things return to God.",
+        summary: "The Irish scholar at the court of Charles the Bald knew Greek and built a complete system from Christian Neoplatonism. The book was condemned in 1225 for pantheism, long after his death.",
+        repliesTo: [
+          {
+            id: "phil-augustine",
+            note: "Tries to bring Augustine into agreement with the Greek fathers, above all on creation and return.",
+            cross: false
+          },
+          {
+            id: "phil-plotinus",
+            note: "Takes over the Neoplatonic pattern of going out and return, known to him through Pseudo-Dionysius and Maximus.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Pseudo-Dionysius and Maximus the Confessor, both of whom he translated into Latin"
+        ]
+      },
       {
         id: "phil-anselm",
         title: "Proslogion (Ontological Argument)",
@@ -829,6 +885,10 @@
         summary:
           "Turns the newly printed Sextus Empiricus against the violent dogmatism of Europe's Wars of Religion. In the Apology for Raymond Sebond, Montaigne humbles human reason—asking 'Que sais-je?'—and invents the personal essay to study the shifting self.",
         repliesTo: [
+          {
+            id: "phil-lucretius",
+            note: "Montaigne annotated a copy of Lucretius heavily and quotes him throughout the Essays."
+          },
           {
             id: "phil-sextus",
             note: "Revives Pyrrhonian skepticism in early modern Europe to puncture dogmatic certainty.",
@@ -1806,6 +1866,10 @@
         summary:
           "Dennett argued that there is no inner theatre where experience comes together; the brain produces 'multiple drafts', and the felt qualities of experience are not what they seem. Chalmers replied (1995, 1996) that explaining how the brain processes information leaves a 'hard problem': why any of it is experienced at all, as shown by the conceivability of zombies. The debate between them organized consciousness studies and the question whether AI systems could be conscious.",
         repliesTo: [
+          {
+            id: "phil-kripke",
+            note: "Chalmers uses Kripke's account of necessity to argue against identifying mind with brain."
+          },
           { id: "phil-nagel", note: "Chalmers develops Nagel's argument; Dennett rejects it." },
           { id: "phil-searle", note: "Dennett was Searle's sharpest critic over the Chinese Room." },
           { id: "phil-descartes", note: "Dennett attacks the 'Cartesian theatre'; Chalmers revives a form of dualism." },

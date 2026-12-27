@@ -134,6 +134,8 @@
     ].join("");
   }
 
+  var back = function () { return false; };
+
   function mount(el) {
     if (dispose) dispose();
     el.classList.add("map-host");
@@ -193,8 +195,8 @@
       canvas.width = Math.round(w * pixelRatio);
       canvas.height = Math.round(h * pixelRatio);
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      left = w >= 850 ? 122 : 99;
-      pw = Math.max(w - left - 20, 1);
+      left = w >= 850 ? 122 : w >= 520 ? 99 : 84;
+      pw = Math.max(w - left - (w >= 520 ? 20 : 12), 1);
       ph = Math.max(h - top - 12, 1);
       requestDraw();
     }
@@ -470,7 +472,7 @@
       showCard(null);
       requestDraw();
     }
-    function hit(x, y) {
+    function hit(x, y, reach) {
       var closest = null, best = Infinity;
       if (x < left - 10 || y < top - 10) return null;
       var previous = hoverLabel || pinnedLabel;
@@ -483,7 +485,7 @@
         if (!node.visible) return;
         var u = node.sx - x, v = node.sy - y;
         var d = u * u + v * v;
-        if (d < best && d <= Math.max(25, (node.r + 2) * (node.r + 2))) {
+        if (d < best && d <= Math.max(reach * reach, (node.r + 2) * (node.r + 2))) {
           closest = node;
           best = d;
         }
@@ -494,13 +496,49 @@
       var node = selected || hover;
       if (node) app.openEntry(node.book.id);
     }
+    // Two fingers zoom around the point between them, and move the map with it.
+    var fingers = new Map(), pinch = null;
+    function readPinch() {
+      var p = Array.from(fingers.values());
+      return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2, gap: Math.max(20, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)) };
+    }
+    function liftFinger(e) {
+      fingers.delete(e.pointerId);
+      if (!pinch || fingers.size > 1) return;
+      pinch = null;
+      // The finger left behind carries on dragging from where it is.
+      fingers.forEach(function (p) {
+        drag = { x: p.clientX, y: p.clientY, dx: dx, dy: dy, moved: true };
+      });
+    }
     on(canvas, "pointerdown", function (e) {
+      if (e.pointerType === "touch" && fingers.size < 2) {
+        canvas.setPointerCapture(e.pointerId);
+        fingers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, clientX: e.clientX, clientY: e.clientY });
+        if (fingers.size === 2) {
+          drag = null;
+          pinch = readPinch();
+          return;
+        }
+      }
       if (e.button !== 0 || !e.isPrimary) return;
       canvas.setPointerCapture(e.pointerId);
       drag = { x: e.clientX, y: e.clientY, dx: dx, dy: dy };
     });
     on(canvas, "pointermove", function (e) {
-      if (!e.isPrimary) return;
+      if (fingers.has(e.pointerId)) {
+        fingers.set(e.pointerId, { x: e.offsetX, y: e.offsetY, clientX: e.clientX, clientY: e.clientY });
+      } else if (e.pointerType === "touch") {
+        return;
+      }
+      if (pinch) {
+        var now = readPinch();
+        zoom(now.gap / pinch.gap, pinch.x, pinch.y);
+        pan(dx + (now.x - pinch.x) / pw, dy + (now.y - pinch.y) / ph);
+        pinch = now;
+        return;
+      }
+      if (!e.isPrimary && !drag) return;
       if (drag) {
         var x = e.clientX - drag.x, y = e.clientY - drag.y;
         if (!drag.moved && Math.abs(x) + Math.abs(y) < 4) return;
@@ -509,7 +547,7 @@
         canvas.style.cursor = "grabbing";
         pan(drag.dx + x / pw, drag.dy + y / ph);
       } else if (e.pointerType !== "touch") {
-        var node = hit(e.offsetX, e.offsetY);
+        var node = hit(e.offsetX, e.offsetY, 5);
         canvas.style.cursor = node ? "pointer" : "";
         if (!selected && hover !== node) {
           hoverLabel = labels.find(function (label) {
@@ -523,10 +561,14 @@
     });
     on(canvas, "pointerup", function (e) {
       if (!drag || !e.isPrimary || drag.moved) return;
-      var node = hit(e.offsetX, e.offsetY);
+      var node = hit(e.offsetX, e.offsetY, e.pointerType === "touch" ? 20 : 5);
       choose(node);
     });
-    on(canvas, "lostpointercapture", function () { drag = null; canvas.style.cursor = ""; });
+    on(canvas, "lostpointercapture", function (e) {
+      drag = null;
+      canvas.style.cursor = "";
+      liftFinger(e);
+    });
     on(canvas, "pointerleave", function (e) {
       if (!card.contains(e.relatedTarget)) clearHover();
     });
@@ -558,6 +600,15 @@
     on(buttons[2], "click", fit);
     on(get(".im-open"), "click", openWork);
     function dismiss() { choose(null); canvas.focus(); }
+    back = function () {
+      if (!results.hidden) {
+        closeResults();
+        return true;
+      }
+      if (!selected) return false;
+      dismiss();
+      return true;
+    };
     on(get(".im-close"), "click", dismiss);
     on(el, "keydown", function (e) {
       if (e.key === "Escape" && (selected || hover)) dismiss();
@@ -668,6 +719,8 @@
 
   app.registerView({
     id: "map", label: "Idea Map", icon: "✦", mount: mount,
-    unmount: function () { if (dispose) dispose(); }
+    unmount: function () { if (dispose) dispose(); },
+    // Android's Back button closes an open card before it leaves the map.
+    back: function () { return back(); }
   });
 })(window.GenealogyApp);

@@ -1029,6 +1029,10 @@
           "Fisher traced how late capitalism turns structural loneliness into individual chemical blame while looping nostalgic cultural ghosts in place of genuine novelty.",
         repliesTo: [
           {
+            id: "rom-ballard",
+            note: "Fisher takes Ballard as a guide to the psychology of late capitalist spaces."
+          },
+          {
             id: "rom-auge",
             note: "Reads digital culture and austerity Britain as haunted, stalled non-places.",
             cross: false,

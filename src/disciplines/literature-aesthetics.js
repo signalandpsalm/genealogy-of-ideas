@@ -221,6 +221,146 @@
 
       // 2. Medieval & Renaissance (7)
       {
+        id: "lit-wenxin-diaolong",
+        title: "The Literary Mind and the Carving of Dragons (Wenxin diaolong, 文心雕龍)",
+        author: "Liu Xie",
+        year: "c. 501",
+        era: "antiquity",
+        universalEra: "classical-late",
+        tradition: "east-asia",
+        tagline: "Writing is the pattern of heaven and earth made visible through the human mind.",
+        summary: "In fifty chapters Liu surveys the genres of Chinese writing and then explains imagination, style, wind and bone, and the understanding reader. It is the first systematic book of Chinese literary criticism.",
+        repliesTo: [],
+        repliesToExternal: [
+          "Lu Ji's Rhapsody on Literature and Cao Pi's Discourse on Literature",
+          "The Confucian classics and the Buddhist scholarship of Dinglin Temple"
+        ]
+      },
+      {
+        id: "lit-li-bai-du-fu",
+        title: "Tang Poems: 'Drinking Alone under the Moon' & 'Spring View'",
+        author: "Li Bai & Du Fu",
+        year: "c. 740 – 770",
+        era: "medieval-renaissance",
+        universalEra: "early-medieval",
+        tradition: "east-asia",
+        tagline: "One poet drinks with the moon, the other looks at a ruined capital: two ways of being a great poet.",
+        summary: "The friends met in 744. Li Bai is known for ease, wine and Daoist fantasy, Du Fu for exact form and for making the An Lushan war and ordinary suffering a subject of poetry. Later centuries ranked them together at the top.",
+        repliesTo: [
+          {
+            id: "lit-wenxin-diaolong",
+            kind: "parallel",
+            note: "Works in the shi forms whose history Liu Xie had described; no direct use of his book is claimed.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Book of Songs, the Songs of Chu and the poetry of Tao Yuanming"
+        ]
+      },
+      {
+        id: "lit-manyoshu",
+        title: "Man'yōshū (Collection of Ten Thousand Leaves, 『万葉集』)",
+        author: "Ōtomo no Yakamochi and others",
+        year: "c. 759",
+        era: "medieval-renaissance",
+        universalEra: "early-medieval",
+        tradition: "east-asia",
+        tagline: "The oldest large collection of Japanese poetry, with poems by emperors, women, soldiers and unnamed people.",
+        summary: "About 4,500 poems are written in Chinese characters used partly for their sound, before Japan had its own syllabary. Later scholars looked in it for a Japanese voice older than Chinese influence.",
+        repliesTo: [],
+        repliesToExternal: [
+          "The Chinese anthology Wen xuan (Selections of Refined Literature)",
+          "Older Japanese song"
+        ]
+      },
+      {
+        id: "lit-bai-juyi",
+        title: "The Song of Everlasting Sorrow (長恨歌) & Collected Works",
+        author: "Bai Juyi",
+        year: "806 – 845",
+        era: "medieval-renaissance",
+        universalEra: "early-medieval",
+        tradition: "east-asia",
+        tagline: "An emperor's love ruins the empire, and he spends his old age looking for her ghost.",
+        summary: "Bai's ballad on Emperor Xuanzong and Yang Guifei was sung across China in his lifetime. He also asked for plain poems that report injustice to rulers. His collected works were the best-known Chinese poetry in Heian Japan.",
+        repliesTo: [
+          {
+            id: "lit-li-bai-du-fu",
+            note: "Praises Du Fu for his poems on social suffering and wishes that there were more of them.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The folk-song (yuefu) tradition"
+        ]
+      },
+      {
+        id: "lit-anandavardhana",
+        title: "Dhvanyāloka (Light on Suggestion)",
+        author: "Ānandavardhana",
+        year: "c. 850",
+        era: "medieval-renaissance",
+        universalEra: "early-medieval",
+        tradition: "aesthetics",
+        tagline: "The soul of poetry is what the words suggest, not what they say.",
+        summary: "The Kashmiri critic argues that suggestion (dhvani) is a third power of language beside literal and figurative meaning, and that the best poems suggest a rasa. His theory changed all later Sanskrit criticism.",
+        repliesTo: [
+          {
+            id: "lit-bharata",
+            note: "Carries Bharata's rasa from the theatre into poetry of every kind and explains how words can evoke it.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The older Kashmiri critics of poetic figures, Bhāmaha and Udbhaṭa"
+        ]
+      },
+      {
+        id: "lit-kokinshu",
+        title: "Kokin Wakashū, with the Kana Preface",
+        author: "Ki no Tsurayuki and others",
+        year: "c. 905",
+        era: "medieval-renaissance",
+        universalEra: "medieval",
+        tradition: "east-asia",
+        tagline: "Japanese poetry has the human heart for its seed and grows into countless leaves of words.",
+        summary: "The first anthology of Japanese verse ordered by an emperor arranges its poems by the seasons and the course of love. Tsurayuki's preface, in Japanese and not Chinese, became the founding text of Japanese poetics.",
+        repliesTo: [
+          {
+            id: "lit-manyoshu",
+            note: "Presents itself as the successor of the Man'yōshū and praises its poet Hitomaro, but favours wit and indirectness over directness.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Great Preface to the Chinese Book of Songs"
+        ]
+      },
+      {
+        id: "lit-sei-shonagon",
+        title: "The Pillow Book (『枕草子』)",
+        author: "Sei Shōnagon",
+        year: "c. 1002",
+        era: "medieval-renaissance",
+        universalEra: "medieval",
+        tradition: "east-asia",
+        tagline: "A court lady lists what is delightful, what is hateful, and what makes the heart beat faster.",
+        summary: "Lists, sketches and court anecdotes give a sharp picture of life around Empress Teishi. It is the first great example of the loose Japanese essay form later called zuihitsu.",
+        repliesTo: [
+          {
+            id: "lit-kokinshu",
+            note: "Assumes that every reader knows the Kokinshū by heart; one episode is a test of quoting its poems.",
+            cross: false
+          },
+          {
+            id: "lit-bai-juyi",
+            note: "Shows off her knowledge of Bai Juyi by raising a blind to act out a line of his about snow.",
+            cross: false
+          }
+        ]
+      },
+      {
         id: "lit-genji",
         title: "The Tale of Genji (『源氏物語』)",
         author: "Murasaki Shikibu",
@@ -232,6 +372,27 @@
           "Follows Prince Genji and succeeding generations in Heian Japan through shifting seasons, poetry exchanges, and heartbreak—exploring Buddhist impermanence and acute emotional sensitivity to fleeting beauty.",
         repliesToExternal: ["Bai Juyi's poetry and the waka tradition of the Heian court"],
         repliesTo: [],
+      },
+      {
+        id: "lit-ibn-hazm",
+        title: "The Ring of the Dove (Ṭawq al-ḥamāma)",
+        author: "Ibn Ḥazm of Córdoba",
+        year: "c. 1022",
+        era: "medieval-renaissance",
+        universalEra: "medieval",
+        tradition: "aesthetics",
+        tagline: "A strict theologian writes a frank and tender book about falling in love.",
+        summary: "Written in exile after civil war had destroyed Umayyad Córdoba, it treats the signs, messengers, secrecy and loss of love, with examples from people he knew. Its relation to the love poetry of the troubadours is still disputed.",
+        repliesTo: [
+          {
+            id: "lit-plato",
+            note: "Reports the idea that love is the reunion of divided souls, which goes back to Plato's Symposium through Arabic sources.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Ibn Dāwūd's Book of the Flower"
+        ]
       },
       {
         id: "lit-dante",
@@ -483,6 +644,22 @@
         ],
       },
       {
+        id: "lit-hyegyeong",
+        title: "The Memoirs of Lady Hyegyeong (Hanjungnok, 恨中錄)",
+        author: "Lady Hyegyeong",
+        year: "1795 – 1805",
+        era: "romanticism-realism",
+        universalEra: "revolution-idealism",
+        tradition: "novel",
+        tagline: "A crown princess explains how the king came to lock her husband in a rice chest until he died.",
+        summary: "In four memoirs written over ten years she defends her family and describes the madness of Prince Sado in 1762. Written in Korean script, it is one of the great works of Korean prose.",
+        repliesTo: [],
+        repliesToExternal: [
+          "The palace writing of women in Hangul",
+          "Confucian memorials and family injunctions"
+        ]
+      },
+      {
         id: "lit-wordsworth-coleridge",
         title: "Lyrical Ballads & Biographia Literaria",
         author: "William Wordsworth & S.T. Coleridge",
@@ -706,6 +883,28 @@
         ],
       },
       {
+        id: "lit-yi-kwang-su",
+        title: "Mujeong (The Heartless)",
+        author: "Yi Kwang-su",
+        year: "1917",
+        era: "modernism",
+        universalEra: "twentieth-century",
+        tradition: "east-asia",
+        tagline: "A young teacher must choose between an old promise and a modern fiancée, and Korea with him.",
+        summary: "Printed as a newspaper serial, it is usually called the first modern Korean novel: vernacular prose, inner life and free love. Yi later supported Japan's war policy, and his place in Korean letters is still argued over.",
+        repliesTo: [
+          {
+            id: "lit-tolstoy",
+            note: "Yi read Tolstoy as a student in Tokyo and called him a decisive influence on his thought.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Japanese novel of Natsume Sōseki and his time",
+          "The 'new novels' (sinsoseol) of the 1900s"
+        ]
+      },
+      {
         id: "lit-joyce",
         title: "Ulysses",
         author: "James Joyce",
@@ -816,6 +1015,28 @@
             cross: false,
           },
         ],
+      },
+      {
+        id: "lit-yi-sang",
+        title: "Crow's Eye View & 'Wings'",
+        author: "Yi Sang",
+        year: "1934 – 1936",
+        era: "modernism",
+        universalEra: "twentieth-century",
+        tradition: "modernism",
+        tagline: "Thirteen children race down a road and each one says he is afraid.",
+        summary: "The architect-poet broke syntax and used numbers and diagrams; angry readers stopped the newspaper series. In the story 'Wings' a man lives like a pet in his wife's room in colonial Seoul. Yi Sang died at twenty-six.",
+        repliesTo: [
+          {
+            id: "lit-yi-kwang-su",
+            kind: "development",
+            note: "Turns away from Yi Kwang-su's novel of public enlightenment to a self with nothing to teach.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Dada, Surrealism and the Japanese modernist journals"
+        ]
       },
       {
         id: "lit-benjamin",
@@ -1082,6 +1303,28 @@
         ],
       },
       {
+        id: "lit-park-kyongni",
+        title: "Toji (Land)",
+        author: "Park Kyongni (Pak Kyongni)",
+        year: "1969 – 1994",
+        era: "postmodern-contemporary",
+        universalEra: "twentieth-century",
+        tradition: "novel",
+        tagline: "A landowning family and its village cross fifty years of Korean history, from 1897 to liberation.",
+        summary: "The sixteen-volume novel follows several hundred characters from a southern village to Manchuria and Seoul. Written over twenty-five years, it treats land as livelihood, memory and moral burden.",
+        repliesTo: [
+          {
+            id: "lit-yi-kwang-su",
+            kind: "parallel",
+            note: "Looks at the same decades as Yi Kwang-su's novels, but from the village instead of the modern student.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Oral accounts of the Hadong region"
+        ]
+      },
+      {
         id: "lit-said",
         title: "Orientalism & Culture and Imperialism",
         author: "Edward Said",
@@ -1102,6 +1345,28 @@
             cross: true,
           },
         ],
+      },
+      {
+        id: "lit-cho-se-hui",
+        title: "The Dwarf (A Little Ball Launched by a Dwarf)",
+        author: "Cho Se-hui",
+        year: "1978",
+        era: "postmodern-contemporary",
+        universalEra: "twentieth-century",
+        tradition: "novel",
+        tagline: "A poor family loses its house to redevelopment while the economy grows.",
+        summary: "Twelve linked stories mix hard facts about evictions and factories with fairy-tale images. Published under military rule, the book became one of the most reprinted in Korea.",
+        repliesTo: [
+          {
+            id: "lit-park-kyongni",
+            kind: "parallel",
+            note: "Moves the question of who owns the land from the old village to the redeveloped city.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The forced clearances and industrial policy of the 1970s"
+        ]
       },
       {
         id: "lit-jameson",
@@ -1274,6 +1539,10 @@
         summary:
           "Casanova described literature as a world market with its capital in Paris, where writers from the periphery struggle for recognition. Moretti's 'Conjectures on World Literature' (2000) proposed 'distant reading': instead of close reading a small canon, study thousands of books through quantitative patterns, networks and maps. With his Stanford Literary Lab it helped found the digital humanities, and it was debated as both a revolution and an abandonment of reading.",
         repliesTo: [
+          {
+            id: "lit-rushdie",
+            note: "Casanova discusses Rushdie as a writer from the edges who remade the literary centre."
+          },
           { id: "lit-auerbach", note: "Takes up Auerbach's ambition of a world philology with new methods." },
           { id: "lit-bloom", note: "Answers the defence of a Western canon by studying the 'great unread'." },
           { id: "lit-said", note: "Like Said, studies literature within relations of power between centre and periphery." },

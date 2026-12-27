@@ -303,6 +303,71 @@
         ],
       },
       {
+        id: "rel-wonhyo",
+        title: "Commentary on the Awakening of Faith & Treatise on Ten Approaches to Reconciling Disputes",
+        author: "Wŏnhyo (元曉)",
+        year: "c. 660 – 686",
+        era: "rel-revelation",
+        universalEra: "early-medieval",
+        tradition: "buddhist",
+        tagline: "The schools quarrel because each sees one side; the one mind holds them all.",
+        summary: "The Silla monk wrote in simple terms about how opposed doctrines can be 'harmonised' (hwajaeng) and sang the name of the Buddha in villages. His commentary was read in China and used by the Huayan master Fazang.",
+        repliesTo: [
+          {
+            id: "rel-lotus-sutra",
+            note: "Applies the Lotus Sūtra's idea of one vehicle to the quarrels between the Buddhist schools.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Awakening of Faith in the Mahāyāna"
+        ]
+      },
+      {
+        id: "rel-uisang",
+        title: "Diagram of the Dharma Realm of the One Vehicle (華嚴一乘法界圖)",
+        author: "Ŭisang (義湘)",
+        year: "668",
+        era: "rel-revelation",
+        universalEra: "early-medieval",
+        tradition: "buddhist",
+        tagline: "Two hundred and ten characters wind through a square maze and end where they began.",
+        summary: "Ŭisang wrote this poem and its commentary while studying in China under Zhiyan, beside Fazang. It condenses the Flower Garland teaching that one is all and all is one, and it is still chanted in Korean temples.",
+        repliesTo: [
+          {
+            id: "rel-wonhyo",
+            kind: "parallel",
+            note: "He was Wŏnhyo's friend and set out for China with him; he brought back the scholastic Hwaŏm that Wŏnhyo studied at home.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Flower Garland (Avataṃsaka) Sūtra and his teacher Zhiyan"
+        ]
+      },
+      {
+        id: "rel-shantideva",
+        title: "Bodhicaryāvatāra (A Guide to the Bodhisattva's Way of Life)",
+        author: "Śāntideva",
+        year: "c. 700",
+        era: "rel-revelation",
+        universalEra: "early-medieval",
+        tradition: "buddhist",
+        tagline: "All suffering comes from wanting one's own happiness; all joy comes from wanting the happiness of others.",
+        summary: "The poem leads the reader from the wish for awakening through patience and effort to the practice of exchanging self and other. A long chapter argues for emptiness. It became a basic text of Tibetan Buddhism.",
+        repliesTo: [
+          {
+            id: "rel-lotus-sutra",
+            note: "Turns the bodhisattva ideal of the Mahāyāna sūtras into a daily moral training.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Nāgārjuna's Madhyamaka philosophy",
+          "The monastic university of Nālandā"
+        ]
+      },
+      {
         id: "rel-kojiki",
         title: "Kojiki and Nihon Shoki as Shinto Scripture",
         author: "Ō no Yasumaro; Prince Toneri and the court compilers",
@@ -316,6 +381,33 @@
           { id: "rel-lotus-sutra", note: "Compiled as Buddhism became the court's protective religion; the two coexisted for a thousand years." },
         ],
         repliesToExternal: ["Clan (uji) traditions and the Chinese dynastic histories"],
+      },
+      {
+        id: "rel-xian-stele",
+        title: "The Xi'an Stele of the Church of the East (大秦景教流行中國碑)",
+        author: "Jingjing (Adam)",
+        year: "781",
+        era: "rel-revelation",
+        universalEra: "early-medieval",
+        tradition: "abrahamic",
+        tagline: "A stone in Chinese and Syriac records 150 years of Christianity in Tang China.",
+        summary: "The text tells how the monk Alopen reached the capital in 635 and explains Christian teaching with Daoist and Buddhist terms. It was found again in the 1620s, and European sceptics long called it a Jesuit forgery.",
+        repliesTo: [
+          {
+            id: "rel-christian-canon",
+            kind: "inheritance",
+            note: "Says that the church had brought its scriptures, and names twenty-seven books, the New Testament count.",
+            cross: false
+          },
+          {
+            id: "rel-daodejing",
+            note: "Describes the unnameable true God in language taken from the Daodejing.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The East Syriac church of Persia"
+        ]
       },
       {
         id: "rel-hadith",
@@ -364,6 +456,32 @@
 
       // ── Codes, Printed Canons and the First Comparers ──
       {
+        id: "rel-saadia",
+        title: "The Book of Beliefs and Opinions (Kitāb al-Amānāt wa-l-Iʿtiqādāt)",
+        author: "Saadia Gaon",
+        year: "933",
+        era: "rel-medieval",
+        universalEra: "medieval",
+        tradition: "abrahamic",
+        tagline: "Reason and revelation teach the same truths, so doubt can be healed by argument.",
+        summary: "Writing in Arabic, the head of the academy of Sura defends creation, commandment and resurrection against sceptics, dualists and Karaites. It is the first systematic work of medieval Jewish theology.",
+        repliesTo: [
+          {
+            id: "rel-babylonian-talmud",
+            note: "Defends the oral law of the rabbis against the Karaites, who accepted only the written Bible.",
+            cross: false
+          },
+          {
+            id: "rel-quran",
+            note: "Uses the methods of Islamic kalām theology, itself formed in debate over the Qurʾan.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Muʿtazilite theologians"
+        ]
+      },
+      {
         id: "rel-biruni",
         title: "India (Taḥqīq mā li-l-Hind)",
         author: "Abū Rayḥān al-Bīrūnī",
@@ -405,9 +523,40 @@
         summary:
           "Maimonides organized the entire law of the Talmud into fourteen books in clear Hebrew, giving rulings without the debates or sources, and opened it with his principles of belief. Critics such as Abraham ben David objected that it cut readers off from the arguments, but it became one of the foundational codes of Jewish law. His Guide for the Perplexed (1190) addressed the philosophy of religion.",
         repliesTo: [
+          {
+            id: "rel-saadia",
+            note: "Maimonides knew Saadia's rationalist defence of Judaism and criticised its kalam arguments."
+          },
           { id: "rel-babylonian-talmud", note: "Codifies the Talmud's law as decisions." },
           { id: "rel-quran", note: "Written in the Islamic world; his principles of faith parallel Muslim creeds." },
         ],
+      },
+      {
+        id: "rel-jinul",
+        title: "Encouragement to Practice & Secrets on Cultivating the Mind",
+        author: "Chinul (知訥)",
+        year: "1190 – 1210",
+        era: "rel-medieval",
+        universalEra: "medieval",
+        tradition: "buddhist",
+        tagline: "Awakening is sudden, but the habits of a lifetime take years to change.",
+        summary: "Chinul left the monastic career of the capital, founded a community on Mount Chogye and joined Sŏn meditation with the study of the scriptures. His teaching still marks the Chogye Order, the largest in Korea.",
+        repliesTo: [
+          {
+            id: "rel-uisang",
+            note: "Jinul drew on Huayan teaching when joining doctrine to Sŏn practice."
+          },
+          {
+            id: "rel-wonhyo",
+            kind: "inheritance",
+            note: "Continues the Korean effort to reconcile doctrine and practice that Wŏnhyo had begun.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Platform Sūtra, Zongmi and Li Tongxuan",
+          "The hwadu meditation of Dahui Zonggao"
+        ]
       },
       {
         id: "rel-tripitaka-koreana",
@@ -598,6 +747,27 @@
         repliesToExternal: ["The religious revivals of upstate New York's 'Burned-over District'"],
       },
       {
+        id: "rel-donghak",
+        title: "Donggyeong Daejeon (Bible of Eastern Learning, 東經大全)",
+        author: "Ch'oe Che-u (Choe Je-u)",
+        year: "1860 – 1880",
+        era: "rel-science",
+        universalEra: "radical-19c",
+        tradition: "iranian-new",
+        tagline: "Everyone carries the Lord of Heaven within; therefore serve people as heaven.",
+        summary: "Choe founded Donghak (Eastern Learning) after a vision in 1860, against both Catholic 'Western Learning' and the decay of the Joseon order. He was executed in 1864. The teaching inspired the peasant war of 1894 and became Cheondogyo.",
+        repliesTo: [
+          {
+            id: "rel-ricci",
+            note: "Names itself against Western Learning, the Catholicism that Koreans had first met in Ricci's book, but uses a similar word for the Lord of Heaven.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Neo-Confucian self-cultivation, Korean shamanism and Daoist talismans"
+        ]
+      },
+      {
         id: "rel-legge",
         title: "The Chinese Classics",
         author: "James Legge",
@@ -658,6 +828,11 @@
         summary:
           "Held alongside the Chicago World's Fair, the Parliament brought together representatives of many traditions, though organized by liberal Protestants who expected Christianity to come out on top. Vivekananda's speeches on the harmony of religions and Vedānta made him famous, and Dharmapala and the Zen abbot Shaku Sōen began Buddhist missions to the West. It is taken as the start of the modern interfaith movement.",
         repliesTo: [
+          {
+            id: "rel-bahaullah",
+            kind: "reception",
+            note: "The 1893 Parliament included an early public mention of the Bahá'í faith in America."
+          },
           { id: "rel-muller", note: "Müller sent a paper; the Parliament put his comparative ideal on stage." },
           { id: "rel-upanishads", note: "Vivekananda presents Vedānta as a universal religion." },
         ],
@@ -678,6 +853,28 @@
           { id: "rel-hume", note: "Studies religion naturalistically but argues for its value." },
           { id: "rel-parliament", note: "Draws examples from Vedānta, Sufism and Buddhism, which were newly visible in the West." },
         ],
+      },
+      {
+        id: "rel-han-yongun",
+        title: "On the Reform of Korean Buddhism (朝鮮佛敎維新論)",
+        author: "Han Yong-un",
+        year: "1913",
+        era: "rel-twentieth",
+        universalEra: "twentieth-century",
+        tradition: "buddhist",
+        tagline: "Break the old temples in the mind before you rebuild the faith.",
+        summary: "The monk and poet calls for education, work instead of begging, a return to towns and even marriage for monks, so that Buddhism could survive in a modern world. He later co-signed the 1919 Declaration of Independence.",
+        repliesTo: [
+          {
+            id: "rel-jinul",
+            note: "Wants to renew the tradition that goes back to Chinul, and criticises how meditation halls had declined.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Liang Qichao's writings on reform and on Kant",
+          "The reforms of Japanese Buddhism in the Meiji period"
+        ]
       },
       {
         id: "rel-weber",
@@ -720,6 +917,10 @@
         summary:
           "Takakusu, a student of Max Müller at Oxford, led the edition of the whole Chinese Buddhist canon in 100 volumes, based on the Tripitaka Koreana and collated with other editions, with Japanese additions. Scholars worldwide still cite texts by Taishō number, and its digitization by CBETA and the SAT project put the entire canon online.",
         repliesTo: [
+          {
+            id: "rel-kaibao",
+            note: "The Taishō edition took as its base the Korean canon, which descends from the Kaibao printing."
+          },
           { id: "rel-tripitaka-koreana", note: "Uses the Tripitaka Koreana as its base text." },
           { id: "rel-muller", note: "Takakusu learned the methods of scriptural philology under Müller." },
         ],

@@ -2669,8 +2669,8 @@ html[data-theme="dark"] {
 }
 
 .sidebar-primary {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;
   padding: 4px 8px 10px;
   border-bottom: 1px solid var(--border);
@@ -2680,8 +2680,8 @@ html[data-theme="dark"] {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 9px;
+  gap: 6px;
+  padding: 5px 7px;
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
@@ -2693,6 +2693,10 @@ html[data-theme="dark"] {
   cursor: pointer;
 }
 
+.sidebar-nav-btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .sidebar-nav-btn:hover {
   background: var(--surface-muted);
 }
@@ -2702,7 +2706,13 @@ html[data-theme="dark"] {
   color: var(--on-ink);
 }
 
+.sidebar-nav-btn span:last-child {
+  min-width: 0;
+  line-height: 1.2;
+}
+
 .sidebar-nav-icon {
+  flex: none;
   font-size: 13px;
   width: 16px;
   text-align: center;
@@ -3438,6 +3448,12 @@ html[data-theme="dark"] {
   z-index: 4;
 }
 
+/* Reply lines pass behind the names of the roots. */
+.root-column-label {
+  position: relative;
+  z-index: 2;
+}
+
 .tree-veil {
   position: absolute;
   top: 0;
@@ -3551,4 +3567,446 @@ html:not([data-theme="dark"]) .index-disc-pill {
 .era-seg {
   flex-basis: 128px;
   min-width: 0;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  /* Details fill the screen, so the window sizes and the drag handle have no use. */
+  .inspector.is-open {
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none;
+    height: auto !important;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .inspector-size-btn,
+  .inspector-grip {
+    display: none;
+  }
+
+  .inspector-winbar {
+    cursor: default;
+  }
+
+  .inspector-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Header: title and tools, subjects, search beside eras, then the traditions. */
+  .topbar {
+    backdrop-filter: none; /* it would trap the View menu inside the header */
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .topbar-row-primary {
+    gap: 8px;
+  }
+
+  .topbar-row-primary > .sidebar-toggle-btn,
+  .topbar .subtitle,
+  .topbar .progress-widget,
+  .topbar .btn-index-trigger {
+    display: none;
+  }
+
+  .topbar-title {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .topbar-title h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topbar-right {
+    order: 1;
+    flex: none;
+    width: auto;
+    gap: 4px;
+  }
+
+  .topbar .subject-nav-wrap {
+    order: 2;
+    flex: 0 0 100%;
+  }
+
+  .topbar .view-menu-btn,
+  .topbar #open-add-modal,
+  .toolbar-search input,
+  .topbar #era-jump {
+    height: 40px;
+  }
+
+  .topbar #open-add-modal {
+    width: 40px;
+    padding: 0;
+    font-size: 20px;
+  }
+
+  .add-word {
+    display: none;
+  }
+
+  .topbar .discipline-tab,
+  .topbar .filter-pill {
+    min-height: 36px;
+  }
+
+  .toolbar-search {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .toolbar-search input {
+    font-size: 14px;
+  }
+
+  .filter-tail {
+    order: 1;
+    flex: 0 1 42%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .topbar #era-jump {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .topbar .tradition-filters {
+    order: 2;
+  }
+
+  /* The map, overview and Related Projects have their own titles, and the bar below
+     leads everywhere else, so they get the whole height. */
+  .is-dashboard .topbar {
+    display: none;
+  }
+
+  /* Two cards fit side by side. */
+  .tree-pane {
+    padding: 14px 14px 32px;
+  }
+
+  .book-card {
+    width: min(212px, calc(50vw - 21px));
+  }
+
+  .era-row {
+    gap: 14px;
+  }
+
+  /* Dialogs use the whole screen. */
+  .modal,
+  .modal--index,
+  .modal--path {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .modal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-form,
+  .modal-form--index {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .modal-body {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .modal .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .modal-header {
+    padding: 8px 8px 8px 18px;
+  }
+
+  .modal--index .modal-header h2 {
+    white-space: nowrap;
+  }
+
+  .index-header-title > :not(h2) {
+    display: none;
+  }
+
+  .index-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .index-controls > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .index-controls select {
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+  }
+
+  .index-alpha-bar {
+    flex: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .index-alpha-btn {
+    flex: none;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .dash-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* The View menu opens just above the bottom bar. */
+  .view-menu-popover {
+    position: fixed;
+    inset: auto 10px calc(var(--phone-nav) + 10px);
+    width: auto;
+    max-height: 70dvh;
+    overflow-y: auto;
+  }
+
+  .view-menu-popover button,
+  .view-menu-popover select {
+    min-height: 40px;
+  }
+
+  /* The whole reply card opens the work, not only its title. */
+  .relation-item {
+    position: relative;
+  }
+
+  .relation-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .relation-note,
+  .inspector .status-btn {
+    font-size: 13px;
+  }
+
+  .inspector .status-btn,
+  .inspector-actions button {
+    min-height: 42px;
+  }
+
+  .inspector-summary,
+  .notes-box {
+    font-size: 14.5px;
+  }
+
+  .notes-box {
+    resize: none;
+  }
+
+  .sidebar-nav-btn,
+  .sidebar-item,
+  .sidebar-cmd-btn {
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  /* Bottom bar */
+  .app-shell {
+    --phone-nav: calc(58px + env(safe-area-inset-bottom));
+    padding-bottom: var(--phone-nav);
+    box-sizing: border-box;
+  }
+
+  .phone-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    display: flex;
+    height: var(--phone-nav);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .is-keyboard-open {
+    --phone-nav: 0px;
+  }
+
+  .is-keyboard-open .phone-nav {
+    display: none;
+  }
+
+  .phone-nav button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    font: 500 11px/1 var(--font-sans);
+  }
+
+  .phone-nav svg {
+    box-sizing: content-box;
+    width: 22px;
+    height: 22px;
+    padding: 3px 14px;
+    border-radius: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .phone-nav [aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .phone-nav [aria-current] svg {
+    background: var(--surface-muted);
+  }
+
+  .save-warning {
+    bottom: calc(var(--phone-nav, 58px) + 12px);
+  }
+}
+
+@media (min-width: 721px) {
+  .phone-nav {
+    display: none;
+  }
+}
+
+/* A closed drawer keeps its shadow to itself. */
+@media (max-width: 1024px) {
+  .app-shell:not(.is-sidebar-mobile-open) .app-sidebar {
+    box-shadow: none;
+  }
+}
+
+/* Touch screens: no keyboard hints, comfortable targets, and a long press on a
+   card opens its menu instead of selecting text. */
+@media (hover: none) and (pointer: coarse) {
+  .kbd-hint {
+    display: none;
+  }
+
+  button,
+  .book-card {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .book-card {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .mini-menu-item {
+    min-height: 42px;
+  }
+
+  .topbar .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Core ideas and sources in the detail panel */
+.idea-chip {
+  min-height: 32px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.idea-chip:hover {
+  border-color: var(--ink-subtle);
+}
+.source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.source-list a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--accent-primary);
+  font-size: 13.5px;
+}
+.source-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-subtle);
+}
+@media (max-width: 720px) {
+  .idea-chip {
+    min-height: 44px;
+  }
+  .source-list a {
+    padding: 12px 0;
+  }
+}
+
+.subject-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  line-height: 1.45;
+  color: #9d174d;
+  background: #fce7f3;
+  border: 1px solid rgba(157, 23, 77, 0.25);
+}
+
+.subject-badge--title {
+  font-size: 11px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+
+[data-theme="dark"] .subject-badge {
+  color: #f9a8d4;
+  background: rgba(157, 23, 77, 0.28);
+  border-color: rgba(249, 168, 212, 0.3);
 }

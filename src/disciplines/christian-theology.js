@@ -513,6 +513,52 @@
         ],
       },
       {
+        id: "theo-benedict-rule",
+        title: "The Rule of Saint Benedict",
+        author: "Benedict of Nursia",
+        year: "c. 530 – 550",
+        era: "east",
+        universalEra: "early-medieval",
+        tradition: "catholic",
+        tagline: "A little rule for beginners: pray, work, read, obey, and receive every guest as Christ.",
+        summary: "Its seventy-three short chapters balance common prayer with manual work and allow for human weakness. Carolingian reformers made it the standard of Western monasteries.",
+        repliesTo: [
+          {
+            id: "theo-augustine-pelagius",
+            kind: "inheritance",
+            note: "Speaks of every good work as the gift of grace, in the line of Augustine, while still asking for steady effort.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The anonymous Rule of the Master",
+          "The monastic rules of Basil and the writings of John Cassian"
+        ]
+      },
+      {
+        id: "theo-gregory-pastoral",
+        title: "Pastoral Rule (Regula pastoralis)",
+        author: "Gregory the Great",
+        year: "c. 590",
+        era: "east",
+        universalEra: "early-medieval",
+        tradition: "catholic",
+        tagline: "The care of souls is the art of arts: say different things to the rich and the poor, the bold and the shy.",
+        summary: "Written when Gregory became pope, the book warns people who seek office and lists dozens of character types with advice for each. King Alfred had it translated into Old English for his bishops.",
+        repliesTo: [
+          {
+            id: "theo-cappadocians",
+            note: "Takes the phrase and much of the plan from Gregory of Nazianzus's defence of his flight from the priesthood.",
+            cross: false
+          },
+          {
+            id: "theo-benedict-rule",
+            note: "Gregory had been a monk and wrote the only early life of Benedict; both ask the superior to suit his correction to the person.",
+            cross: false
+          }
+        ]
+      },
+      {
         id: "theo-maximus",
         title: "Ambigua & Two Wills of Christ (Theosis)",
         author: "Maximus the Confessor",
@@ -673,6 +719,10 @@
           "Surpasses Lombard's Sentences with an architectonic synthesis of Aristotelian reason and Augustinian revelation. Establishes the Catholic standard: faith and reason never truly conflict, and supernatural grace elevates rather than abolishes created nature.",
         repliesTo: [
           {
+            id: "theo-john-damascus",
+            note: "Aquinas cites John's summary of the faith often, in Burgundio's Latin translation."
+          },
+          {
             id: "theo-lombard",
             note: "Replaces the loose topical order of Lombard's Sentences with an exit-and-return theological architecture.",
           },
@@ -680,6 +730,10 @@
             id: "theo-augustine-pelagius",
             note: "Preserves Augustine's primacy of grace while affirming real secondary creaturely freedom.",
             cross: true,
+          },
+          {
+            id: "theo-bonaventure",
+            note: "Gives Aristotle a much larger role than his Paris colleague Bonaventure, who kept to Augustinian illumination and love.",
           },
         ],
       },
@@ -694,10 +748,6 @@
         summary:
           "Contemporary with Aquinas, the Franciscan master resists letting Aristotelian naturalism overshadow Augustine and Francis of Assisi. Maps a six-stage mystical pilgrimage through creation and the soul up to ecstatic union with the crucified Christ.",
         repliesTo: [
-          {
-            id: "theo-aquinas",
-            note: "Warns against over-reliance on pagan Aristotle, prioritizing Augustinian illumination and love.",
-          },
           {
             id: "theo-pseudo-dionysius",
             note: "Culminates the soul's ascent in Dionysian mystical darkness and ecstatic love.",
@@ -1460,10 +1510,45 @@
           "Born in Latin American base communities after Vatican II and Medellín (1968). Uses Marxist social analysis to diagnose structural poverty and proclaims God's 'preferential option for the poor'—making liberation in history integral to salvation.",
         repliesTo: [
           {
+            id: "theo-moltmann",
+            note: "Gutiérrez discusses Moltmann's hope critically, wanting it tied to present struggle."
+          },
+          {
             id: "theo-rahner-delubac",
             note: "Extends Vatican II's 'signs of the times' into solidarity with the oppressed in Latin America.",
           },
         ],
+      },
+      {
+        id: "theo-minjung",
+        title: "Minjung Theology",
+        author: "Ahn Byung-mu, Suh Nam-dong & others",
+        year: "1975 – 1981",
+        era: "twentieth-century",
+        universalEra: "twentieth-century",
+        tradition: "protestant",
+        tagline: "The crowd around Jesus were the minjung, the people without power, and so are the workers of Seoul.",
+        summary: "Korean theologians who had been dismissed or jailed under military rule read Mark's word for 'crowd' as the key to the Gospel, and used pansori, mask dance and the idea of han as sources for theology.",
+        repliesTo: [
+          {
+            id: "theo-moltmann",
+            note: "Minjung theologians, some trained in Germany, were in conversation with Moltmann's political theology."
+          },
+          {
+            id: "theo-gutierrez",
+            kind: "parallel",
+            note: "Shares the choice of the poor with Latin American liberation theology and read it, but starts from Korean history and stories.",
+            cross: false
+          },
+          {
+            id: "theo-bultmann",
+            note: "Ahn, a New Testament scholar trained in Heidelberg, turned away from Bultmann's individual believer to the crowd.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The self-immolation of the worker Jeon Tae-il in 1970"
+        ]
       },
       {
         id: "theo-ratzinger",
@@ -1629,6 +1714,10 @@
         summary:
           "Hauerwas, influenced by the Mennonite John Howard Yoder and by MacIntyre, argued that Christian ethics is not a set of principles for everyone but the life of a community formed by the story of Jesus, nonviolent and distinct from the liberal nation-state. Resident Aliens told American churches to stop trying to run society. Time named him 'America's best theologian' in 2001.",
         repliesTo: [
+          {
+            id: "theo-lindbeck",
+            note: "Both Yale-shaped theologians treat doctrine as the grammar of a community's life."
+          },
           { id: "theo-anabaptists", note: "Revives the Anabaptist church of disciples set apart from the state, via Yoder." },
           { id: "theo-barth", note: "Learns from Barth that theology must not be governed by the world's terms." },
           { id: "theo-tillich", note: "Rejects liberal theology's correlation with culture." },
@@ -1678,6 +1767,10 @@
         summary:
           "The Anglican theologian argued that modern social theory is not neutral but rests on theological decisions, a 'secular' invented by late medieval nominalism and modern liberalism with an ontology of violence. Only a Christian ontology of peace, drawn from Augustine's City of God, can see society truly. The book launched 'Radical Orthodoxy' (1999), a movement that criticized liberal modernity from a sacramental Christian standpoint.",
         repliesTo: [
+          {
+            id: "theo-lindbeck",
+            note: "Milbank takes up the idea that Christianity is its own language and story, needing no secular foundation."
+          },
           { id: "theo-augustine-donatists", note: "Revives Augustine's two cities against the secular." },
           { id: "theo-aquinas", note: "Draws on Aquinas's participatory metaphysics." },
           { id: "theo-hauerwas", note: "Shares the postliberal critique of the liberal state." },

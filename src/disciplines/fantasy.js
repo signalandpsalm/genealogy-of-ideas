@@ -518,6 +518,10 @@
           "Expanding The Hobbit into a three-volume war for the Third Age, Tolkien anchored fantasy in philology, ecological grief, and the moral agency of ordinary folk, becoming the center of gravity every successor orbits.",
         repliesTo: [
           {
+            id: "fan-beowulf",
+            note: "Tolkien, a scholar of the poem, drew on it for Rohan and for his idea of courage without hope."
+          },
+          {
             id: "fan-tolkien-hobbit",
             note: "Deepens Bilbo's magic ring into a cosmic burden carrying the full weight of Silmarillion history.",
           },
@@ -930,6 +934,10 @@
           "Writing for DC's Vertigo imprint, Gaiman proved comic books could sustain literary mythopoeia, making stories themselves the currency connecting Dream, Death, Faerie, and mortal artists.",
         repliesTo: [
           {
+            id: "fan-arabian-nights",
+            note: "The issue 'Ramadan' is set in the Baghdad of the Nights."
+          },
+          {
             id: "fan-dunsany-elfland",
             note: "Revives Dunsany's lyrical dreamworlds and regal personifications inside sequential art.",
           },
@@ -995,6 +1003,10 @@
         summary:
           "Rejecting triumphal power fantasies, Hobb made FitzChivalry's endurance, loneliness, and emotional cost the true stakes of court intrigue, deeply influencing character-driven modern fantasy.",
         repliesTo: [
+          {
+            id: "fan-tolkien-lotr",
+            note: "Hobb has said Tolkien led her to write fantasy."
+          },
           {
             id: "fan-leguin-earthsea",
             note: "Inherits Le Guin's psychological inwardness and tragic patience over triumphal battle.",

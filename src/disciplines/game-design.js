@@ -208,7 +208,13 @@
         tagline: "Pioneers count-and-capture sowing seeds (Mancala) and probabilistic race-blocking (Backgammon).",
         summary:
           "Alongside Senet and Go, Mancala's deterministic pit-sowing and Backgammon's dice-doubling risk management remain foundational tabletop engines.",
-        repliesTo: [],
+        repliesTo: [
+          {
+            id: "gd-senet-ur",
+            kind: "parallel",
+            note: "Backgammon is a race game moved by chance, like Senet and the Royal Game of Ur, though direct descent is unproven; mancala needs no luck at all.",
+          },
+        ],
       },
       {
         id: "gd-playing-cards",
@@ -821,6 +827,33 @@
             note: "Pushes console JRPGs from medieval quests into cinematic ensemble drama.",
           },
         ],
+      },
+      {
+        id: "gd-lineage",
+        title: "The Kingdom of the Winds & Lineage",
+        author: "Jake Song, Nexon & NCSoft",
+        year: "1996 – 1998",
+        era: "gd-3d-narrative",
+        universalEra: "later",
+        tradition: "sim-strategy",
+        tagline: "Thousands of Koreans besiege castles together from PC cafés.",
+        summary: "Both games came from comics by Kim Jin and Shin Il-sook. The Kingdom of the Winds is one of the oldest graphical online worlds still running, and Lineage made clan war and virtual goods a mass business.",
+        repliesTo: [
+          {
+            id: "gd-mud",
+            note: "Puts the shared text world of the MUDs, known to Korean students, into pictures.",
+            cross: false
+          },
+          {
+            id: "gd-ultima-wizardry",
+            kind: "inheritance",
+            note: "Uses the character levels and castles of the computer role-playing game that these series had established.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The PC bangs and early broadband of South Korea"
+        ]
       },
       {
         id: "gd-mgs-half-life",
@@ -1464,6 +1497,10 @@
         summary:
           "Nguyen argued games let us try on temporary 'agential modes,' while Larian's systemic CRPG answered live-service trends with massive, non-monetized player reactivity.",
         repliesTo: [
+          {
+            id: "gd-berne-suits",
+            note: "Nguyen builds his theory of games as the art of agency on Suits's definition."
+          },
           {
             id: "gd-ludology-debate",
             note: "Nguyen resolves ludology vs. narratology by naming agency itself as the artistic medium.",

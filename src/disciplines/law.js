@@ -154,6 +154,27 @@
 
       // === ERA 2: MEDIEVAL & ISLAMIC JURISPRUDENCE (5) ===
       {
+        id: "law-taiho-yoro",
+        title: "The Taihō and Yōrō Codes (大宝律令・養老律令)",
+        author: "Prince Osakabe, Fujiwara no Fuhito and others",
+        year: "701 – 757",
+        era: "law-medieval",
+        universalEra: "early-medieval",
+        tradition: "non-western-law",
+        tagline: "Japan writes down a Chinese-style state: offices, land shares, taxes and punishments.",
+        summary: "The Taihō code of 701 set up two highest councils, one of them for the gods. The revised Yōrō code came into force in 757 and stayed formally valid until the nineteenth century, long after practice had moved on.",
+        repliesTo: [
+          {
+            id: "law-tang-legalism",
+            note: "Takes its penal law closely from the Tang codes, with milder punishments, and changes the administrative law to suit the Japanese court.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The Asuka Kiyomihara code of 689"
+        ]
+      },
+      {
         id: "law-shafii",
         title: "Al-Risala (Principles of Islamic Jurisprudence)",
         author: "Muhammad ibn Idris al-Shafi'i",
@@ -252,6 +273,29 @@
       },
 
       // === ERA 3: NATURAL LAW & CONSTITUTIONALISM (7) ===
+      {
+        id: "law-gyeongguk-daejeon",
+        title: "Gyeongguk Daejeon (Grand Code for State Administration, 經國大典)",
+        author: "Officials of King Sejo and King Seongjong",
+        year: "1485",
+        era: "law-early-modern",
+        universalEra: "renaissance-reformation",
+        tradition: "non-western-law",
+        tagline: "Joseon Korea joins its scattered edicts into one permanent code in six parts.",
+        summary: "Begun under Sejo and completed under Seongjong, the code follows the six ministries, from personnel to public works. It records Korean customs, such as inheritance shares for daughters, beside Confucian rules.",
+        repliesTo: [
+          {
+            id: "law-tang-legalism",
+            kind: "inheritance",
+            note: "Orders general criminal cases to follow the Great Ming Code, a descendant of the Tang tradition, and adds Korean statutes.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The Great Ming Code",
+          "Jeong Do-jeon's draft code of 1394"
+        ]
+      },
       {
         id: "law-vitoria-suarez",
         title: "De Indis & De Legibus",
@@ -903,6 +947,10 @@
         summary:
           "Dworkin argued that in hard cases judges are bound not just by Hart's pedigree rules, but by moral principles that show the community's legal history in its best light.",
         repliesTo: [
+          {
+            id: "law-rawls",
+            note: "Dworkin's reading of Rawls helped shape his own view that equality comes before liberty."
+          },
           {
             id: "law-hart",
             note: "Attacks Hart's Rule of Recognition and judicial discretion as unable to account for binding legal principles.",

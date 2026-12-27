@@ -386,6 +386,32 @@
         ],
       },
       {
+        id: "geo-hyecho",
+        title: "Memoir of the Pilgrimage to the Five Regions of India (往五天竺國傳)",
+        author: "Hyecho",
+        year: "727",
+        era: "geo-medieval-networks",
+        universalEra: "early-medieval",
+        tradition: "imperial-regional",
+        tagline: "A young monk from Silla goes to India by sea, comes back by land, and writes down what each kingdom eats and believes.",
+        summary: "Hyecho describes northern India, Kashmir, Persia by report and Central Asia at the time of the Arab advance. A damaged manuscript was found at Dunhuang by Paul Pelliot in 1908.",
+        repliesTo: [
+          {
+            id: "geo-faxian-itinerary",
+            note: "Follows the genre of the Buddhist pilgrim's report that Faxian began.",
+            cross: false
+          },
+          {
+            id: "geo-xuanzang",
+            note: "Covers much of the route described by Xuanzang eighty years earlier, more briefly, and notes that some kingdoms had changed hands.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "His teacher, the Indian tantric master Vajrabodhi"
+        ]
+      },
+      {
         id: "geo-al-khwarizmi-biruni",
         title: "Kitāb Ṣūrat al-Arḍ & Geodesy of Earth's Radius",
         author: "al-Khwārizmī & Abū Rayḥān al-Bīrūnī",
@@ -402,6 +428,49 @@
             note: "Translates, corrects, and extends Ptolemy's Geographia with Islamic astronomical observations and trigonometry.",
           },
         ],
+      },
+      {
+        id: "geo-ennin",
+        title: "Record of a Pilgrimage to China in Search of the Law (入唐求法巡禮行記)",
+        author: "Ennin",
+        year: "838 – 847",
+        era: "geo-medieval-networks",
+        universalEra: "early-medieval",
+        tradition: "maritime-exploration",
+        tagline: "Nine years of travel in Tang China, day by day: permits, prices, festivals and a persecution.",
+        summary: "The Tendai monk came with the last Japanese embassy that reached Tang China and stayed without permission with the help of Korean communities on the coast. He saw the suppression of Buddhism in 845.",
+        repliesTo: [
+          {
+            id: "geo-xuanzang",
+            kind: "inheritance",
+            note: "Follows the example of the pilgrim's record, but goes from Japan to China and keeps a daily diary.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "Saichō's founding of the Tendai school"
+        ]
+      },
+      {
+        id: "geo-ibn-khurradadhbih",
+        title: "The Book of Roads and Kingdoms (Kitāb al-Masālik wa-l-Mamālik)",
+        author: "Ibn Khurradādhbih",
+        year: "c. 846 – 885",
+        era: "geo-medieval-networks",
+        universalEra: "early-medieval",
+        tradition: "imperial-regional",
+        tagline: "The caliph's postmaster lists the roads, stages and taxes of the world he knew.",
+        summary: "It is the earliest surviving Arabic book of administrative geography. It gives sea routes as far as China, mentions Silla, and describes the Jewish merchants called Radhanites.",
+        repliesTo: [
+          {
+            id: "geo-ptolemy",
+            note: "Says that he had read Ptolemy and put his work into a clear form, but his own book is built on routes, not coordinates.",
+            cross: false
+          }
+        ],
+        repliesToExternal: [
+          "The records of the Abbasid postal service"
+        ]
       },
       {
         id: "geo-balkhi-school",
@@ -477,6 +546,10 @@
         summary:
           "Commissioned by King Roger II in Palermo, al-Idrīsī interviewed travelers and cross-checked Arabic and Latin sources, assembling a south-up Afro-Eurasian atlas that remained a benchmark for three centuries.",
         repliesTo: [
+          {
+            id: "geo-ibn-khurradadhbih",
+            note: "Al-Idrisi names Ibn Khurradādhbih among his sources."
+          },
           {
             id: "geo-ptolemy",
             note: "Preserves and updates Ptolemy's seven climes while correcting Indian Ocean coastlines.",
@@ -920,6 +993,28 @@
             note: "Applies 19th-century thematic and statistical cartography directly to urban public-health problem solving.",
           },
         ],
+      },
+      {
+        id: "geo-kim-jeong-ho",
+        title: "Daedongyeojido (Territorial Map of the Great East, 大東輿地圖)",
+        author: "Kim Jeong-ho",
+        year: "1861",
+        era: "geo-scientific-expeditions",
+        universalEra: "radical-19c",
+        tradition: "imperial-regional",
+        tagline: "A map of Korea nearly seven metres tall folds into twenty-two booklets a traveller can carry.",
+        summary: "Kim printed the map from woodblocks at about 1:160,000, with marks every ten ri along the roads and a set of symbols. The popular story that he walked the whole country and died in prison has little support.",
+        repliesTo: [
+          {
+            id: "geo-zheng-he-kangnido",
+            kind: "inheritance",
+            note: "Continues the state and scholarly mapping of Korea that is known from the Kangnido onward.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Jeong Sang-gi's scale maps of the eighteenth century"
+        ]
       },
       {
         id: "geo-davis-dokuchaev",

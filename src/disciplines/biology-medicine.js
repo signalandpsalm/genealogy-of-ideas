@@ -45,9 +45,7 @@
       "bio-harvey",
       "bio-hooke",
       "bio-linnaeus",
-      "bio-jenner",
       "bio-cell-theory",
-      "bio-john-snow",
       "bio-darwin-wallace",
       "bio-mendel",
       "bio-pasteur",
@@ -214,6 +212,75 @@
 
       // === ERA 2: ISLAMIC CANON, ASIAN FORENSICS & SCHOLASTIC ANATOMY (6) ===
       {
+        id: "bio-sun-simiao",
+        title: "Essential Formulas Worth a Thousand Gold (Beiji qianjin yaofang, 備急千金要方)",
+        author: "Sun Simiao",
+        year: "652",
+        era: "bio-medieval-canon",
+        universalEra: "early-medieval",
+        tradition: "global-healing",
+        tagline: "A human life is worth more than a thousand pieces of gold, and a doctor must treat rich and poor alike.",
+        summary: "Sun collected thousands of prescriptions and placed the diseases of women and children first. His chapter on the sincerity of great physicians is often called the Chinese counterpart of the Hippocratic oath.",
+        repliesTo: [
+          {
+            id: "bio-huangdi-neijing",
+            note: "Requires physicians to master the Inner Classic and orders its theory for daily practice.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Zhang Zhongjing's Treatise on Cold Damage",
+          "Buddhist and Daoist ethics"
+        ]
+      },
+      {
+        id: "bio-hunayn",
+        title: "Ten Treatises on the Eye & the Arabic Galen",
+        author: "Ḥunayn ibn Isḥāq",
+        year: "c. 840 – 873",
+        era: "bio-medieval-canon",
+        universalEra: "early-medieval",
+        tradition: "global-healing",
+        tagline: "A Christian physician in Baghdad compares manuscripts, translates Galen and writes the first ordered textbook on the eye.",
+        summary: "Ḥunayn listed 129 works of Galen and said which he had translated and from what manuscripts. His Questions on Medicine, known in Latin under the name Johannitius, opened the medical course in Europe.",
+        repliesTo: [
+          {
+            id: "bio-galen",
+            note: "Translates Galen into Syriac and Arabic and builds his account of the eye on Galen's anatomy.",
+            cross: true
+          },
+          {
+            id: "bio-hippocrates",
+            note: "Translates Hippocratic texts together with Galen's commentaries.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The medical school of Gondishapur"
+        ]
+      },
+      {
+        id: "bio-al-jahiz",
+        title: "The Book of Animals (Kitāb al-Ḥayawān)",
+        author: "al-Jāḥiẓ",
+        year: "c. 847 – 867",
+        era: "bio-medieval-canon",
+        universalEra: "early-medieval",
+        tradition: "evolution-taxonomy",
+        tagline: "Seven volumes on animals, food chains and habits, with jokes, poems and theology in between.",
+        summary: "Al-Jāḥiẓ watched animals, tested reports and described how creatures prey on one another. Modern claims that he foresaw natural selection are disputed; his aim was to show the wisdom of the creator.",
+        repliesTo: [
+          {
+            id: "bio-aristotle",
+            note: "Uses the Arabic Aristotle on animals often and corrects him from observation and from Bedouin knowledge.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "Arabic poetry and Muʿtazilite theology"
+        ]
+      },
+      {
         id: "bio-al-razi",
         title: "Kitab al-Hawi & Treatise on Smallpox and Measles",
         author: "Abu Bakr Muhammad ibn Zakariya al-Razi (Rhazes)",
@@ -243,6 +310,10 @@
         summary:
           "Translated into Latin in the twelfth century, the Canon recognized airborne contagion, quarantine, and psychosomatic illness, becoming the core medical curriculum from Baghdad to Padua.",
         repliesTo: [
+          {
+            id: "bio-hunayn",
+            note: "The Arabic Galen on which Avicenna worked came largely from Ḥunayn's circle."
+          },
           {
             id: "bio-galen",
             note: "Organizes Galenic physiology and Aristotelian natural philosophy into a rigorous scholastic synthesis.",
@@ -410,6 +481,37 @@
             note: "Creates an East Asian counterpart to De Materia Medica that classifies nearly triple the number of drugs.",
           },
         ],
+      },
+      {
+        id: "bio-heo-jun",
+        title: "Donguibogam (Mirror of Eastern Medicine, 東醫寶鑑)",
+        author: "Heo Jun",
+        year: "1610 – 1613",
+        era: "bio-renaissance-microscopy",
+        universalEra: "renaissance-reformation",
+        tradition: "global-healing",
+        tagline: "After a ruinous war, the king orders a medical book that ordinary Koreans can use.",
+        summary: "Heo Jun arranged the medicine of China and Korea by parts of the body, put prevention first, and gave the local names of Korean plants. It was reprinted in China and Japan and is on UNESCO's Memory of the World register.",
+        repliesTo: [
+          {
+            id: "bio-li-shizhen",
+            kind: "parallel",
+            note: "Both compile East Asian medicine at the end of the sixteenth century; Heo relied chiefly on earlier Chinese works."
+          },
+          {
+            id: "bio-huangdi-neijing",
+            note: "Quotes the Inner Classic throughout and opens with its care of the inner body before the cure of disease.",
+            cross: true
+          },
+          {
+            id: "bio-sun-simiao",
+            note: "Collects prescriptions from Sun Simiao's Thousand Gold formulas among its many named sources.",
+            cross: true
+          }
+        ],
+        repliesToExternal: [
+          "The Korean collection of local prescriptions Hyangyak jipseongbang (1433)"
+        ]
       },
       {
         id: "bio-harvey",
@@ -602,28 +704,6 @@
         ],
       },
       {
-        id: "bio-jenner",
-        title: "An Inquiry into the Causes and Effects of the Variolae Vaccinae",
-        author: "Edward Jenner",
-        year: "1798",
-        era: "bio-enlightenment-naturalist",
-        universalEra: "revolution-idealism",
-        tradition: "anatomy-medicine",
-        tagline: "Demonstrates that inoculation with mild cowpox protects against deadly smallpox—launching vaccination and preventive immunology.",
-        summary:
-          "Testing dairymaids' folklore by inoculating eight-year-old James Phipps with cowpox and later challenging him with live smallpox, Jenner initiated the path toward global smallpox eradication.",
-        repliesTo: [
-          {
-            id: "bio-al-razi",
-            note: "Answers centuries of smallpox mortality documented since al-Razi with safe cross-protective immunization.",
-          },
-          {
-            id: "bio-lind",
-            note: "Extends 18th-century empirical clinical testing into experimental human prophylaxis.",
-          },
-        ],
-      },
-      {
         id: "bio-humboldt",
         title: "Essay on the Geography of Plants",
         author: "Alexander von Humboldt",
@@ -706,60 +786,6 @@
         ],
       },
       {
-        id: "bio-semmelweis",
-        title: "The Etiology, Concept, and Prophylaxis of Childbed Fever",
-        author: "Ignaz Semmelweis",
-        year: "1847–1861",
-        era: "bio-nineteenth-century",
-        universalEra: "radical-19c",
-        tradition: "cell-microbiology",
-        tagline: "Cuts maternity ward mortality below 2% by proving doctors carry 'cadaveric particles' from autopsies unless they wash with chlorinated lime.",
-        summary:
-          "Comparing physician-staffed and midwife-staffed clinics in Vienna, Semmelweis pioneered hospital infection control decades before bacteria were widely accepted as pathogens.",
-        repliesTo: [
-          {
-            id: "bio-lind",
-            note: "Applies rigorous comparative ward statistics to identify and eliminate iatrogenic transmission.",
-          },
-        ],
-      },
-      {
-        id: "bio-john-snow",
-        title: "On the Mode of Communication of Cholera",
-        author: "John Snow",
-        year: "1854",
-        era: "bio-nineteenth-century",
-        universalEra: "radical-19c",
-        tradition: "cell-microbiology",
-        tagline: "Maps Soho cholera deaths to the Broad Street water pump and compares rival water companies—founding modern field epidemiology.",
-        summary:
-          "Refuting airborne miasma dogma with spatial clustering and a natural experiment comparing Southwark and Lambeth water supplies, Snow proved cholera spreads via sewage-contaminated water.",
-        repliesTo: [
-          {
-            id: "bio-semmelweis",
-            note: "Extends clinical contagion tracing from hospital wards to urban water infrastructure and population mapping.",
-          },
-        ],
-      },
-      {
-        id: "bio-nightingale",
-        title: "Notes on Nursing & Mortality of the British Army",
-        author: "Florence Nightingale",
-        year: "1858–1859",
-        era: "bio-nineteenth-century",
-        universalEra: "radical-19c",
-        tradition: "anatomy-medicine",
-        tagline: "Invents polar-area statistical graphics to prove preventable hospital infections killed far more Crimean soldiers than battle wounds.",
-        summary:
-          "Combining hospital architecture, ventilation, sanitation, and persuasive data visualization, Nightingale professionalized nursing and turned public health into a statistical science.",
-        repliesTo: [
-          {
-            id: "bio-john-snow",
-            note: "Pairs epidemiological mortality tracking with visual statistics and institutional hospital hygiene reform.",
-          },
-        ],
-      },
-      {
         id: "bio-darwin-wallace",
         title: "On the Origin of Species & The Ternate Essay",
         author: "Charles Darwin & Alfred Russel Wallace",
@@ -771,6 +797,10 @@
         summary:
           "Drawing independently on island biogeography, Malthusian population pressure, artificial breeding, and fossil records, Darwin and Wallace explained complex design without supernatural intervention.",
         repliesTo: [
+          {
+            id: "bio-linnaeus",
+            note: "Reinterprets Linnaeus's nested hierarchy as a literal branching tree of common descent.",
+          },
           {
             id: "bio-humboldt",
             note: "Explains Humboldtian geographic patterns and island endemism through dispersal and local selection.",
@@ -1080,6 +1110,10 @@
           "Combining Franklin's X-ray diffraction Photo 51 and hydration measurements with Chargaff's base ratios and stereochemical modeling, the 1953 Nature papers inaugurated molecular biology.",
         repliesTo: [
           {
+            id: "bio-modern-synthesis",
+            note: "Identifies the physical molecular substrate behind abstract Mendelian-Darwinian genes.",
+          },
+          {
             id: "bio-avery",
             note: "Explains the three-dimensional structure that enables Avery's DNA molecule to store and replicate genetic code.",
           },
@@ -1326,6 +1360,10 @@
           "Fusing bacterial crRNA and tracrRNA into a single guide RNA directing Cas9 cleavage, Doudna and Charpentier—building on Mojica, Horvath, and Šikšnys—unlocked gene therapy for sickle-cell disease and agricultural engineering.",
         repliesTo: [
           {
+            id: "bio-dna-helix",
+            note: "Advances Watson-Crick-Franklin's base-pairing code from structure to programmable genome editing.",
+          },
+          {
             id: "bio-mullis-pcr",
             note: "Shifts biotechnology from copying and reading DNA to editing living genomes at chosen coordinates.",
           },
@@ -1347,10 +1385,6 @@
         summary:
           "Overcoming decades of skepticism about fragile RNA, Karikó and Weissman paired modified mRNA with lipid nanoparticles, turning human cells into temporary vaccine factories.",
         repliesTo: [
-          {
-            id: "bio-jenner",
-            note: "Replaces whole weakened viruses with pure genetic code instructing cells to display safe viral antigens.",
-          },
           {
             id: "bio-jacob-monod",
             note: "Transforms messenger RNA from an object of molecular theory into a tunable therapeutic platform.",
