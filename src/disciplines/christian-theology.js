@@ -244,6 +244,10 @@
             id: "theo-paul",
             note: "Radicalizes Paul's Law-versus-Grace contrast into an irreconcilable split between two gods.",
           },
+          {
+            id: "theo-gospels",
+            note: "Keeps only one Gospel, a shortened Luke, because the others tie Jesus too closely to the Jewish scriptures.",
+          },
         ],
       },
       {
@@ -270,6 +274,14 @@
             id: "theo-paul",
             note: "Adapts Paul's Second Adam theology into 'recapitulation' (anakephalaiōsis).",
           },
+          {
+            id: "theo-gospels",
+            note: "Defends exactly four Gospels, no more and no fewer, against groups that used one or many.",
+          },
+          {
+            id: "theo-john",
+            note: "Builds on John's Word made flesh: the maker of the world is the one who enters it.",
+          },
         ],
       },
       {
@@ -291,6 +303,11 @@
             id: "theo-justin",
             note: "Rejects Justin's warm bridge between Greek philosophy (Athens) and biblical faith (Jerusalem).",
           },
+          {
+            id: "theo-irenaeus",
+            kind: "borrowing",
+            note: "Draws on Irenaeus for his picture of the Gnostic schools and for the appeal to churches founded by apostles.",
+          },
         ],
       },
       {
@@ -311,6 +328,14 @@
           {
             id: "theo-justin",
             note: "Builds the Alexandrian school on Justin's Logos theology and allegorical reading of Scripture.",
+          },
+          {
+            id: "theo-paul",
+            note: "Origen's hope that all will be restored rests on Paul's words that God will be 'all in all' (1 Corinthians 15:28).",
+          },
+          {
+            id: "theo-marcion",
+            note: "Origen argues against Marcion that the just God and the good God are one and the same.",
           },
         ],
       },
@@ -348,6 +373,15 @@
             id: "theo-arius",
             note: "Condemns Arianism and defines the Son as homoousios ('same substance') with the Father.",
           },
+          {
+            id: "theo-john",
+            note: "Reads the Son's equality with the Father out of John's 'the Word was God'.",
+          },
+          {
+            id: "theo-irenaeus",
+            kind: "inheritance",
+            note: "Athanasius's claim that God became human so that humans might share God's life echoes Irenaeus.",
+          },
         ],
       },
       {
@@ -368,6 +402,11 @@
           {
             id: "theo-arius",
             note: "Defeats late neo-Arian arguments (Eunomius) on divine incomprehensibility.",
+          },
+          {
+            id: "theo-clement-origen",
+            kind: "inheritance",
+            note: "Basil and Gregory of Nazianzus are credited with an anthology of Origen, and Gregory of Nyssa kept his hope for universal restoration.",
           },
         ],
       },
@@ -402,6 +441,10 @@
           {
             id: "theo-nestorius",
             note: "Condemns Nestorius's division of Christ and affirms the hypostatic unity of the Word made flesh.",
+          },
+          {
+            id: "theo-nicaea",
+            note: "The council measured Cyril's and Nestorius's letters against the creed of Nicaea.",
           },
         ],
       },
@@ -449,10 +492,37 @@
             id: "theo-ephesus",
             note: "Reaffirms Ephesus's Theotokos and single-person unity alongside Leo's Tome.",
           },
+          {
+            id: "theo-nicaea",
+            note: "Opens its definition by confirming the creed of Nicaea.",
+          },
         ],
       },
 
       // 4. Augustine & The West (2)
+      {
+        id: "theo-pelagius",
+        title: "On Nature, Letter to Demetrias & Commentary on Paul",
+        author: "Pelagius",
+        year: "c. 405 – 418",
+        era: "augustine-west",
+        tradition: "foundations",
+        tagline: "God would not command what people cannot do: everyone is able to choose the good.",
+        summary:
+          "A British teacher of the ascetic life in Rome, Pelagius feared that talk of human weakness excused lazy Christians. He held that Adam's sin harmed others by bad example, not by inheritance, and that God's grace lies above all in free will, the law and the example of Christ. Condemned in 418, he is known partly from his letter to the young nun Demetrias and partly from quotations by Augustine, his chief opponent.",
+        repliesTo: [
+          {
+            id: "theo-paul",
+            note: "His commentary on Paul's letters reads Romans 5 as saying that people follow Adam by imitating him.",
+          },
+          {
+            id: "theo-clement-origen",
+            kind: "borrowing",
+            note: "Used Origen's commentary on Romans in Rufinus's Latin, with its stress on free choice.",
+          },
+        ],
+        repliesToExternal: ["Manichaean belief that evil belongs to human nature"],
+      },
       {
         id: "theo-augustine-pelagius",
         title: "Grace, Original Sin & Predestination (vs. Pelagius)",
@@ -463,12 +533,20 @@
         tagline: "Original sin wounds the will; only sovereign grace saves — shaping Catholicism, Luther, and Calvin.",
         summary:
           "Replies to Pelagius, a British monk who argued humans retain natural ability to choose good and avoid sin without special inward grace. Augustine counters with inherited original sin and sovereign predestining grace—setting the agenda for all later Western soteriology.",
-        repliesToExternal: ["Pelagius"],
         repliesTo: [
+          {
+            id: "theo-pelagius",
+            note: "Answers his On Nature almost line by line: the will is wounded and needs grace even to begin to choose the good.",
+          },
           {
             id: "theo-paul",
             note: "Expounds Romans 5 and 9 to ground total dependence on divine grace and predestination.",
             cross: false,
+          },
+          {
+            id: "theo-tertullian",
+            kind: "development",
+            note: "Develops an older North African idea, found in Tertullian, that the soul inherits a fault from Adam.",
           },
         ],
       },
@@ -580,6 +658,15 @@
             id: "theo-pseudo-dionysius",
             note: "Integrates Dionysian mysticism and cosmic return into Chalcedonian Christology.",
           },
+          {
+            id: "theo-clement-origen",
+            kind: "development",
+            note: "Corrects the Origenist story of souls falling from an original rest: movement towards God is how creatures were made.",
+          },
+          {
+            id: "theo-cappadocians",
+            note: "The Ambigua explain difficult passages, most of them from Gregory of Nazianzus.",
+          },
         ],
       },
       {
@@ -604,6 +691,16 @@
             note: "Grounds the depictability of Christ in his true visible human nature.",
             cross: false,
           },
+          {
+            id: "theo-cappadocians",
+            kind: "borrowing",
+            note: "Quotes Basil's rule that the honour paid to an image passes to the one it shows.",
+          },
+          {
+            id: "theo-pseudo-dionysius",
+            kind: "borrowing",
+            note: "Uses Dionysius's idea that visible things lead the mind to what cannot be seen.",
+          },
         ],
       },
       {
@@ -621,6 +718,10 @@
             id: "theo-cappadocians",
             note: "Eastern theologians defend the Creed of Constantinople (381) and the Father as sole source of the Spirit.",
             cross: false,
+          },
+          {
+            id: "theo-chalcedon",
+            note: "Chalcedon had given Constantinople privileges equal to Rome's, which Rome never accepted; the quarrel over rank began there.",
           },
         ],
       },
@@ -645,6 +746,11 @@
             id: "theo-maximus",
             note: "Builds theosis directly on Maximus's theology of uncreated divine grace.",
           },
+          {
+            id: "theo-cappadocians",
+            kind: "development",
+            note: "Takes from Basil and his circle the distinction between God's unknowable essence and his activities.",
+          },
         ],
       },
 
@@ -666,6 +772,15 @@
             note: "Applies Augustine's gravity of sin and grace inside rational scholastic argument.",
             cross: false,
           },
+          {
+            id: "theo-chalcedon",
+            note: "His argument needs what Chalcedon defined: one person who is fully God and fully human.",
+          },
+          {
+            id: "theo-nicaea",
+            kind: "parallel",
+            note: "Asks again the question of Athanasius's On the Incarnation, why God became human, and gives a different answer.",
+          },
         ],
       },
       {
@@ -683,6 +798,46 @@
             id: "theo-anselm",
             note: "Rejects Anselm's legalistic satisfaction in favor of Christ's cross transforming human hearts to love.",
           },
+          {
+            id: "theo-paul",
+            note: "His account of the cross appears in his commentary on Romans.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Bernard of Clairvaux charged him with reviving Pelagius's error, the one Augustine had fought.",
+          },
+        ],
+      },
+      {
+        id: "theo-bernard",
+        title: "On Loving God & Sermons on the Song of Songs",
+        author: "Bernard of Clairvaux",
+        year: "c. 1128 – 1153",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "The reason for loving God is God himself, and the way to love him is without measure.",
+        summary:
+          "The most famous Cistercian abbot of his age describes four steps of love, from loving oneself for one's own sake to loving oneself only for God's sake. His sermons read the Song of Songs as the love between Christ and the soul. Distrusting the new schools, he led the attack on Abelard that ended in condemnation at Sens in 1141.",
+        repliesTo: [
+          {
+            id: "theo-abelard",
+            note: "Accused Abelard of measuring the mysteries of faith by human reason and of making the cross only an example of love.",
+          },
+          {
+            id: "theo-benedict-rule",
+            kind: "inheritance",
+            note: "The Cistercians wanted to keep Benedict's Rule strictly again, and Bernard made their reform famous.",
+          },
+          {
+            id: "theo-clement-origen",
+            kind: "inheritance",
+            note: "His sermons follow Origen in reading the Song of Songs as the love of Christ and the soul.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            kind: "inheritance",
+            note: "On Grace and Free Choice follows Augustine: grace does the work, and free choice consents.",
+          },
         ],
       },
       {
@@ -697,6 +852,10 @@
           "Gathers competing opinions from Augustine and the Church Fathers on God, creation, Christ, and the seven sacraments, resolving contradictions through dialectical questions. Became the universal theology textbook of medieval universities.",
         repliesTo: [
           {
+            id: "theo-bernard",
+            note: "Bernard's letter of recommendation helped Lombard begin his studies in Paris.",
+          },
+          {
             id: "theo-augustine-pelagius",
             note: "Organizes Augustinian and patristic doctrine into a systematic university curriculum.",
             cross: false,
@@ -704,6 +863,11 @@
           {
             id: "theo-abelard",
             note: "Adapts Abelard's Sic et Non method of juxtaposing patristic authorities to reconcile them.",
+          },
+          {
+            id: "theo-john-damascus",
+            kind: "borrowing",
+            note: "One of the first Latin theologians to use John's summary of the faith, newly translated.",
           },
         ],
       },
@@ -735,6 +899,16 @@
             id: "theo-bonaventure",
             note: "Gives Aristotle a much larger role than his Paris colleague Bonaventure, who kept to Augustinian illumination and love.",
           },
+          {
+            id: "theo-pseudo-dionysius",
+            kind: "borrowing",
+            note: "Quotes Dionysius very often, and wrote a commentary on his Divine Names.",
+          },
+          {
+            id: "theo-anselm",
+            kind: "development",
+            note: "Accepts that Christ made satisfaction for sin, but calls it fitting, not the only way God could have saved.",
+          },
         ],
       },
       {
@@ -749,10 +923,17 @@
           "Contemporary with Aquinas, the Franciscan master resists letting Aristotelian naturalism overshadow Augustine and Francis of Assisi. Maps a six-stage mystical pilgrimage through creation and the soul up to ecstatic union with the crucified Christ.",
         repliesTo: [
           {
+            id: "theo-bernard",
+            kind: "inheritance",
+            note: "Takes up Bernard's teaching that love goes further into God than knowledge.",
+          },
+          {
             id: "theo-pseudo-dionysius",
             note: "Culminates the soul's ascent in Dionysian mystical darkness and ecstatic love.",
             cross: false,
           },
+          { id: "theo-lombard", note: "Made his name with a large commentary on Lombard's Sentences." },
+          { id: "theo-augustine-pelagius", kind: "inheritance", note: "Keeps Augustine as his chief guide, above all on the inner light by which the mind knows truth." },
         ],
       },
       {
@@ -778,6 +959,34 @@
         ],
       },
       {
+        id: "theo-julian",
+        title: "Revelations of Divine Love",
+        author: "Julian of Norwich",
+        year: "c. 1373 – 1395",
+        era: "medieval-scholastic",
+        tradition: "catholic",
+        tagline: "'All shall be well': in God there is no wrath, only love.",
+        summary:
+          "In 1373, gravely ill at thirty, Julian saw sixteen visions of the crucified Christ, and spent some twenty years working out their meaning while living enclosed beside a church in Norwich. She sees no anger in God, calls Christ our mother, and asks how all can be well if some are lost, leaving the answer to God. Hers is the earliest surviving book in English known to be by a woman.",
+        repliesTo: [
+          {
+            id: "theo-anselm",
+            kind: "parallel",
+            note: "Christ as mother also appears in a prayer by Anselm; Julian makes it part of her teaching on the Trinity.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Accepts what the church teaches on sin, yet says she saw no blame or wrath in God.",
+          },
+          {
+            id: "theo-clement-origen",
+            kind: "parallel",
+            note: "Her 'all shall be well' stands near Origen's hope for all, though she never claims to know that all are saved.",
+          },
+        ],
+        repliesToExternal: ["The Black Death and the preaching of judgement"],
+      },
+      {
         id: "theo-wycliffe-hus",
         title: "On the Truth of Sacred Scripture & De Ecclesia",
         author: "John Wycliffe & Jan Hus",
@@ -797,6 +1006,10 @@
           {
             id: "theo-aquinas",
             note: "Challenges Scholastic papalism and transubstantiation with direct scriptural authority.",
+          },
+          {
+            id: "theo-augustine-donatists",
+            note: "Critics said that denying authority to sinful clergy revived the Donatist error Augustine had answered.",
           },
         ],
       },
@@ -818,6 +1031,11 @@
             note: "Urges abandoning barren Scholastic commentaries to return directly to Scripture and the Church Fathers.",
             cross: false,
           },
+          {
+            id: "theo-clement-origen",
+            kind: "reception",
+            note: "Edited the Church Fathers and prized Origen's reading of scripture, often above Augustine's.",
+          },
         ],
       },
       {
@@ -831,6 +1049,11 @@
         summary:
           "Replies to Tetzel's indulgence sales and late-medieval theology of earning grace. Returning to Paul and Augustine, Luther proclaims that sinners are declared righteous solely by trusting Christ's promise (sola fide, sola gratia), tested by Scripture alone (sola scriptura).",
         repliesTo: [
+          {
+            id: "theo-bernard",
+            kind: "reception",
+            note: "Often quotes Bernard with praise, above all on trusting that Christ died for me.",
+          },
           {
             id: "theo-erasmus",
             note: "Uses Erasmus's Greek New Testament ('metanoeite' = repent) to ignite the 95 Theses.",
@@ -848,6 +1071,10 @@
             id: "theo-augustine-pelagius",
             note: "Revives Augustinian monergistic grace against late-medieval semi-Pelagian merit.",
             cross: true,
+          },
+          {
+            id: "theo-lombard",
+            note: "Began, as every theologian did, by lecturing on Lombard's Sentences, then turned against the school theology built on them.",
           },
         ],
       },
@@ -870,6 +1097,15 @@
             id: "theo-luther",
             note: "Luther calls Bondage of the Will the centerpiece of his theology against synergistic free will.",
           },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Luther claims Augustine's teaching on grace as his own; Erasmus tries to avoid both Pelagius and strict necessity.",
+          },
+          {
+            id: "theo-clement-origen",
+            kind: "borrowing",
+            note: "Erasmus leans on Origen to explain how God could harden Pharaoh's heart and leave him free.",
+          },
         ],
       },
       {
@@ -886,6 +1122,11 @@
           {
             id: "theo-luther",
             note: "Rejects Luther's real bodily presence in the Eucharist in favor of spiritual memorialism.",
+          },
+          {
+            id: "theo-erasmus",
+            kind: "inheritance",
+            note: "Learned from Erasmus's Greek New Testament and his stress on the spirit over outward things.",
           },
         ],
       },
@@ -908,6 +1149,11 @@
             id: "theo-luther",
             note: "Critiques Luther's retention of state-church Christendom and coercive magistracy.",
           },
+          {
+            id: "theo-augustine-donatists",
+            kind: "parallel",
+            note: "Opponents compared their demand for a pure, separate church with the Donatists.",
+          },
         ],
       },
       {
@@ -922,6 +1168,11 @@
           "Organizes second-generation Protestant theology with unmatched clarity. Centers every doctrine—creation, providence, election, the spiritual presence in the Eucharist, and church discipline—on the absolute majesty and sovereignty of God.",
         repliesTo: [
           {
+            id: "theo-bernard",
+            kind: "reception",
+            note: "Quotes Bernard often in the Institutes, on grace and the bound will.",
+          },
+          {
             id: "theo-luther",
             note: "Systematizes Lutheran justification while reshaping ecclesiology and Eucharistic theology.",
           },
@@ -933,6 +1184,15 @@
             id: "theo-augustine-pelagius",
             note: "Pushes Augustinian election into explicit double predestination.",
             cross: true,
+          },
+          {
+            id: "theo-anselm",
+            kind: "development",
+            note: "Turns Anselm's payment of honour into punishment: Christ bears the sentence sinners deserved.",
+          },
+          {
+            id: "theo-anabaptists",
+            note: "Defends infant baptism and civil government against them; the first Institutes set out to show that not all reformers were rebels.",
           },
         ],
       },
@@ -960,6 +1220,19 @@
             note: "Reaffirms Thomistic theology of grace perfecting nature and sacramental causality.",
             cross: true,
           },
+          {
+            id: "theo-zwingli",
+            note: "Condemns the view that Christ is in the sacrament only as in a sign.",
+          },
+          {
+            id: "theo-lombard",
+            kind: "development",
+            note: "Makes binding the list of seven sacraments that Lombard's Sentences had made standard.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Repeats Augustine's rule that no one turns to God without grace, while insisting the will consents.",
+          },
         ],
       },
       {
@@ -976,6 +1249,11 @@
           {
             id: "theo-trent",
             note: "Translates Tridentine Catholic reform into missionary action and Carmelite mystical renewal.",
+          },
+          {
+            id: "theo-pseudo-dionysius",
+            kind: "borrowing",
+            note: "John of the Cross calls contemplation a 'ray of darkness', a phrase from Dionysius.",
           },
         ],
       },
@@ -999,6 +1277,10 @@
             note: "Retrieves Thomistic natural law and reason inside the Church of England.",
             cross: true,
           },
+          {
+            id: "theo-chalcedon",
+            note: "Book V sets out the union of two natures in Christ as the ground of the sacraments.",
+          },
         ],
       },
       {
@@ -1015,6 +1297,10 @@
           {
             id: "theo-calvin",
             note: "Challenges unconditional double predestination and irresistible grace to preserve human responsibility.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Denied his opponents' charge of Pelagianism: he held that no one can believe without grace.",
           },
         ],
       },
@@ -1037,6 +1323,10 @@
             id: "theo-calvin",
             note: "Formalizes Calvinist soteriology into confessional Reformed orthodoxy.",
           },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Puts Augustine's teaching on grace and election into articles, and calls the other side's view Pelagian.",
+          },
         ],
       },
       {
@@ -1053,6 +1343,10 @@
         repliesToExternal: ["Luis de Molina (Jesuit casuistry)"],
         repliesTo: [
           {
+            id: "theo-pelagius",
+            note: "The Jansenists accused the Jesuits of bringing Pelagius back.",
+          },
+          {
             id: "theo-catholic-renewal",
             note: "Critiques Jesuit moral accommodation and Molinist free will from Port-Royal Augustinianism.",
           },
@@ -1060,6 +1354,10 @@
             id: "theo-augustine-pelagius",
             note: "Reasserts uncompromising Augustinian efficacious grace inside the Catholic Church.",
             cross: true,
+          },
+          {
+            id: "theo-calvin",
+            note: "Opponents called the Jansenists Calvinists in disguise; Pascal's letters set out to show the difference.",
           },
         ],
       },
@@ -1086,6 +1384,11 @@
             note: "Wesley explicitly adopts Arminian universal grace and free response against Calvinist determinism.",
             cross: false,
           },
+          {
+            id: "theo-edwards",
+            kind: "reception",
+            note: "Wesley was moved by Edwards's account of the Northampton revival and published abridged editions of his works, trimming the Calvinism.",
+          },
         ],
       },
       {
@@ -1108,6 +1411,7 @@
             id: "theo-dort",
             note: "Combines Reformed predestination with vibrant Great Awakening experiential piety.",
           },
+          { id: "theo-calvin", kind: "development", note: "Defends Calvinist teaching on sin and grace with the tools of the new philosophy, though he denied depending on Calvin." },
         ],
       },
       {
@@ -1132,6 +1436,10 @@
             note: "Rejects ecclesiastical authority and supernatural revelation in favor of autonomous reason.",
             cross: true,
           },
+          {
+            id: "theo-pietism-wesley",
+            note: "Kant was brought up among Pietists; he keeps their moral seriousness and drops the emotion and the prayer meetings.",
+          },
         ],
       },
 
@@ -1152,6 +1460,11 @@
             id: "theo-enlightenment",
             note: "Rescues religion from Kantian moralism and Deist rationalism by grounding it in feeling.",
             cross: false,
+          },
+          {
+            id: "theo-pietism-wesley",
+            kind: "inheritance",
+            note: "Schooled by the Moravian Brethren, he later called himself a Moravian 'of a higher order'.",
           },
         ],
       },
@@ -1174,6 +1487,10 @@
           {
             id: "theo-enlightenment",
             note: "Advances historical-critical skepticism past Deist fraud theories into Hegelian myth.",
+          },
+          {
+            id: "theo-gospels",
+            note: "Works through the Gospel stories one by one, asking which are history and which are myth.",
           },
         ],
       },
@@ -1220,6 +1537,14 @@
             id: "theo-enlightenment",
             note: "Defends dogmatic authority and the 'illative sense' against secular liberal skepticism.",
           },
+          {
+            id: "theo-nicaea",
+            note: "His study of the fourth century, when bishops wavered and the faith held, taught him how doctrine is tested over time.",
+          },
+          {
+            id: "theo-trent",
+            note: "Asks how teachings defined as late as Trent can be the same faith as that of the early church.",
+          },
         ],
       },
       {
@@ -1241,6 +1566,41 @@
             id: "theo-aquinas",
             note: "Leo XIII's Aeterni Patris elevates Aquinas as the official antidote to modern errors.",
             cross: false,
+          },
+          {
+            id: "theo-trent",
+            kind: "development",
+            note: "The next general council after Trent, three centuries later; it opens by recalling Trent's work.",
+          },
+          {
+            id: "theo-great-schism",
+            note: "Defines as dogma the papal authority over the whole church that the East had refused.",
+          },
+        ],
+      },
+      {
+        id: "theo-kuyper",
+        title: "Lectures on Calvinism (Stone Lectures)",
+        author: "Abraham Kuyper",
+        year: "1898",
+        era: "modern-19c",
+        tradition: "protestant",
+        tagline: "Calvinism is a view of all of life: church, state, family and science each answer to God in their own sphere.",
+        summary:
+          "Pastor, newspaper editor, founder of the Free University of Amsterdam and later prime minister of the Netherlands, Kuyper told his Princeton audience that Christian faith shapes politics, science and art as well as worship. God rules every sphere of life directly, so neither state nor church may swallow the others, and 'common grace' lets believers work with everyone. The idea shaped Dutch society; some South African theologians later misused it to defend apartheid.",
+        repliesTo: [
+          {
+            id: "theo-calvin",
+            kind: "development",
+            note: "Expands Calvin's teaching on God's sovereignty from salvation to the whole of society.",
+          },
+          {
+            id: "theo-enlightenment",
+            note: "Sets faith against the French Revolution's claim that human reason and will are the highest authority.",
+          },
+          {
+            id: "theo-schleiermacher",
+            note: "Trained in liberal theology at Leiden, he turned against the modern theology that began with Schleiermacher.",
           },
         ],
       },
@@ -1264,6 +1624,10 @@
             id: "theo-nicaea",
             note: "Treats Nicene–Chalcedonian ontology as a temporary Hellenistic 'husk' around Jesus's simple gospel.",
             cross: true,
+          },
+          {
+            id: "theo-luther",
+            note: "Sees Luther as recovering the simple gospel, but only halfway, since he kept the old dogma.",
           },
         ],
       },
@@ -1314,6 +1678,10 @@
             id: "theo-harnack",
             note: "Rejects Loisy's critical concessions to liberal Protestant historicism.",
           },
+          {
+            id: "theo-aquinas",
+            note: "Orders that the scholastic philosophy of Aquinas be the basis of sacred studies.",
+          },
         ],
       },
 
@@ -1348,6 +1716,10 @@
           "Horrified that his liberal teachers (including Harnack) signed a 1914 manifesto backing WWI, Barth explodes liberal experience-theology. God is 'wholly other'; theology must begin from God's sovereign Word in Christ, not from human feeling or culture.",
         repliesTo: [
           {
+            id: "theo-kuyper",
+            note: "Barth, also Reformed, distrusts Kuyper's plan for Christian parties, schools and institutions.",
+          },
+          {
             id: "theo-harnack",
             note: "Breaks decisively with his teacher Harnack and cultural Protestantism after WWI.",
           },
@@ -1361,7 +1733,47 @@
             note: "Draws on Kierkegaard's 'infinite qualitative distinction' between time and eternity.",
             cross: true,
           },
+          {
+            id: "theo-paul",
+            note: "The book that made his name is a commentary on Paul's letter to the Romans.",
+          },
+          {
+            id: "theo-calvin",
+            kind: "development",
+            note: "Reworks Calvin's doctrine of election: Christ himself is both the one chosen and the one rejected.",
+          },
+          {
+            id: "theo-anselm",
+            note: "His 1931 book on Anselm shaped his method: theology is faith seeking to understand itself.",
+          },
         ],
+      },
+      {
+        id: "theo-niebuhr",
+        title: "Moral Man and Immoral Society & The Nature and Destiny of Man",
+        author: "Reinhold Niebuhr",
+        year: "1932 / 1941 – 1943",
+        era: "twentieth-century",
+        tradition: "protestant",
+        tagline: "Groups are more selfish than the people in them, so justice needs power as well as love.",
+        summary:
+          "Years as a pastor in industrial Detroit taught Niebuhr that sermons on love do not move the powerful. Reason and goodwill may change individuals, but nations, classes and races yield only to pressure. The later Gifford Lectures ground this 'Christian realism' in pride, the refusal to accept human limits. Martin Luther King read him closely, and so did Cold War diplomats.",
+        repliesTo: [
+          {
+            id: "theo-augustine-pelagius",
+            kind: "development",
+            note: "Restates original sin as pride, plainest in the self-righteousness of groups and nations.",
+          },
+          {
+            id: "theo-harnack",
+            note: "Rejects the liberal hope that Jesus's teaching of love will gradually transform society.",
+          },
+          {
+            id: "theo-barth",
+            note: "Shares Barth's attack on liberal optimism, but thinks he leaves Christians too little to say about political choices.",
+          },
+        ],
+        repliesToExternal: ["The Social Gospel of Walter Rauschenbusch"],
       },
       {
         id: "theo-barmen",
@@ -1378,6 +1790,10 @@
           {
             id: "theo-barth",
             note: "Applies Barth's sole Lordship of Christ as an immediate political-theological confession against fascism.",
+          },
+          {
+            id: "theo-luther",
+            note: "Rejects a use of Luther's two kingdoms that left the state free of any word from God.",
           },
         ],
       },
@@ -1400,6 +1816,15 @@
             id: "theo-schweitzer",
             note: "Accepts Schweitzer's finding of an apocalyptic first-century cosmos and translates it existentially.",
           },
+          {
+            id: "theo-harnack",
+            note: "Harnack threw out the husk and kept the kernel; Bultmann wants to interpret the myth, not remove it.",
+          },
+          {
+            id: "theo-kierkegaard",
+            kind: "inheritance",
+            note: "Shares the view that faith is a decision made now, not a conclusion from historical evidence.",
+          },
         ],
       },
       {
@@ -1414,6 +1839,10 @@
           "Replies to complacent churches selling 'cheap grace' (forgiveness without repentance or obedience) under Nazi tyranny. Executed by the Nazis in 1945 after joining the resistance, leaving haunting prison reflections on a 'world come of age' and 'only the suffering God can help.'",
         repliesTo: [
           {
+            id: "theo-niebuhr",
+            note: "Studied with him in New York in 1930–31, and explained to him in 1939 why he had to return to Germany.",
+          },
+          {
             id: "theo-barmen",
             note: "Lives out Barmen's anti-Nazi confession into costly resistance and martyrdom.",
           },
@@ -1425,6 +1854,15 @@
             id: "theo-luther",
             note: "Attacks distorted Lutheran 'cheap grace' to restore costly discipleship.",
             cross: true,
+          },
+          {
+            id: "theo-bultmann",
+            note: "Writes from prison that Bultmann's programme went not too far but not far enough.",
+          },
+          {
+            id: "theo-kierkegaard",
+            kind: "inheritance",
+            note: "The attack on 'cheap grace' and the call to follow Christ echo Kierkegaard on Christendom.",
           },
         ],
       },
@@ -1447,6 +1885,11 @@
             id: "theo-schleiermacher",
             note: "Revisits Schleiermacher's apologetic bridge to modern culture through existential ontology.",
             cross: true,
+          },
+          {
+            id: "theo-luther",
+            kind: "development",
+            note: "Restates justification as accepting that you are accepted, in spite of being unacceptable.",
           },
         ],
       },
@@ -1475,6 +1918,21 @@
             note: "Completes and updates Tridentine reform for global dialogue and vernacular worship.",
             cross: true,
           },
+          {
+            id: "theo-aquinas",
+            kind: "development",
+            note: "Both reread Aquinas against the textbooks: people by nature long for a God they can only receive as a gift.",
+          },
+          {
+            id: "theo-clement-origen",
+            kind: "reception",
+            note: "De Lubac's History and Spirit (1950) restored Origen as a reader of scripture.",
+          },
+          {
+            id: "theo-vatican-i",
+            kind: "development",
+            note: "Balances the earlier council's stress on the pope with the shared responsibility of all the bishops.",
+          },
         ],
       },
       {
@@ -1496,6 +1954,16 @@
             id: "theo-barth",
             note: "Engages Barth's Christocentric beauty deeply from within Catholic ressourcement.",
           },
+          {
+            id: "theo-maximus",
+            kind: "reception",
+            note: "His Cosmic Liturgy (1941) helped bring Maximus back into Western theology.",
+          },
+          {
+            id: "theo-clement-origen",
+            kind: "reception",
+            note: "Edited an anthology of Origen, and argued late in life that Christians may hope for the salvation of all.",
+          },
         ],
       },
       {
@@ -1516,6 +1984,10 @@
           {
             id: "theo-rahner-delubac",
             note: "Extends Vatican II's 'signs of the times' into solidarity with the oppressed in Latin America.",
+          },
+          {
+            id: "theo-bonhoeffer",
+            note: "Takes up Bonhoeffer's view from below, but asks about those treated as non-persons, not about modern unbelievers.",
           },
         ],
       },
@@ -1569,6 +2041,15 @@
             id: "theo-balthasar",
             note: "Allied with Balthasar (co-founding Communio) in defending objective Christological orthodoxy.",
           },
+          {
+            id: "theo-bonaventure",
+            kind: "inheritance",
+            note: "His second thesis was on Bonaventure's theology of history, and how he answered hopes for a new age within history.",
+          },
+          {
+            id: "theo-rahner-delubac",
+            note: "An adviser at the council alongside Rahner and de Lubac, he later parted from Rahner's circle over how to read it.",
+          },
         ],
       },
       {
@@ -1599,6 +2080,7 @@
             note: "Acknowledges Kitamori Kazō's earlier 1946 breakthrough on the 'pain of God'.",
             cross: true,
           },
+          { id: "theo-luther", kind: "development", note: "The Crucified God takes its starting point from Luther's theology of the cross." },
         ],
       },
       {
@@ -1681,9 +2163,18 @@
         summary:
           "Writing after the Detroit riot and the assassination of Martin Luther King, Cone argued that the gospel of Jesus is a gospel of liberation and that Black Power was its expression in America; God is known in the struggle of the oppressed, so in America God is Black. Drawing on Barth, Tillich and Malcolm X as well as King, he founded Black liberation theology. His later The Cross and the Lynching Tree (2011) set the crucifixion beside lynching.",
         repliesTo: [
+          {
+            id: "theo-niebuhr",
+            note: "Criticizes Niebuhr for writing deeply about sin and the cross while saying little about lynching.",
+          },
           { id: "theo-barth", note: "Uses Barth's theology of revelation against white American Christianity." },
           { id: "theo-bonhoeffer", note: "Takes up Bonhoeffer's view of Christ among the oppressed." },
           { id: "theo-tillich", note: "Draws on Tillich's correlation of theology with the situation." },
+          {
+            id: "theo-moltmann",
+            kind: "borrowing",
+            note: "His second book draws on Moltmann's theology of hope to deny that heaven should make people accept injustice.",
+          },
         ],
         repliesToExternal: ["Martin Luther King Jr. and Malcolm X"],
       },
@@ -1701,6 +2192,15 @@
           { id: "theo-luther", note: "Challenges the Lutheran reading of Paul against Jewish 'works righteousness'." },
           { id: "theo-paul", note: "Rereads Paul's letters in their Jewish context." },
           { id: "theo-bultmann", note: "Rejects Bultmann's existential reading of Paul and his picture of Judaism." },
+          {
+            id: "theo-schweitzer",
+            kind: "development",
+            note: "Sanders follows Schweitzer in putting life 'in Christ', not justification, at the centre of Paul's thought.",
+          },
+          {
+            id: "theo-augustine-pelagius",
+            note: "Asks whether Augustine's struggle with guilt and grace was read back into Paul.",
+          },
         ],
       },
       {
@@ -1715,12 +2215,25 @@
           "Hauerwas, influenced by the Mennonite John Howard Yoder and by MacIntyre, argued that Christian ethics is not a set of principles for everyone but the life of a community formed by the story of Jesus, nonviolent and distinct from the liberal nation-state. Resident Aliens told American churches to stop trying to run society. Time named him 'America's best theologian' in 2001.",
         repliesTo: [
           {
+            id: "theo-niebuhr",
+            note: "Argues that Niebuhr made Christian ethics serve American power instead of the church.",
+          },
+          {
             id: "theo-lindbeck",
             note: "Both Yale-shaped theologians treat doctrine as the grammar of a community's life."
           },
           { id: "theo-anabaptists", note: "Revives the Anabaptist church of disciples set apart from the state, via Yoder." },
           { id: "theo-barth", note: "Learns from Barth that theology must not be governed by the world's terms." },
           { id: "theo-tillich", note: "Rejects liberal theology's correlation with culture." },
+          {
+            id: "theo-aquinas",
+            kind: "inheritance",
+            note: "Takes from Aquinas an ethics of virtues and habits in place of rules and choices.",
+          },
+          {
+            id: "theo-bonhoeffer",
+            note: "Reads Bonhoeffer as a witness to a visible church that tells the truth to power.",
+          },
         ],
         repliesToExternal: ["John Howard Yoder, The Politics of Jesus (1972), and Alasdair MacIntyre"],
       },
@@ -1738,6 +2251,7 @@
           { id: "theo-schleiermacher", note: "Rejects the 'experiential-expressive' model of religion going back to Schleiermacher." },
           { id: "theo-barth", note: "Postliberalism inherits Barth's focus on the church's own language." },
           { id: "theo-rahner-delubac", note: "Shaped by the ecumenical encounter of Vatican II." },
+          { id: "theo-nicaea", note: "Uses the creed of Nicaea as his test case: 'of one substance' works as a rule for speaking about God." },
         ],
       },
       {
@@ -1754,6 +2268,15 @@
           { id: "theo-cappadocians", note: "Bases his ontology of the person on the Cappadocians." },
           { id: "theo-palamas", note: "Stands in the Byzantine tradition of personal communion with God." },
           { id: "theo-aquinas", note: "Contrasts Eastern personalism with Western substance metaphysics." },
+          {
+            id: "theo-ignatius",
+            note: "Goes back to Ignatius for the local church gathered around its bishop in the Eucharist.",
+          },
+          {
+            id: "theo-maximus",
+            kind: "inheritance",
+            note: "Relies on Maximus to join being, freedom and love.",
+          },
         ],
       },
       {
@@ -1774,6 +2297,11 @@
           { id: "theo-augustine-donatists", note: "Revives Augustine's two cities against the secular." },
           { id: "theo-aquinas", note: "Draws on Aquinas's participatory metaphysics." },
           { id: "theo-hauerwas", note: "Shares the postliberal critique of the liberal state." },
+          {
+            id: "theo-rahner-delubac",
+            kind: "inheritance",
+            note: "Sides with de Lubac: there is no 'pure nature' on which a neutral secular world could stand.",
+          },
         ],
         repliesToExternal: ["Alasdair MacIntyre's After Virtue"],
       },
@@ -1788,8 +2316,23 @@
         summary:
           "Plantinga, with Nicholas Wolterstorff a founder of 'Reformed epistemology', argued that belief in God, like belief in other minds, can be rational without being inferred from evidence, if it is produced by faculties working properly as designed. If Christianity is true, Christian belief is probably warranted. His work, and the Society of Christian Philosophers (1978), led a revival of philosophy of religion in analytic philosophy.",
         repliesTo: [
+          {
+            id: "theo-kuyper",
+            kind: "inheritance",
+            note: "Raised in the Dutch Reformed tradition Kuyper renewed, he argues that Christian scholars may start from their own convictions.",
+          },
           { id: "theo-calvin", note: "Develops Calvin's 'sense of the divine' (sensus divinitatis) into an epistemology." },
           { id: "theo-enlightenment", note: "Rejects the Enlightenment demand that faith justify itself by evidence." },
+          {
+            id: "theo-aquinas",
+            kind: "borrowing",
+            note: "Finds in Aquinas, as in Calvin, a natural knowledge of God, and names his model after both.",
+          },
+          {
+            id: "theo-edwards",
+            kind: "borrowing",
+            note: "Uses Edwards's Religious Affections on how the heart as well as the mind comes to know God.",
+          },
         ],
       },
       {
@@ -1821,6 +2364,18 @@
           { id: "theo-rahner-delubac", note: "Applies Vatican II's openness to the world to the ecological crisis." },
           { id: "theo-gutierrez", note: "Joins the preferential option for the poor to ecology." },
           { id: "theo-ratzinger", note: "Builds on Benedict XVI's teaching on the 'ecology of man'." },
+          {
+            id: "theo-bonaventure",
+            note: "Cites Bonaventure on Francis of Assisi and on seeing the Trinity's mark in every creature.",
+          },
+          {
+            id: "theo-aquinas",
+            note: "Quotes Aquinas: God's goodness could not be shown by one creature alone, so there are many.",
+          },
+          {
+            id: "theo-zizioulas",
+            note: "Zizioulas, long active on ecology for Constantinople, spoke at the encyclical's presentation in 2015.",
+          },
         ],
       },
       {
@@ -1836,6 +2391,11 @@
         repliesTo: [
           { id: "theo-hauerwas", note: "Like Hauerwas, sees the church as a counter-culture to liberal society." },
           { id: "theo-anabaptists", note: "Takes the separatist line once associated with the Anabaptists." },
+          {
+            id: "theo-benedict-rule",
+            kind: "reception",
+            note: "Takes Benedict's communities as its model for keeping a way of life through hard times.",
+          },
         ],
         repliesToExternal: ["Alasdair MacIntyre, After Virtue (1981), and the Rule of St Benedict"],
       },

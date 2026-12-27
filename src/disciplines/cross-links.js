@@ -9776,5 +9776,573 @@
       note: "The same author moves from time travel and aliens to a collapse close to home.",
       cross: false
     },
+    {
+      from: "bib-septuagint",
+      to: "theo-justin",
+      note: "Argues from the Greek text of Isaiah that a virgin would bear a child, and accuses his Jewish partner's teachers of changing it.",
+      cross: false
+    },
+    {
+      from: "bib-septuagint",
+      to: "theo-clement-origen",
+      note: "Origen set the Greek versions beside the Hebrew in six columns, the Hexapla, to compare them.",
+      cross: false
+    },
+    {
+      from: "occ-timaeus",
+      to: "theo-justin",
+      kind: "reception",
+      note: "Justin reads the cross into Plato's account of the world soul, and says Plato borrowed it from Moses.",
+      cross: false
+    },
+    {
+      from: "occ-gnostics",
+      to: "theo-clement-origen",
+      note: "Clement claims the name 'gnostic' for the mature Christian; Origen's commentary on John answers the Valentinian Heracleon.",
+      cross: false
+    },
+    {
+      from: "anti-john-letters",
+      to: "theo-ignatius",
+      kind: "parallel",
+      note: "Both oppose people who deny that Christ came in the flesh.",
+      cross: false
+    },
+    {
+      from: "theo-tertullian",
+      to: "thd-tertullian",
+      kind: "parallel",
+      note: "The same writer who parts Athens from Jerusalem tells Christians to stay away from the theatre.",
+      cross: false
+    },
+    {
+      from: "theo-marcion",
+      to: "rel-christian-canon",
+      note: "Marcion's short list of scriptures pushed other churches to say which books they accepted.",
+      cross: false
+    },
+    {
+      from: "theo-nicaea",
+      to: "rel-christian-canon",
+      kind: "development",
+      note: "Athanasius, defender of Nicaea, later listed the 27 books of the New Testament.",
+      cross: false
+    },
+    {
+      from: "phil-plotinus",
+      to: "theo-cappadocians",
+      kind: "borrowing",
+      note: "Basil and Gregory of Nyssa adapt Plotinus on the One and the soul's ascent, while rejecting ranks within God.",
+      cross: false
+    },
+    {
+      from: "eth-ambrose",
+      to: "theo-augustine-pelagius",
+      note: "Ambrose baptized Augustine, who quotes him as an authority on sin and grace against the Pelagians.",
+      cross: false
+    },
+    {
+      from: "rel-mani",
+      to: "theo-augustine-pelagius",
+      note: "Augustine had followed the Manichees for years; Julian of Eclanum said his doctrine of inherited sin was still theirs.",
+      cross: false
+    },
+    {
+      from: "theo-augustine-donatists",
+      to: "war-augustine",
+      kind: "development",
+      note: "The Donatist conflict led Augustine to defend the use of force by rulers in a good cause.",
+      cross: false
+    },
+    {
+      from: "theo-nestorius",
+      to: "rel-xian-stele",
+      kind: "reception",
+      note: "The Church of the East, which honours Nestorius and rejected his condemnation, carried Christianity to China.",
+      cross: false
+    },
+    {
+      from: "theo-benedict-rule",
+      to: "edu-cassiodorus",
+      kind: "parallel",
+      note: "Two Italian monastic projects of the same decades: one a rule of prayer and work, the other a library and a plan of study.",
+      cross: false
+    },
+    {
+      from: "theo-benedict-rule",
+      to: "mus-gregorian-chant",
+      note: "The Rule orders the psalms for every hour of the day, the setting in which chant grew.",
+      cross: false
+    },
+    {
+      from: "theo-benedict-rule",
+      to: "edu-alcuin-carolingian",
+      kind: "reception",
+      note: "The Carolingian reforms spread the Rule and expected monasteries to keep schools.",
+      cross: false
+    },
+    {
+      from: "theo-gregory-pastoral",
+      to: "mus-gregorian-chant",
+      kind: "reception",
+      note: "The chant bears Gregory's name through a later legend that he composed it.",
+      cross: false
+    },
+    {
+      from: "theo-maximus",
+      to: "phil-eriugena",
+      kind: "borrowing",
+      note: "Eriugena translated Maximus into Latin and took from him the return of all things to God.",
+      cross: false
+    },
+    {
+      from: "phil-maimonides",
+      to: "theo-aquinas",
+      note: "Aquinas answers Maimonides on whether we can say anything positive about God.",
+      cross: false
+    },
+    {
+      from: "phil-farabi-avicenna",
+      to: "theo-aquinas",
+      kind: "borrowing",
+      note: "Aquinas takes over Avicenna's distinction between what a thing is and that it is.",
+      cross: false
+    },
+    {
+      from: "phil-averroes",
+      to: "theo-bonaventure",
+      note: "In his last years Bonaventure attacked Paris teachers who followed Averroes on a single intellect and an eternal world.",
+      cross: false
+    },
+    {
+      from: "phil-maimonides",
+      to: "theo-eckhart",
+      kind: "borrowing",
+      note: "Eckhart quotes Maimonides often, above all on why names do not fit God.",
+      cross: false
+    },
+    {
+      from: "law-gratian",
+      to: "theo-lombard",
+      kind: "borrowing",
+      note: "Both set conflicting authorities side by side and resolve them; Lombard also takes texts from Gratian.",
+      cross: false
+    },
+    {
+      from: "theo-lombard",
+      to: "phil-scotus",
+      note: "Scotus's Ordinatio is a commentary on Lombard's Sentences.",
+      cross: false
+    },
+    {
+      from: "theo-lombard",
+      to: "phil-ockham",
+      note: "Ockham too first set out his theology in lectures on the Sentences.",
+      cross: false
+    },
+    {
+      from: "anti-joachim",
+      to: "theo-bonaventure",
+      note: "As head of the Franciscans Bonaventure had to deal with friars who saw their order as the start of Joachim's age of the Spirit.",
+      cross: false
+    },
+    {
+      from: "theo-aquinas",
+      to: "lit-dante",
+      kind: "reception",
+      note: "Dante puts Aquinas among the wise in the heaven of the Sun and lets him speak for the scholars.",
+      cross: false
+    },
+    {
+      from: "theo-bonaventure",
+      to: "lit-dante",
+      kind: "reception",
+      note: "In the same heaven Bonaventure, a Franciscan, tells the life of Dominic, as Aquinas tells that of Francis.",
+      cross: false
+    },
+    {
+      from: "theo-eckhart",
+      to: "rel-cusa",
+      kind: "reception",
+      note: "Cusa owned Eckhart's Latin works, wrote notes in them and defended him.",
+      cross: false
+    },
+    {
+      from: "theo-great-schism",
+      to: "rel-cusa",
+      note: "Cusa had sailed to Constantinople in 1437 to bring the Greeks to a council of reunion; the hope of one faith in many rites grew there.",
+      cross: false
+    },
+    {
+      from: "theo-eckhart",
+      to: "phil-heidegger",
+      kind: "borrowing",
+      note: "Heidegger read Eckhart from his student days and later took over his word for letting be, Gelassenheit.",
+      cross: true
+    },
+    {
+      from: "theo-pseudo-dionysius",
+      to: "phil-ficino-pico",
+      kind: "reception",
+      note: "Ficino translated Dionysius and saw in him the summit of Platonic theology.",
+      cross: true
+    },
+    {
+      from: "theo-erasmus",
+      to: "more-utopia",
+      note: "The Praise of Folly was written in More's house, and its Latin title plays on his name; Erasmus saw Utopia into print.",
+      cross: false
+    },
+    {
+      from: "theo-luther",
+      to: "mus-bach",
+      kind: "reception",
+      note: "Bach set Luther's hymns throughout his life, and owned his collected works.",
+      cross: false
+    },
+    {
+      from: "theo-catholic-renewal",
+      to: "rel-ricci",
+      kind: "development",
+      note: "Ricci belonged to the order Ignatius founded and used its habit of adapting to people and place.",
+      cross: false
+    },
+    {
+      from: "theo-catholic-renewal",
+      to: "edu-ratio-studiorum",
+      kind: "development",
+      note: "The Jesuits turned Ignatius's ideal of ordered training into a plan for their schools.",
+      cross: false
+    },
+    {
+      from: "theo-catholic-renewal",
+      to: "art-bernini",
+      kind: "reception",
+      note: "Bernini's sculpture shows the vision Teresa describes in her Life.",
+      cross: false
+    },
+    {
+      from: "theo-trent",
+      to: "mus-palestrina",
+      note: "The council asked that the words of the Mass be clear; a later legend says this Mass saved church polyphony.",
+      cross: false
+    },
+    {
+      from: "theo-arminius",
+      to: "lit-milton",
+      kind: "parallel",
+      note: "Milton's God insists that people are free to stand or fall, close to Arminius and against strict predestination.",
+      cross: false
+    },
+    {
+      from: "theo-arminius",
+      to: "law-grotius",
+      note: "Grotius took the Arminian side, was jailed for it in 1619 and escaped in a book chest.",
+      cross: false
+    },
+    {
+      from: "theo-hooker",
+      to: "locke-two-treatises",
+      kind: "borrowing",
+      note: "Locke quotes 'the judicious Hooker' on natural equality and government by consent.",
+      cross: false
+    },
+    {
+      from: "theo-calvin",
+      to: "soc-weber",
+      note: "Weber argues that anxiety over Calvin's predestination led believers to look for signs of grace in disciplined work.",
+      cross: true
+    },
+    {
+      from: "theo-pietism-wesley",
+      to: "soc-weber",
+      note: "Weber treats Pietism and Methodism beside Calvinism, and quotes Wesley's worry that piety makes people rich.",
+      cross: true
+    },
+    {
+      from: "occ-bohme",
+      to: "theo-pietism-wesley",
+      kind: "reception",
+      note: "Many Pietists read Böhme for a religion of inner rebirth.",
+      cross: false
+    },
+    {
+      from: "theo-pietism-wesley",
+      to: "phil-kant",
+      note: "Kant went to a Pietist school and disliked its forced devotions.",
+      cross: false
+    },
+    {
+      from: "phil-locke",
+      to: "theo-edwards",
+      kind: "borrowing",
+      note: "Edwards read Locke young, and describes grace as a new 'sense' of the heart.",
+      cross: false
+    },
+    {
+      from: "bib-spinoza",
+      to: "theo-enlightenment",
+      note: "Spinoza's denial of miracles and his plain historical reading of scripture prepared the deists' attack.",
+      cross: false
+    },
+    {
+      from: "rel-hume",
+      to: "theo-enlightenment",
+      note: "Hume adds a natural history of belief, born of fear and hope, to his case against miracles.",
+      cross: false
+    },
+    {
+      from: "phil-spinoza",
+      to: "theo-schleiermacher",
+      kind: "reception",
+      note: "The Speeches praise 'the holy, rejected Spinoza' for his sense of the infinite.",
+      cross: false
+    },
+    {
+      from: "theo-edwards",
+      to: "rel-james",
+      kind: "reception",
+      note: "James quotes Edwards on conversion and shares his test: look at the fruits.",
+      cross: true
+    },
+    {
+      from: "theo-schleiermacher",
+      to: "phil-feuerbach",
+      note: "If religion is feeling, says Feuerbach, then what it reveals is human feeling itself.",
+      cross: false
+    },
+    {
+      from: "theo-schleiermacher",
+      to: "phil-gadamer",
+      note: "Gadamer argues with Schleiermacher's idea that to understand a text is to recover its author's mind.",
+      cross: true
+    },
+    {
+      from: "theo-david-strauss",
+      to: "phil-feuerbach",
+      note: "Strauss's Life of Jesus split the Hegelians and opened the way for Feuerbach's more radical criticism.",
+      cross: false
+    },
+    {
+      from: "bib-luke-acts",
+      to: "theo-pentecostalism",
+      note: "The movement takes its name and its hope from the day of Pentecost in Acts 2.",
+      cross: true
+    },
+    {
+      from: "theo-pius-x",
+      to: "acc-teilhard",
+      note: "The climate that followed Pascendi explains why Teilhard's superiors kept his religious works from print.",
+      cross: false
+    },
+    {
+      from: "phil-kierkegaard",
+      to: "theo-barth",
+      kind: "inheritance",
+      note: "Barth said that if he had a system, it was Kierkegaard's 'infinite qualitative distinction' between time and eternity.",
+      cross: false
+    },
+    {
+      from: "phil-feuerbach",
+      to: "theo-barth",
+      note: "Barth takes Feuerbach as the proof of where liberal theology leads: talk of God that is really talk of ourselves.",
+      cross: false
+    },
+    {
+      from: "rom-karamazov-active-love",
+      to: "theo-barth",
+      kind: "reception",
+      note: "Barth and his friend Thurneysen read Dostoevsky as a witness to grace in the ruins of human goodness.",
+      cross: false
+    },
+    {
+      from: "schmitt-political",
+      to: "theo-barmen",
+      kind: "parallel",
+      note: "Schmitt gave his learning to the Nazi state; Barmen denies that any state may become the total order of human life.",
+      cross: false
+    },
+    {
+      from: "phil-heidegger",
+      to: "theo-tillich",
+      kind: "borrowing",
+      note: "Tillich taught beside Heidegger at Marburg and turned the question of being into a way of speaking of God.",
+      cross: false
+    },
+    {
+      from: "phil-heidegger",
+      to: "theo-rahner-delubac",
+      kind: "borrowing",
+      note: "Rahner attended Heidegger's seminars and begins theology from the human being who asks about being.",
+      cross: false
+    },
+    {
+      from: "theo-rahner-delubac",
+      to: "rel-nostra-aetate",
+      kind: "development",
+      note: "The council's openness to the modern world produced its declaration on other religions.",
+      cross: false
+    },
+    {
+      from: "edu-freire-oppressed",
+      to: "theo-gutierrez",
+      kind: "borrowing",
+      note: "Gutiérrez takes Freire's idea of conscientization: the poor come to read, and change, their own situation.",
+      cross: false
+    },
+    {
+      from: "theo-gutierrez",
+      to: "world-dussel",
+      kind: "parallel",
+      note: "Dussel's philosophy grew up in the same Latin American movement and starts, as it does, from the excluded.",
+      cross: false
+    },
+    {
+      from: "soc-dubois",
+      to: "theo-cone",
+      kind: "inheritance",
+      note: "Du Bois's pages on the Black church and the spirituals stand behind Cone's claim that Black religion is a theology.",
+      cross: false
+    },
+    {
+      from: "thd-talchum",
+      to: "theo-minjung",
+      kind: "reception",
+      note: "Minjung theologians saw in the mask dance the people's own way of laughing at power and working through han.",
+      cross: true
+    },
+    {
+      from: "anti-joachim",
+      to: "theo-moltmann",
+      kind: "reception",
+      note: "Moltmann returns to Joachim's history in three ages, as a history of growing freedom, in his later work on the Trinity.",
+      cross: true
+    },
+    {
+      from: "rel-nag-hammadi",
+      to: "theo-new-perspective",
+      note: "Sanders used the Dead Sea Scrolls as evidence that Jews of the time trusted in grace.",
+      cross: false
+    },
+    {
+      from: "ling-wittgenstein-investigations",
+      to: "theo-lindbeck",
+      kind: "borrowing",
+      note: "Lindbeck's 'grammar' of faith comes from Wittgenstein: meaning lies in use within a form of life.",
+      cross: false
+    },
+    {
+      from: "soc-geertz",
+      to: "theo-lindbeck",
+      kind: "borrowing",
+      note: "Lindbeck borrows Geertz's account of religion as a cultural system.",
+      cross: false
+    },
+    {
+      from: "macintyre-after-virtue",
+      to: "theo-hauerwas",
+      kind: "borrowing",
+      note: "Shares MacIntyre's view that virtues need a community with a story, and finds that community in the church.",
+      cross: false
+    },
+    {
+      from: "macintyre-after-virtue",
+      to: "theo-milbank",
+      note: "Milbank agrees with MacIntyre against liberalism, but says only Christian theology, not a general idea of virtue, can answer it.",
+      cross: false
+    },
+    {
+      from: "macintyre-after-virtue",
+      to: "theo-benedict-option",
+      kind: "borrowing",
+      note: "The title comes from the book's last line, which waits for 'another, doubtless very different, St Benedict'.",
+      cross: false
+    },
+    {
+      from: "augustine-city-of-god",
+      to: "theo-milbank",
+      kind: "inheritance",
+      note: "Milbank reads modern politics through Augustine's contrast of a city of peace and a city of domination.",
+      cross: true
+    },
+    {
+      from: "theo-anselm",
+      to: "anti-girard",
+      note: "Girard rejects readings of the cross as a payment God demands: it exposes human violence instead.",
+      cross: true
+    },
+    {
+      from: "theo-paul",
+      to: "anti-agamben",
+      note: "Agamben's The Time That Remains is a commentary on the opening words of Romans.",
+      cross: true
+    },
+    {
+      from: "war-nitobe",
+      to: "theo-uchimura",
+      kind: "parallel",
+      note: "Classmates at Sapporo, both looked for a Christianity rooted in Japanese ethics; Uchimura wrote of Christianity grafted onto bushido.",
+      cross: false
+    },
+    {
+      from: "afr-mbiti",
+      to: "theo-global-south",
+      note: "Mbiti argued that African religion had prepared the way for the gospel, part of the shift Jenkins describes.",
+      cross: false
+    },
+    {
+      from: "rel-mani",
+      to: "theo-pelagius",
+      note: "Pelagius fought the Manichees' view that evil is part of our nature, and his followers said Augustine had kept it.",
+      cross: false
+    },
+    {
+      from: "theo-bernard",
+      to: "war-bernard",
+      kind: "parallel",
+      note: "The preacher of love also wrote in praise of the Knights Templar.",
+      cross: false
+    },
+    {
+      from: "theo-bernard",
+      to: "lit-dante",
+      kind: "reception",
+      note: "Bernard is Dante's last guide, and prays for him before the final vision of God.",
+      cross: false
+    },
+    {
+      from: "theo-julian",
+      to: "gen-pizan",
+      kind: "parallel",
+      note: "Two women writing with authority around 1400, one from visions, the other from history and argument.",
+      cross: false
+    },
+    {
+      from: "burke-reflections",
+      to: "theo-kuyper",
+      kind: "parallel",
+      note: "Kuyper's Anti-Revolutionary Party shared Burke's fear of rebuilding society on abstract reason.",
+      cross: false
+    },
+    {
+      from: "phil-pragmatism",
+      to: "theo-niebuhr",
+      note: "Niebuhr opens Moral Man against Dewey's trust that intelligence and education can solve social conflict.",
+      cross: false
+    },
+    {
+      from: "augustine-city-of-god",
+      to: "theo-niebuhr",
+      kind: "inheritance",
+      note: "Niebuhr calls Augustine the first great realist in Western history.",
+      cross: true
+    },
+    {
+      from: "theo-niebuhr",
+      to: "morgenthau-politics-nations",
+      kind: "reception",
+      note: "Morgenthau learned from Niebuhr to see the struggle for power as rooted in human nature.",
+      cross: false
+    },
   ];
 })();

@@ -18,16 +18,6 @@
       after: ["world-dai-zhen"],
     },
     {
-      id: "christ-one-or-two", topic: "The person of Christ", question: "How can Christ be both God and human?", when: "318–451",
-      sides: [
-        side("Arius", "The Son was made by the Father before time, so is not equal to him.", ["theo-arius"]),
-        side("Nicaea and Ephesus", "The Son is of one being with the Father, and the child Mary bore is that same Son.", ["theo-nicaea", "theo-ephesus"]),
-        side("Nestorius", "The divine and the human in Christ must be kept distinct when we speak of his birth and death.", ["theo-nestorius"]),
-        side("Eutyches", "After the union there is only one nature.", ["theo-eutyches"]),
-      ],
-      after: ["theo-chalcedon"],
-    },
-    {
       id: "philosophers-ghazali", topic: "Reason and revelation", question: "Can philosophy prove what faith teaches?", when: "11th–12th c.",
       sides: [
         side("Avicenna", "Demonstration can establish God, the soul and the order of the world.", ["phil-farabi-avicenna"]),
@@ -35,15 +25,6 @@
         side("Averroes", "Truth does not oppose truth; al-Ghazali's attack misreads Aristotle.", ["phil-averroes"]),
       ],
       after: ["phil-maimonides", "theo-aquinas"],
-    },
-    {
-      id: "free-will-luther", topic: "Free will and grace", question: "Can the human will turn to God by itself?", when: "1524–1619",
-      sides: [
-        side("Erasmus", "Scripture's commands make little sense unless people have some freedom to respond.", ["theo-erasmus-luther"]),
-        side("Luther and Calvin", "The fallen will is bound; salvation is God's work and choice alone.", ["theo-erasmus-luther", "theo-calvin"]),
-        side("Arminius", "Grace comes first, but people can resist it.", ["theo-arminius"]),
-      ],
-      after: ["theo-dort", "theo-jansenius-pascal", "theo-edwards"],
     },
     {
       id: "source-of-authority", topic: "Political authority", question: "Why should anyone obey a government?", when: "1651–1762",
@@ -194,6 +175,174 @@
         side("Simon", "Scarcity raises prices, prices call forth substitutes, and more people mean more inventors.", ["eco-simon"]),
       ],
       after: ["econ-ricardo", "bio-darwin-wallace", "econ-climate"],
+    },
+    {
+      id: "old-testament-god", group: "Christian theology", topic: "The two Testaments", question: "Is the God of the Old Testament the Father of Jesus?", when: "c. 144–180",
+      sides: [
+        side("Marcion", "No. The stern judge of the Hebrew scriptures is a different god from the merciful Father Jesus revealed, so the church should drop those books.", ["theo-marcion"]),
+        side("Irenaeus", "Yes. One good God made the world and redeemed it, and Christ takes up and heals the whole human story from Adam on.", ["theo-irenaeus"]),
+      ],
+      after: ["rel-christian-canon"],
+    },
+    {
+      id: "athens-and-jerusalem", group: "Christian theology", topic: "Faith and philosophy", question: "What has Athens to do with Jerusalem?", when: "c. 155–1274",
+      sides: [
+        side("Tertullian", "Nothing. Philosophy breeds heresy, and those who have the gospel need no further theory.", ["theo-tertullian"]),
+        side("Justin, Clement and Origen", "A great deal. The same Word that became flesh had sown seeds of truth among the Greeks, and philosophy prepared them for Christ.", ["theo-justin", "theo-clement-origen"]),
+        side("Aquinas", "They cannot truly conflict. Reason reaches some truths by itself, and grace perfects nature instead of destroying it.", ["theo-aquinas"]),
+      ],
+      after: ["theo-barth", "theo-milbank"],
+    },
+    {
+      id: "christ-one-or-two", group: "Christian theology", topic: "The person of Christ", question: "How can Christ be both God and human?", when: "318–451",
+      sides: [
+        side("Arius", "The Son was made by the Father before time, so is not equal to him.", ["theo-arius"]),
+        side("Nicaea and Ephesus", "The Son is of one being with the Father, and the child Mary bore is that same Son.", ["theo-nicaea", "theo-ephesus"]),
+        side("Nestorius", "The divine and the human in Christ must be kept distinct when we speak of his birth and death.", ["theo-nestorius"]),
+        side("Eutyches", "After the union there is only one nature.", ["theo-eutyches"]),
+      ],
+      after: ["theo-chalcedon"],
+    },
+    {
+      id: "grace-pelagius", group: "Christian theology", topic: "Sin and grace", question: "Are we born free to be good?", when: "c. 405–430",
+      sides: [
+        side("Pelagius", "Yes. God would not command the impossible. Adam set a bad example, but each person can choose.", ["theo-pelagius"]),
+        side("Augustine", "No. We are born with a wounded will, and need God’s grace even to want the good.", ["theo-augustine-pelagius"]),
+      ],
+      after: ["theo-bernard", "theo-erasmus-luther", "theo-jansenius-pascal"],
+    },
+    {
+      id: "who-leads-the-church", group: "Christian theology", topic: "Church authority", question: "Who has the last word in the church?", when: "1054–1870",
+      sides: [
+        side("Rome", "The bishop of Rome, as Peter’s successor, has authority over the whole church.", ["theo-great-schism", "theo-vatican-i"]),
+        side("The Christian East", "Rome may have the first place in honour, but bishops decide together in council, and no one of them may change the creed alone.", ["theo-great-schism"]),
+        side("Wycliffe and Hus", "Christ alone is head of the church. A pope who does not follow him has no claim to be obeyed.", ["theo-wycliffe-hus", "anti-wycliffe-hus"]),
+      ],
+      after: ["anti-luther", "anti-ribera-bellarmine", "theo-zizioulas"],
+    },
+    {
+      id: "can-god-be-proved", group: "Christian theology", topic: "Proofs of God", question: "Can God’s existence be proved?", when: "1078–2000",
+      sides: [
+        side("Anselm", "Yes, from the idea alone: that than which nothing greater can be thought must exist in reality too.", ["phil-anselm"]),
+        side("Aquinas", "Yes, but only by starting from the world: motion, causes and order point to a first source.", ["phil-aquinas"]),
+        side("Hume and Kant", "No. Such arguments go beyond what experience can support, though Kant kept God as a matter of moral faith.", ["theo-enlightenment"]),
+        side("Plantinga", "Proof is not needed. Belief in God can be reasonable without resting on an argument.", ["theo-plantinga"]),
+      ],
+      after: ["phil-kierkegaard", "phil-feuerbach"],
+    },
+    {
+      id: "why-the-cross", group: "Christian theology", topic: "The atonement", question: "Why did Christ die?", when: "1098–1972",
+      sides: [
+        side("Anselm", "Sin robbed God of the honour due to him. Only one who was both God and human could make it good.", ["theo-anselm"]),
+        side("Abelard", "To show how far God’s love goes, and so to wake love in us.", ["theo-abelard"]),
+        side("Calvin", "He took the place of sinners and bore the judgement they deserved.", ["theo-calvin"]),
+        side("Moltmann", "God was there in the suffering itself, on the side of the godforsaken.", ["theo-moltmann"]),
+      ],
+      after: ["theo-kitamori", "theo-cone", "anti-girard"],
+    },
+    {
+      id: "love-or-reason", group: "Christian theology", topic: "Faith and the schools", question: "Do we know God by argument or by love?", when: "c. 1120–1274",
+      sides: [
+        side("Abelard", "Begin by questioning. Setting authorities against each other and reasoning them through leads to truth.", ["theo-abelard"]),
+        side("Bernard", "God is known by loving him. Reason that pries into mysteries turns faith into opinion.", ["theo-bernard"]),
+        side("Aquinas", "Theology can be an ordered science, while faith holds what reason cannot reach.", ["theo-aquinas"]),
+      ],
+      after: ["theo-bonaventure", "theo-eckhart", "theo-julian"],
+    },
+    {
+      id: "free-will-luther", group: "Christian theology", topic: "Free will and grace", question: "Can the human will turn to God by itself?", when: "1524–1619",
+      sides: [
+        side("Erasmus", "Scripture's commands make little sense unless people have some freedom to respond.", ["theo-erasmus-luther"]),
+        side("Luther and Calvin", "The fallen will is bound; salvation is God's work and choice alone.", ["theo-erasmus-luther", "theo-calvin"]),
+        side("Arminius", "Grace comes first, but people can resist it.", ["theo-arminius"]),
+      ],
+      after: ["theo-dort", "theo-jansenius-pascal", "theo-edwards"],
+    },
+    {
+      id: "faith-or-works", group: "Christian theology", topic: "Justification", question: "How is a sinner put right with God?", when: "1517–today",
+      sides: [
+        side("Luther", "By trusting Christ’s promise alone. God counts sinners righteous for his sake; good works follow but earn nothing.", ["theo-luther"]),
+        side("The Council of Trent", "Grace comes first, but it truly changes people, who cooperate with it. Faith must be alive in love and good works.", ["theo-trent"]),
+        side("Sanders, Dunn and Wright", "The dispute misreads Paul. His quarrel was over whether Gentiles must keep the Jewish law, not over earning salvation.", ["theo-new-perspective"]),
+      ],
+      after: ["theo-pietism-wesley", "theo-bonhoeffer"],
+    },
+    {
+      id: "this-is-my-body", group: "Christian theology", topic: "The Lord’s Supper", question: "What happens to the bread and wine?", when: "1274–1563",
+      sides: [
+        side("Aquinas and Trent", "Their substance becomes the body and blood of Christ; only the appearances of bread and wine remain.", ["theo-aquinas", "theo-trent"]),
+        side("Luther", "Christ’s body is truly present with the bread, because he said so. No theory of changed substance is needed.", ["theo-zwingli"]),
+        side("Zwingli", "“This is” means “this signifies”. The meal remembers Christ and binds the community together.", ["theo-zwingli"]),
+        side("Calvin", "The bread stays bread, yet through the Spirit believers are truly fed by Christ.", ["theo-calvin"]),
+      ],
+      after: ["theo-hooker"],
+    },
+    {
+      id: "scripture-and-tradition", group: "Christian theology", topic: "Scripture and tradition", question: "Is the Bible enough?", when: "1378–1845",
+      sides: [
+        side("Wycliffe and Luther", "Scripture is the highest authority. Popes and councils can err and must be tested by it.", ["theo-wycliffe-hus", "theo-luther"]),
+        side("The Council of Trent", "The gospel comes to us in Scripture and in the traditions handed down from the apostles, and the church judges its true meaning.", ["theo-trent"]),
+        side("Hooker", "Scripture holds all that is needed for salvation. For the rest, reason and the church’s long experience are good guides.", ["theo-hooker"]),
+        side("Newman", "Doctrine grows as a living idea does, so later teaching can be faithful without being spelled out at the start.", ["theo-newman"]),
+      ],
+      after: ["theo-pius-x", "theo-lindbeck"],
+    },
+    {
+      id: "church-and-world", group: "Christian theology", topic: "Church and world", question: "Should the church stand apart from the world?", when: "1527–today",
+      sides: [
+        side("The Anabaptists", "Yes. The church is a gathering of baptized believers who do not take up the sword or serve the state’s violence.", ["theo-anabaptists"]),
+        side("Vatican II", "No. God’s grace is at work beyond the church’s walls, so it should be in open conversation with the modern world.", ["theo-rahner-delubac"]),
+        side("Kuyper", "No. All of life belongs to Christ, so Christians should work in politics, schools and science, while church and state each keep to their own sphere.", ["theo-kuyper"]),
+        side("Hauerwas and Dreher", "The church serves the world best by being different from it. Its first task is to form a people of its own.", ["theo-hauerwas", "theo-benedict-option"]),
+      ],
+      after: ["theo-niebuhr", "theo-barmen", "theo-milbank"],
+    },
+    {
+      id: "who-is-saved", group: "Christian theology", topic: "Who is saved", question: "Will everyone be saved in the end?", when: "c. 230–1965",
+      sides: [
+        side("Origen", "We may hope so. In the end God could restore every soul.", ["theo-clement-origen"]),
+        side("Augustine and Calvin", "No. All deserve judgement, and God in his mercy saves those he has chosen.", ["theo-augustine-pelagius", "theo-calvin"]),
+        side("Arminius", "Christ died for all, but only those who believe receive what he won.", ["theo-arminius"]),
+        side("Rahner", "Christ saves, but his grace can reach people who have never known his name.", ["theo-rahner-delubac"]),
+      ],
+      after: ["theo-julian", "rel-nostra-aetate", "theo-balthasar"],
+    },
+    {
+      id: "jesus-of-history", group: "Christian theology", topic: "The historical Jesus", question: "Can historians find the real Jesus?", when: "1835–1907",
+      sides: [
+        side("Strauss", "Hardly in the Gospel stories as told: much of them is myth, shaped by the first Christians’ hopes.", ["bib-strauss"]),
+        side("Harnack", "Yes. Under the later dogma lies a simple message: God as Father, the worth of each soul, and love.", ["theo-harnack"]),
+        side("Schweitzer", "Yes, but he is a stranger: a prophet who expected the end of the world, not the teacher modern scholars wanted.", ["bib-schweitzer"]),
+        side("Pius X", "The question is badly put. To set a Jesus of history against the Christ of faith is already to give up the faith.", ["theo-pius-x"]),
+      ],
+      after: ["theo-bultmann"],
+    },
+    {
+      id: "where-theology-begins", group: "Christian theology", topic: "Liberal theology", question: "Should theology start from us or from God?", when: "1799–1963",
+      sides: [
+        side("Schleiermacher", "From within: religion begins in the feeling that we depend entirely on something beyond us.", ["theo-schleiermacher"]),
+        side("Barth", "From God. We know him only because he speaks to us in Christ; start with ourselves and we end up hearing only ourselves.", ["theo-barth"]),
+        side("Tillich", "From both together: our lives raise the questions, and the Christian message answers them.", ["theo-tillich"]),
+      ],
+      after: ["theo-bultmann", "theo-barmen", "theo-balthasar"],
+    },
+    {
+      id: "does-god-suffer", group: "Christian theology", topic: "The suffering of God", question: "Can God suffer?", when: "451–1972",
+      sides: [
+        side("Chalcedon and Aquinas", "Not as God. Christ suffered in his human nature, while the divine nature cannot be hurt or changed.", ["theo-chalcedon", "theo-aquinas"]),
+        side("Kitamori", "Yes. God’s love for those who reject him is itself a kind of pain.", ["theo-kitamori"]),
+        side("Moltmann", "Yes. A God who could not suffer could not love; at the cross the Son dies and the Father grieves.", ["theo-moltmann"]),
+      ],
+      after: ["theo-endo"],
+    },
+    {
+      id: "liberation-theology", group: "Christian theology", topic: "Liberation theology", question: "Is the gospel about freeing the poor?", when: "1969–1984",
+      sides: [
+        side("Gutiérrez", "Yes. Salvation includes freedom from unjust structures, and God takes the side of the poor first.", ["theo-gutierrez"]),
+        side("Cone and the minjung theologians", "Yes, and God is met in the struggle of the oppressed: Black Americans, or the crowds and workers of Korea.", ["theo-cone", "theo-minjung"]),
+        side("Ratzinger", "Care for the poor belongs to the gospel, but sin lies deeper than any system, and Marxist class struggle distorts the faith.", ["theo-ratzinger"]),
+      ],
+      after: ["theo-laudato-si", "theo-global-south"],
     },
     {
       id: "minimal-state-or-none", group: "Libertarianism", topic: "State or no state", question: "Does liberty need a state at all?", when: "1849–today",
