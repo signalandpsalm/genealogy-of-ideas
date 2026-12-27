@@ -4,7 +4,7 @@
   --surface-muted: #f2efe7;
   --ink: #1c1917;
   --ink-muted: #57534e;
-  --ink-subtle: #78716c;
+  --ink-subtle: #645e59;
   --border: #e5e0d5;
   --border-strong: #d4cdc0;
 
@@ -50,7 +50,7 @@ html[data-theme="dark"] {
   --surface-muted: #27241f;
   --ink: #ece8e1;
   --ink-muted: #b9b2a8;
-  --ink-subtle: #8f877c;
+  --ink-subtle: #a39b90;
   --border: #2f2b26;
   --border-strong: #403a33;
 
@@ -931,10 +931,6 @@ body {
   box-shadow: 0 0 0 2px var(--core), var(--shadow-md);
 }
 
-.book-card.is-dimmed {
-  opacity: 0.24;
-}
-
 .book-card.is-filter-hidden {
   opacity: 0.14;
   filter: grayscale(0.6);
@@ -985,10 +981,6 @@ body {
   stroke: var(--core);
   stroke-width: 2.4;
   opacity: 1 !important;
-}
-
-.edge--dimmed {
-  opacity: 0.11 !important;
 }
 
 /* A link type switched off in the View menu: stays hidden even while dimmed */
@@ -1778,7 +1770,7 @@ body {
 
 .index-controls {
   display: grid;
-  grid-template-columns: minmax(200px, 1.8fr) repeat(3, minmax(120px, 1fr));
+  grid-template-columns: minmax(200px, 1.6fr) repeat(3, minmax(130px, 1fr));
   gap: 8px;
   padding: 12px 20px;
   border-bottom: 1px solid var(--border);
@@ -2048,14 +2040,6 @@ body {
   }
 }
 
-/* On short screens (most laptops) the wrapped header can take a third of the
-   window, so let it scroll away with the page instead of staying pinned. */
-@media (max-height: 820px) {
-  .topbar {
-    position: static;
-  }
-}
-
 @media (max-width: 480px) {
   .topbar-right {
     width: 100%;
@@ -2113,48 +2097,8 @@ body {
   }
 }
 
-/* Dark mode: follows the operating-system setting unless manually set to light */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --bg: #141210;
-    --surface: #1d1b18;
-    --surface-muted: #27241f;
-    --ink: #ece8e1;
-    --ink-muted: #b9b2a8;
-    --ink-subtle: #8f877c;
-    --border: #2f2b26;
-    --border-strong: #403a33;
-
-    --accent-primary: #7ea6ff;
-    --accent-secondary: #2dd4bf;
-
-    --ancestor: #f59e0b;
-    --descendant: #2dd4bf;
-    --core: #a78bfa;
-
-    --read-bg: #14532d;
-    --read-ink: #bbf7d0;
-    --reading-bg: #451a03;
-    --reading-ink: #fde68a;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.6);
-
-    --edge: #5f574d;
-    --edge-cross: #4f483f;
-    --bridge: #a78bfa;
-    --topbar-bg: rgba(20, 18, 16, 0.94);
-    --hint-bg: rgba(29, 27, 24, 0.94);
-    --on-ink: #141210;
-    --ancestor-bg: #2a200f;
-    --descendant-bg: #0e2623;
-    --path: #f472b6;
-    --path-bg: #2d1322;
-  }
-
+/* Dark mode: index.html sets data-theme from the saved choice, else the system setting */
+html[data-theme="dark"] {
   /* Solid "ink" buttons flip to light, so their text must flip to dark */
   .discipline-tab.is-active,
   .seg-btn.is-active,
@@ -2227,6 +2171,7 @@ body {
   }
 
   .book-discipline-chip,
+  .index-disc-pill,
   .tradition-badge,
   .root-column-label {
     background: color-mix(in srgb, var(--tradition-color, var(--ink-subtle)) 26%, var(--surface));
@@ -2572,7 +2517,7 @@ body {
   color: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
+html[data-theme="dark"] {
   .discipline-tab.is-active.has-progress::after {
     background: linear-gradient(
       90deg,
@@ -3184,4 +3129,426 @@ body {
   .btn-index-trigger .kbd-hint {
     display: none;
   }
+}
+
+/* ---------- Compact header, era strip and card refinements ---------- */
+[hidden] {
+  display: none !important;
+}
+
+.topbar {
+  gap: 7px;
+  padding: 9px 20px 0;
+}
+
+.topbar-row-primary {
+  flex-wrap: nowrap;
+}
+
+.topbar-title {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.topbar-title h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-title .subtitle {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-right {
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+.is-dashboard .topbar-title {
+  display: none;
+}
+
+.is-dashboard .topbar-right {
+  margin-left: auto;
+}
+
+.is-dashboard .topbar {
+  padding-bottom: 9px;
+}
+
+.is-dashboard .era-strip {
+  display: none;
+}
+
+/* The sidebar already lists every subject; the tab row stands in when it is closed. */
+.subject-nav-wrap {
+  order: 9;
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.discipline-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (min-width: 1025px) {
+  .app-shell:not(.is-sidebar-collapsed) .subject-nav-wrap,
+  .app-shell:not(.is-sidebar-collapsed) .btn-index-trigger {
+    display: none;
+  }
+}
+
+.app-shell.is-sidebar-collapsed .topbar-row-primary {
+  flex-wrap: wrap;
+}
+
+.topbar-row-filters {
+  flex-wrap: nowrap;
+}
+
+.tradition-filters {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.filter-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.era-strip {
+  display: flex;
+  gap: 2px;
+  margin: 1px -20px 0;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.era-seg {
+  flex: 1 1 0;
+  flex-basis: 118px;
+  flex-shrink: 0;
+  padding: 5px 6px 7px;
+  border: 0;
+  border-top: 2px solid var(--border-strong);
+  background: none;
+  color: var(--ink-subtle);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.era-seg-label,
+.era-seg-period {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.era-seg-label {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.era-seg-period {
+  font-size: 10.5px;
+}
+
+.era-seg:hover {
+  color: var(--ink);
+  border-top-color: var(--ink-subtle);
+}
+
+.era-seg[aria-current="true"] {
+  color: var(--ink);
+  border-top-color: var(--ancestor);
+}
+
+.era-seg:focus-visible,
+.sidebar-item:focus-visible,
+.sidebar-nav-btn:focus-visible,
+.sidebar-cmd-btn:focus-visible,
+.filter-pill:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+/* The strip covers era navigation wherever it fits; phones keep the menu. */
+#era-jump {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .topbar-row-primary,
+  .topbar-row-filters {
+    flex-wrap: wrap;
+  }
+
+  .topbar-title {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .era-strip {
+    display: none;
+  }
+
+  #era-jump {
+    display: block;
+  }
+
+  .tradition-filters {
+    flex-basis: 100%;
+  }
+
+  .topbar {
+    padding-bottom: 8px;
+  }
+}
+
+.view-banner {
+  margin-bottom: 0;
+}
+
+.tree-pane {
+  padding-top: 18px;
+}
+
+.era-title {
+  font-size: 19px;
+}
+
+.era-period {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.book-card {
+  width: 212px;
+  padding: 10px 12px 12px;
+}
+
+.book-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.book-year,
+.book-author {
+  font-weight: 500;
+}
+
+/* Animating thousands of cards and edges at once is what made hovering stutter. */
+.book-card {
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.edge {
+  transition: none;
+}
+
+/* Near-black and very dark subject colours still need to show on dark surfaces. */
+.sidebar-item-dot {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.sidebar-group-summary {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.app-sidebar *,
+.inspector-scroll,
+.index-results {
+  scrollbar-width: thin;
+}
+
+@media (max-width: 480px) {
+  .book-card {
+    width: 158px;
+  }
+}
+
+/* Keep the legend in the corner of the tree, clear of the sidebar and the docked panel. */
+.lineage-hint {
+  --hint-left: 252px;
+  --hint-right: 0px;
+  left: auto;
+  right: calc(var(--hint-right) + 28px);
+  max-width: calc(100vw - var(--hint-left) - var(--hint-right) - 36px);
+  flex-wrap: wrap;
+}
+
+.app-shell.is-sidebar-collapsed .lineage-hint {
+  --hint-left: 0px;
+}
+
+.app-shell.is-inspector-docked .lineage-hint {
+  --hint-right: 390px;
+}
+
+@media (max-width: 1024px) {
+  .lineage-hint {
+    --hint-left: 0px;
+  }
+}
+
+/* The dashboard has its own totals, and the View menu only affects trees. */
+.is-dashboard .progress-widget,
+.is-dashboard .view-menu-wrap {
+  display: none;
+}
+
+/* Focus: a veil fades the whole tree at once, and lit cards and edges sit above it.
+   Order inside the canvas: edges 1, cards 2, veil 3, lit edges and era titles 4, lit cards 5. */
+.tree-eras {
+  z-index: auto;
+}
+
+.book-card {
+  z-index: 2;
+}
+
+.era-header {
+  position: relative;
+  z-index: 4;
+}
+
+.tree-veil {
+  position: absolute;
+  top: 0;
+  left: 0; /* app.js sizes it to the full scrollable tree */
+  z-index: 3;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tree-canvas.has-focus .tree-veil {
+  opacity: 0.8;
+}
+
+.tree-edges--active {
+  z-index: 4;
+}
+
+.book-card.is-selected,
+.book-card.is-ancestor,
+.book-card.is-descendant,
+.book-card.is-on-path {
+  z-index: 5;
+}
+
+/* The header wraps to several rows on phones, so let it scroll away there. */
+@media (max-width: 720px) {
+  .topbar {
+    position: static;
+  }
+}
+
+@media (max-width: 1024px) {
+  .topbar-row-primary {
+    flex-wrap: wrap;
+  }
+}
+
+.save-warning {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px 12px 18px;
+  border-radius: 10px;
+  background: #7f1d1d;
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+}
+
+.save-warning .btn-secondary {
+  flex-shrink: 0;
+}
+
+/* Small coloured chips: darken the subject colour on light paper so it stays readable. */
+html:not([data-theme="dark"]) .book-discipline-chip,
+html:not([data-theme="dark"]) .index-disc-pill {
+  background: var(--tradition-soft, var(--surface-muted));
+  color: color-mix(in srgb, var(--tradition-color, var(--ink)) 72%, #000000);
+}
+
+.book-discipline-chip {
+  font-size: 10px;
+}
+
+.discipline-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.discipline-tabs {
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.era-strip {
+  position: relative; /* seg.offsetLeft is measured from here */
+}
+
+/* Room for the suggestion list, so it is not cut off before a path is shown. */
+.modal--path .modal-body {
+  min-height: 370px;
+}
+
+@media (min-width: 1025px) {
+  .app-shell:not(.is-sidebar-collapsed) .sidebar-toggle-btn {
+    display: none;
+  }
+}
+
+/* Not enough room for sidebar, tree and panel together: tuck the sidebar away
+   while the panel is docked. */
+@media (min-width: 1025px) and (max-width: 1359px) {
+  .app-shell.is-inspector-docked .app-sidebar {
+    margin-left: -252px;
+  }
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.era-seg {
+  flex-basis: 128px;
+  min-width: 0;
 }

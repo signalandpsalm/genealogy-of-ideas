@@ -11,3 +11,8 @@ desktop.ini
 
 # Local coordination note between coding agents
 AGENT_HANDOFF.md
+
+# Windows app build output
+desktop/bin/
+desktop/obj/
+desktop/dist/

@@ -10,6 +10,16 @@ Or double-click `index.html` to open it directly in any modern browser (no serve
 
 Reading progress and notes are saved per browser and per address, so the live site and a local copy keep separate records; use `Export JSON` / `Import JSON` to move them.
 
+## Windows App
+
+`desktop/` wraps the same files in a native window (WinForms + Microsoft Edge WebView2). It works offline, and there is still no build step for the web app itself.
+
+- **Build:** run `desktop\build.cmd` (needs the .NET 8 SDK). The app is written to `desktop\dist\`; keep everything in that folder together, and start `Genealogy of Ideas.exe`. Rebuild after changing the web files.
+- **Install or update:** run `desktop\install.cmd`. It builds the app, copies it to `%LOCALAPPDATA%\Programs\Genealogy of Ideas` and adds it to the Start menu.
+- **Run:** needs the .NET 8 Desktop Runtime and the WebView2 Runtime (included in Windows 11).
+- **Your data:** progress and notes are kept in `%LOCALAPPDATA%\GenealogyOfIdeas`, separate from any browser. To bring over existing progress, open the **ALL** view in the browser, turn on `Show Genre & Pop Culture` in the View menu (older versions leave those four subjects out of the export otherwise), use `Export JSON`, then `Import JSON` in the app.
+- **Keys:** `F11` full screen, `Ctrl+K` index, `/` search, `Ctrl` `+` / `-` zoom.
+
 ## Views & Tabs
 
 1. **ALL (2419 entries)**: All 40 sciences on one shared chronological timeline (`window.GenealogyUniversalEras`, 10 contiguous eras from antiquity to the present) joined by **688** cross-science bridges (`window.GenealogyCrossLinks`).
